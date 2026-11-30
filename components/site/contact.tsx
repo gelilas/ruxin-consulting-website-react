@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, Check, Globe, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react'
 import { useActionState, useEffect, useId, useRef } from 'react'
 import { useSiteContent } from '@/lib/site-content'
+import { osmEmbedUrl, parseMapCoordinates } from '@/lib/map'
 import { trackAnalytics } from '@/lib/analytics'
 import { submitContact, type ContactState } from '@/lib/contact'
 import { cn } from '@/lib/utils'
@@ -81,6 +82,7 @@ function Field({
 
 export function Contact() {
   const { company, services } = useSiteContent()
+  const mapCoords = parseMapCoordinates(company.mapEmbedUrl)
   const copy = useUiCopy()
   const [state, action, pending] = useActionState(submitContact, initial)
   const serviceId = useId()
@@ -247,8 +249,12 @@ export function Contact() {
             </div>
             <div className="overflow-hidden border border-white/25 bg-white/10">
               <iframe
-                title="Ruxin Consulting location in Bole Rwanda, Addis Ababa"
-                src={company.mapEmbedUrl}
+                title={`${company.name} location — ${company.location}`}
+                // Google retired the no-key embed trick (confirmed 404 +
+                // X-Frame-Options on every variant). OSM renders instead when
+                // we can read coordinates out of the stored Google URL; the
+                // link-out below still goes to Google, unaffected.
+                src={mapCoords ? osmEmbedUrl(mapCoords) : company.mapEmbedUrl}
                 className="h-64 w-full border-0 grayscale-[20%] md:h-80"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
