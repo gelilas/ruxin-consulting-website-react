@@ -2,9 +2,10 @@
 
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, Check, Globe, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react'
-import { useActionState, useEffect, useId, useRef, useState } from 'react'
+import { useActionState, useEffect, useId, useRef } from 'react'
 import { useSiteContent } from '@/lib/site-content'
-import { osmEmbedUrl, parseMapCoordinates } from '@/lib/map'
+import { parseMapCoordinates } from '@/lib/map'
+import { LocationMap } from '@/components/site/location-map'
 import { trackAnalytics } from '@/lib/analytics'
 import { submitContact, type ContactState } from '@/lib/contact'
 import { cn } from '@/lib/utils'
@@ -83,23 +84,6 @@ function Field({
 export function Contact() {
   const { company, services } = useSiteContent()
   const mapCoords = parseMapCoordinates(company.mapEmbedUrl)
-
-  // Some ad-blocker/privacy extensions treat map iframes as third-party
-  // trackers and cancel the request outright (net::ERR_BLOCKED_BY_CLIENT) —
-  // confirmed happening to real visitors. That's a client-side block we have
-  // no way to prevent, so degrade to a dependency-free card instead of
-  // leaving a broken box: on error, or if the iframe never loads within a
-  // few seconds (some blockers never fire onError at all), show it.
-  const [mapBlocked, setMapBlocked] = useState(false)
-  const mapLoadTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  useEffect(() => {
-    if (!mapCoords) return
-    mapLoadTimer.current = setTimeout(() => setMapBlocked(true), 4000)
-    return () => {
-      if (mapLoadTimer.current) clearTimeout(mapLoadTimer.current)
-    }
-  }, [mapCoords])
-  const showMapFrame = Boolean(mapCoords) && !mapBlocked
   const copy = useUiCopy()
   const [state, action, pending] = useActionState(submitContact, initial)
   const serviceId = useId()
@@ -265,29 +249,11 @@ export function Contact() {
               </p>
             </div>
             <div className="overflow-hidden border border-white/25 bg-white/10">
-              {showMapFrame ? (
-                <iframe
-                  title={`${company.name} location — ${company.location}`}
-                  // Google retired the no-key embed trick (confirmed 404 +
-                  // X-Frame-Options on every variant); OSM renders instead.
-                  src={osmEmbedUrl(mapCoords!)}
-                  className="h-64 w-full border-0 grayscale-[20%] md:h-80"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  onLoad={() => {
-                    if (mapLoadTimer.current) clearTimeout(mapLoadTimer.current)
-                  }}
-                  onError={() => {
-                    if (mapLoadTimer.current) clearTimeout(mapLoadTimer.current)
-                    setMapBlocked(true)
-                  }}
-                />
-              ) : (
-                <div className="flex h-64 flex-col items-center justify-center gap-3 px-6 text-center md:h-80">
-                  <MapPin className="size-6 text-white/70" aria-hidden="true" />
-                  <p className="max-w-xs text-sm text-pretty leading-relaxed text-white/75">{company.location}</p>
-                </div>
-              )}
+              <LocationMap
+                coords={mapCoords}
+                label={`${company.name} location — ${company.location}`}
+                address={company.location}
+              />
               <a
                 href={company.mapEmbedUrl.replace('&output=embed', '')}
                 target="_blank"

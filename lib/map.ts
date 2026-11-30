@@ -1,14 +1,18 @@
 /**
- * Google has retired the unauthenticated `?output=embed` iframe trick: every
- * variant of it — including the exact URL that was live before — now returns
- * 404 with `X-Frame-Options: SAMEORIGIN` (confirmed by hand, not assumed). A
- * Maps API key would restore a proper Google embed; absent one, we render
- * OpenStreetMap instead, which explicitly supports framing and needs no key.
+ * Google retired the unauthenticated `?output=embed` iframe trick: every
+ * variant of it now returns 404 with `X-Frame-Options: SAMEORIGIN`. The
+ * OpenStreetMap iframe that replaced it was then cancelled client-side
+ * (net::ERR_BLOCKED_BY_CLIENT) for visitors running privacy extensions, and a
+ * blocked iframe can't be detected reliably — Chrome renders its own error page
+ * inside the frame and still fires `load`.
  *
- * The CMS keeps storing a normal Google Maps URL in `company.mapEmbedUrl` —
- * that's still correct for the "Open in Google Maps" link-out, since direct
- * navigation (not framing) was never affected. This file only changes what
- * renders *inside* the iframe.
+ * So the map is drawn from plain OpenStreetMap tile *images* instead. They need
+ * no key, no iframe and no script, and a failed tile fires a normal <img>
+ * `error` event we can react to.
+ *
+ * The CMS keeps storing a normal Google Maps URL in `company.mapEmbedUrl`: it
+ * is still correct for the "Open in Google Maps" link-out (direct navigation was
+ * never affected) and it is where we read the coordinates from.
  */
 
 export type Coordinates = { lat: number; lng: number }
@@ -42,10 +46,61 @@ export function parseMapCoordinates(mapUrl: string): Coordinates | null {
   return null
 }
 
-/** Half-width of the embed's view box, in degrees. ~0.003 reads as a tight, building-level zoom. */
-const HALF_SPAN = 0.003
+export const TILE_SIZE = 256
 
-export function osmEmbedUrl({ lat, lng }: Coordinates): string {
-  const bbox = [lng - HALF_SPAN, lat - HALF_SPAN, lng + HALF_SPAN, lat + HALF_SPAN].join('%2C')
-  return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat}%2C${lng}`
+export type MapTile = {
+  key: string
+  src: string
+  col: number
+  row: number
+  /** The tile that contains the pin. If this one fails the map is useless. */
+  isCenter: boolean
+}
+
+export type TileGrid = {
+  tiles: MapTile[]
+  cols: number
+  rows: number
+  /** Pin position in pixels, measured from the grid's top-left corner. */
+  pinX: number
+  pinY: number
+}
+
+/**
+ * Lays out a cols x rows block of slippy-map tiles with the pin inside the
+ * middle tile. 5 x 3 covers the widest the map box gets (~860px) and its
+ * 320px height with room to spare.
+ */
+export function osmTileGrid({ lat, lng }: Coordinates, zoom = 17, cols = 5, rows = 3): TileGrid {
+  const n = 2 ** zoom
+  const latRad = (lat * Math.PI) / 180
+  const xTile = ((lng + 180) / 360) * n
+  const yTile = ((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n
+
+  const x0 = Math.floor(xTile) - Math.floor(cols / 2)
+  const y0 = Math.floor(yTile) - Math.floor(rows / 2)
+
+  const tiles: MapTile[] = []
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      const y = y0 + row
+      if (y < 0 || y >= n) continue
+      const x = (((x0 + col) % n) + n) % n
+      tiles.push({
+        key: `${zoom}/${x}/${y}`,
+        src: `https://tile.openstreetmap.org/${zoom}/${x}/${y}.png`,
+        col,
+        row,
+        isCenter: col === Math.floor(cols / 2) && row === Math.floor(rows / 2),
+      })
+    }
+  }
+
+  return {
+    tiles,
+    cols,
+    rows,
+    pinX: (xTile - x0) * TILE_SIZE,
+    pinY: (yTile - y0) * TILE_SIZE,
+  }
 }
