@@ -11,18 +11,35 @@
  * renders *inside* the iframe.
  */
 
-const COORD_RE = /[?&]q=(?:loc:)?(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/
-
 export type Coordinates = { lat: number; lng: number }
 
-/** Pulls "q=<lat>,<lng>" or "q=loc:<lat>,<lng>" out of a stored Google Maps URL. */
+function toCoords(rawLat: string, rawLng: string): Coordinates | null {
+  const lat = Number(rawLat)
+  const lng = Number(rawLng)
+  return Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null
+}
+
+// A full Google Maps /place/ share link ("@lat,lng,17z/data=...!3dlat!4dlng...")
+// carries TWO different coordinates, and they can be far apart:
+//   - "@lat,lng" is wherever the map camera happened to be panned to when the
+//     link was generated - it drifts with scrolling and is NOT the business.
+//   - "!3dlat!4dlng" is the verified place pin itself. Always prefer this one.
+const PIN_RE = /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/
+const QUERY_RE = /[?&]q=(?:loc:)?(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/
+const VIEWPORT_RE = /@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?),/
+
+/** Pulls coordinates out of whatever Google Maps URL ends up pasted into the CMS. */
 export function parseMapCoordinates(mapUrl: string): Coordinates | null {
-  const match = COORD_RE.exec(mapUrl)
-  if (!match) return null
-  const lat = Number(match[1])
-  const lng = Number(match[2])
-  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null
-  return { lat, lng }
+  const pin = PIN_RE.exec(mapUrl)
+  if (pin) return toCoords(pin[1], pin[2])
+
+  const query = QUERY_RE.exec(mapUrl)
+  if (query) return toCoords(query[1], query[2])
+
+  const viewport = VIEWPORT_RE.exec(mapUrl)
+  if (viewport) return toCoords(viewport[1], viewport[2])
+
+  return null
 }
 
 /** Half-width of the embed's view box, in degrees. ~0.003 reads as a tight, building-level zoom. */
