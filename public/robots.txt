@@ -1,0 +1,16 @@
+# Public site: crawlers are welcome.
+#
+# /api/ and /uploads/ are intentionally NOT blocked. The page loads its text
+# from /api/content and its images/video from /uploads/ while rendering, and
+# Google must be able to fetch them to see the page as visitors do.
+
+User-agent: *
+Allow: /
+
+# Job applicants' CVs are stored under /uploads/ as documents. Keep them out of
+# search results.
+Disallow: /uploads/*.pdf$
+Disallow: /uploads/*.doc$
+Disallow: /uploads/*.docx$
+
+Sitemap: https://ruxinconsulting.com/sitemap.xml

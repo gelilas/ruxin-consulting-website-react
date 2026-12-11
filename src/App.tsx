@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import { Cursor } from '@/components/motion/cursor'
 import { Navbar } from '@/components/site/navbar'
 import { Story } from '@/components/site/story'
@@ -11,9 +11,12 @@ import { EventsSection, EventsPage, EventDetailPage } from '@/components/site/ev
 import { Contact } from '@/components/site/contact'
 import { Footer } from '@/components/site/footer'
 import { AnalyticsTracker } from '@/lib/analytics'
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, usePageMeta } from '@/lib/seo'
+import { NotFoundPage } from '@/components/site/not-found'
 // import { Assistant } from '@/components/site/assistant'
 
 function Home() {
+  usePageMeta({ title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, path: '/' })
   return (
     <>
       <Story />
@@ -68,7 +71,7 @@ export default function App() {
           <Route path="/events/:eventId" element={<EventDetailPage />} />
           <Route path="/careers" element={<CareersPage />} />
           <Route path="/careers/:jobId" element={<JobDetailPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
       <Footer />

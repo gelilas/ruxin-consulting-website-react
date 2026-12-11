@@ -124,7 +124,7 @@ export function Contact() {
                 {[
                   { icon: Mail, label: copy.email, value: company.email, href: `mailto:${company.email}` },
                   { icon: Phone, label: copy.phone, value: company.phone, href: `tel:${company.phone.replace(/\s/g, '')}` },
-                  { icon: Globe, label: copy.website, value: 'www.ruxinconsulting.com', href: company.website },
+                  { icon: Globe, label: copy.website, value: company.website.replace(/^https?:\/\//, '').replace(/\/$/, ''), href: company.website },
                   { icon: MapPin, label: copy.location, value: company.location },
                 ].map(({ icon: Icon, label, value, href }) => (
                   <div key={label} className="flex items-start gap-4 py-5">

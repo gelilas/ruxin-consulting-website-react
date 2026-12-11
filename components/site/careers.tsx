@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Clock, MapPin, Users
 import { Link, useParams } from 'react-router-dom'
 import { careers as careersShape } from '@/lib/content'
 import { useSiteContent } from '@/lib/site-content'
+import { usePageMeta } from '@/lib/seo'
 import { useUiCopy } from '@/lib/ui-copy'
 import { EASE, Eyebrow, Reveal, SplitHeading } from '@/components/motion/primitives'
 import { JobApplicationForm } from '@/components/site/job-application'
@@ -112,6 +113,11 @@ function JobRow({ job }: { job: Job }) {
 export function CareersPage() {
   const { careers } = useSiteContent()
   const copy = useUiCopy()
+  usePageMeta({
+    title: 'Careers | Ruxin Consulting, Addis Ababa',
+    description: careers.body,
+    path: '/careers',
+  })
 
   return (
     <div className="bg-paper pb-24 pt-32 text-ink md:pb-32 md:pt-40">
@@ -168,6 +174,11 @@ export function JobDetailPage() {
   const { jobId } = useParams()
   const { careers } = useSiteContent()
   const job = careers.jobs.find((item) => item.id === jobId)
+  usePageMeta(
+    job
+      ? { title: `${job.title} | Careers at Ruxin Consulting`, description: job.summary, path: `/careers/${job.id}` }
+      : { title: 'Position not found | Ruxin Consulting', path: '/careers', noindex: true },
+  )
 
   if (!job) {
     return (

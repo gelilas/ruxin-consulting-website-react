@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Clock, MapPin } from
 import { Link, useParams } from 'react-router-dom'
 import { events as eventsShape } from '@/lib/content'
 import { useSiteContent } from '@/lib/site-content'
+import { usePageMeta } from '@/lib/seo'
 import { cn } from '@/lib/utils'
 import { EASE, Eyebrow, Reveal, SplitHeading } from '@/components/motion/primitives'
 import { Media } from '@/components/ui/media'
@@ -149,6 +150,11 @@ function EventCard({ item }: { item: EventItem }) {
 
 export function EventsPage() {
   const { events } = useSiteContent()
+  usePageMeta({
+    title: 'Events | Ruxin Consulting',
+    description: events.body,
+    path: '/events',
+  })
   const upcoming = sortByDate(events.items.filter(isUpcoming), 'asc')
   const past = sortByDate(events.items.filter((item) => !isUpcoming(item)), 'desc')
 
@@ -200,6 +206,11 @@ export function EventDetailPage() {
   const { eventId } = useParams()
   const { events } = useSiteContent()
   const item = events.items.find((event) => event.id === eventId)
+  usePageMeta(
+    item
+      ? { title: `${item.title} | Ruxin Consulting Events`, description: item.summary, path: `/events/${item.id}` }
+      : { title: 'Event not found | Ruxin Consulting', path: '/events', noindex: true },
+  )
 
   if (!item) {
     return (
