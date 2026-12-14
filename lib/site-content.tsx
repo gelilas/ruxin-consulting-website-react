@@ -171,9 +171,28 @@ function LocaleStatus({ locale, error }: { locale: Locale; error: boolean }) {
   )
 }
 
+/** A menu entry has to point somewhere real: an in-page anchor, a site path, or a full URL. */
+const VALID_NAV_HREF = /^(#|\/|https?:\/\/|mailto:|tel:)\S*$/i
+
+/**
+ * Editors can leave broken entries in the CMS menu: translated text typed into
+ * the link address, or the same link twice. Those render as dead or repeated
+ * links in the navbar and footer, so they are dropped here instead.
+ */
+function cleanNavLinks(links: SiteContent['navLinks']): SiteContent['navLinks'] {
+  const seen = new Set<string>()
+  return links.filter((link) => {
+    const href = typeof link.href === 'string' ? link.href.trim() : ''
+    const label = typeof link.label === 'string' ? link.label.trim() : ''
+    if (!label || !VALID_NAV_HREF.test(href) || seen.has(href)) return false
+    seen.add(href)
+    return true
+  })
+}
+
 /** Events and Careers have dedicated pages, so they must always be in the navbar. */
 function withRequiredNav(content: SiteContent): SiteContent {
-  const links = [...content.navLinks]
+  const links = cleanNavLinks(content.navLinks)
   const insert = (label: string, href: string) => {
     if (links.some((l) => l.href === href)) return
     const i = links.findIndex((l) => l.href === '#clients')

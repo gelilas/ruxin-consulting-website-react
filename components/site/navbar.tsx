@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { ArrowRight, Menu, X } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useLocale, useSiteContent } from '@/lib/site-content'
 import { cn } from '@/lib/utils'
@@ -11,6 +11,9 @@ import { EASE, Magnetic } from '@/components/motion/primitives'
 import { Logo } from '@/components/site/logo'
 
 export { Logo }
+
+/** Smallest space kept between the logo, the menu and the buttons before the menu collapses. */
+const MIN_GAP = 24
 
 /**
  * Nav entries are a mix of in-page anchors (#about) and real routes (/events).
@@ -58,9 +61,48 @@ export function Navbar() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
 
+  const navRef = useRef<HTMLElement>(null)
+  const logoRef = useRef<HTMLAnchorElement>(null)
+  const menuRef = useRef<HTMLUListElement>(null)
+  const actionsRef = useRef<HTMLDivElement>(null)
+  // Start collapsed; the first measurement runs before the browser paints, so the
+  // full row never flashes on a screen it does not fit.
+  const [compact, setCompact] = useState(true)
+
   const isHome = pathname === '/'
 
   useMotionValueEvent(scrollY, 'change', (v) => setScrolled(v > 40))
+
+  /**
+   * Whether the full menu fits depends on things a fixed breakpoint cannot know:
+   * how many links the CMS has, how long their labels are (Amharic runs long),
+   * the browser zoom and the window width. So measure instead of guessing: the
+   * menu is always rendered (hidden when collapsed), and we compare its natural
+   * width with the room left beside the logo and the buttons.
+   */
+  const measure = useCallback(() => {
+    const nav = navRef.current
+    const logo = logoRef.current
+    const menu = menuRef.current
+    const actions = actionsRef.current
+    if (!nav || !logo || !menu || !actions) return
+
+    const style = getComputedStyle(nav)
+    const room = nav.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+    const needed = logo.offsetWidth + menu.scrollWidth + actions.offsetWidth + MIN_GAP * 2
+    setCompact(needed > room)
+  }, [])
+
+  useLayoutEffect(() => {
+    measure()
+    const observer = new ResizeObserver(measure)
+    for (const el of [navRef.current, logoRef.current, menuRef.current, actionsRef.current]) {
+      if (el) observer.observe(el)
+    }
+    // Web fonts change label widths once they finish loading.
+    void document.fonts?.ready.then(measure)
+    return () => observer.disconnect()
+  }, [measure, navLinks, locale])
 
   // Section highlighting only means anything on the single-page home route.
   useEffect(() => {
@@ -91,8 +133,11 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  // Close the mobile menu whenever the route changes.
+  // Close the mobile menu whenever the route changes, or once the full menu fits again.
   useEffect(() => setOpen(false), [pathname])
+  useEffect(() => {
+    if (!compact) setOpen(false)
+  }, [compact])
 
   const isActive = (href: string) =>
     href.startsWith('#') ? isHome && active === href.slice(1) : pathname.startsWith(href)
@@ -106,17 +151,25 @@ export function Navbar() {
         className="mx-auto bg-ruxin transition-all duration-500"
       >
         <nav
+          ref={navRef}
           aria-label="Primary"
           className={cn(
             'mx-auto flex max-w-[1440px] items-center justify-between px-5 transition-all duration-500 md:px-10',
             scrolled ? 'h-16' : 'h-20 md:h-24',
           )}
         >
-          <Link to="/" aria-label="Ruxin Consulting home">
+          <Link ref={logoRef} to="/" aria-label="Ruxin Consulting home" className="shrink-0">
             <Logo light mark="white" />
           </Link>
-          <ul className="hidden items-center gap-1 lg:flex">
-            {navLinks.map((link, index) => {
+          <ul
+            ref={menuRef}
+            className={cn(
+              'items-center gap-1 whitespace-nowrap',
+              // Collapsed: still laid out (so it can be measured) but invisible and off-screen.
+              compact ? 'invisible absolute -left-[9999px] top-0 flex w-max' : 'flex',
+            )}
+          >
+            {navLinks.map((link) => {
               const current = isActive(link.href)
               return (
                 <li key={link.href}>
@@ -124,7 +177,7 @@ export function Navbar() {
                     href={link.href}
                     isHome={isHome}
                     className={cn(
-                      'relative px-3.5 py-2 text-[15px] tracking-wide transition-colors',
+                      'relative px-3 py-2 text-[15px] tracking-wide transition-colors',
                       current ? 'text-white' : 'text-white/75 hover:text-white',
                     )}
                   >
@@ -141,37 +194,42 @@ export function Navbar() {
               )
             })}
           </ul>
-          <div className="flex items-center gap-3">
-            <div role="group" aria-label="Language" className="flex items-center gap-1 rounded-full border border-white/25 p-1">
-              {(['en', 'am', 'zh'] as const).map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  aria-pressed={locale === item}
-                  onClick={() => setLocale(item)}
-                  className={cn(
-                    'rounded-full px-2 py-1 text-[11px] font-medium transition-colors',
-                    locale === item ? 'bg-white text-ruxin' : 'text-white/70 hover:text-white',
-                  )}
+          <div className="flex shrink-0 items-center gap-3">
+            <div ref={actionsRef} className="flex items-center gap-3">
+              <div role="group" aria-label="Language" className="flex items-center gap-1 rounded-full border border-white/25 p-1">
+                {(['en', 'am', 'zh'] as const).map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-pressed={locale === item}
+                    onClick={() => setLocale(item)}
+                    className={cn(
+                      'rounded-full px-2 py-1 text-[11px] font-medium transition-colors',
+                      locale === item ? 'bg-white text-ruxin' : 'text-white/70 hover:text-white',
+                    )}
+                  >
+                    {item === 'en' ? 'EN' : item === 'am' ? 'አማ' : '中'}
+                  </button>
+                ))}
+              </div>
+              <Magnetic strength={0.25} className="hidden sm:inline-block">
+                <NavItem
+                  href="#contact"
+                  isHome={isHome}
+                  data-analytics-location="navbar"
+                  className="group inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full bg-cream pl-5 pr-4 text-[14px] font-medium text-ink transition-colors hover:bg-white"
                 >
-                  {item === 'en' ? 'EN' : item === 'am' ? 'አማ' : '中'}
-                </button>
-              ))}
+                  {copy.talk}
+                  <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+                </NavItem>
+              </Magnetic>
             </div>
-            <Magnetic strength={0.25} className="hidden sm:inline-block">
-              <NavItem
-                href="#contact"
-                isHome={isHome}
-                data-analytics-location="navbar"
-                className="group inline-flex h-10 items-center gap-2 rounded-full bg-cream pl-5 pr-4 text-[14px] font-medium text-ink transition-colors hover:bg-white"
-              >
-                {copy.talk}
-                <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
-              </NavItem>
-            </Magnetic>
             <button
               type="button"
-              className="flex size-10 items-center justify-center rounded-full border border-white/30 text-white lg:hidden"
+              className={cn(
+                'size-10 items-center justify-center rounded-full border border-white/30 text-white',
+                compact ? 'flex' : 'hidden',
+              )}
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
               aria-controls="mobile-menu"
@@ -184,14 +242,14 @@ export function Navbar() {
       </motion.div>
 
       <AnimatePresence>
-        {open && (
+        {open && compact && (
           <motion.div
             id="mobile-menu"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 top-0 -z-10 flex flex-col justify-between bg-ruxin px-6 pb-10 pt-28 text-white lg:hidden"
+            className="fixed inset-0 top-0 -z-10 flex flex-col justify-between overflow-y-auto bg-ruxin px-6 pb-10 pt-28 text-white"
           >
             <ul className="flex flex-col">
               {navLinks.map((link, i) => (
@@ -209,7 +267,7 @@ export function Navbar() {
                     className="flex items-baseline justify-between py-4 font-heading text-3xl font-medium tracking-tight text-white"
                   >
                     {link.label}
-                    <span className="font-mono text-xs text-white/80">0{i + 1}</span>
+                    <span className="font-mono text-xs text-white/80">{String(i + 1).padStart(2, '0')}</span>
                   </NavItem>
                 </motion.li>
               ))}
@@ -219,7 +277,7 @@ export function Navbar() {
               isHome={isHome}
               data-analytics-location="mobile-menu"
               onClick={() => setOpen(false)}
-              className="flex h-14 items-center justify-center gap-2 rounded-full bg-cream text-base font-medium text-ink"
+              className="mt-8 flex h-14 shrink-0 items-center justify-center gap-2 rounded-full bg-cream text-base font-medium text-ink"
             >
               {copy.talk} <ArrowRight className="size-4" aria-hidden="true" />
             </NavItem>
