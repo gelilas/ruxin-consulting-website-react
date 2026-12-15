@@ -1,8 +1,8 @@
 'use client'
 
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowRight, Check, Globe, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react'
-import { useActionState, useEffect, useId, useRef } from 'react'
+import { ArrowRight, Check, ChevronDown, Globe, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react'
+import { useActionState, useEffect, useId, useRef, useState } from 'react'
 import { useSiteContent } from '@/lib/site-content'
 import { parseMapCoordinates } from '@/lib/map'
 import { LocationMap } from '@/components/site/location-map'
@@ -76,6 +76,112 @@ function Field({
         <p id={errId} className="mt-2 text-xs text-cream">
           {error}
         </p>
+      )}
+    </div>
+  )
+}
+
+function ServiceSelect({
+  id,
+  name,
+  placeholder,
+  options,
+}: {
+  id: string
+  name: string
+  placeholder: string
+  options: { value: string; label: string }[]
+}) {
+  const [open, setOpen] = useState(false)
+  const [value, setValue] = useState('')
+  const [active, setActive] = useState(0)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const listId = `${id}-list`
+  const current = options.find((o) => o.value === value)
+
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: MouseEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener('mousedown', onDown)
+    return () => document.removeEventListener('mousedown', onDown)
+  }, [open])
+
+  const choose = (i: number) => {
+    setValue(options[i].value)
+    setOpen(false)
+  }
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') {
+      setOpen(false)
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      if (!open) {
+        setActive(Math.max(0, options.findIndex((o) => o.value === value)))
+        setOpen(true)
+      } else {
+        setActive((a) => (e.key === 'ArrowDown' ? Math.min(options.length - 1, a + 1) : Math.max(0, a - 1)))
+      }
+    } else if ((e.key === 'Enter' || e.key === ' ') && open) {
+      e.preventDefault()
+      choose(active)
+    }
+  }
+
+  return (
+    <div ref={rootRef} className="relative">
+      <input type="hidden" name={name} value={value} />
+      <button
+        type="button"
+        id={id}
+        role="combobox"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listId}
+        onClick={() => {
+          setActive(Math.max(0, options.findIndex((o) => o.value === value)))
+          setOpen((o) => !o)
+        }}
+        onKeyDown={onKeyDown}
+        className={cn(
+          'flex w-full items-center justify-between gap-4 border-0 border-b bg-transparent px-0 pb-3 pt-7 text-left text-base outline-none transition-colors focus-visible:outline-none',
+          open ? 'border-white' : 'border-white/30 focus:border-white',
+          current ? 'text-white' : 'text-white/60',
+        )}
+      >
+        <span className="truncate">{current ? current.label : placeholder}</span>
+        <ChevronDown className={cn('size-4 shrink-0 text-white/80 transition-transform duration-200', open && 'rotate-180')} aria-hidden="true" />
+      </button>
+      {open && (
+        <ul
+          id={listId}
+          role="listbox"
+          className="absolute left-0 right-0 top-full z-20 mt-2 max-h-72 overflow-y-auto rounded-sm bg-cream py-2 text-ink shadow-[0_24px_48px_-20px_rgba(0,0,0,0.55)]"
+        >
+          {options.map((o, i) => {
+            const selected = o.value === value
+            return (
+              <li
+                key={o.value}
+                role="option"
+                aria-selected={selected}
+                onMouseEnter={() => setActive(i)}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => choose(i)}
+                className={cn(
+                  'flex cursor-pointer items-center justify-between gap-4 px-5 py-3 text-[15px] transition-colors',
+                  i === active ? 'bg-ruxin/10 text-ruxin' : 'text-ink/80',
+                  selected && 'font-medium text-ruxin',
+                )}
+              >
+                {o.label}
+                {selected && <Check className="size-4 shrink-0" aria-hidden="true" />}
+              </li>
+            )
+          })}
+        </ul>
       )}
     </div>
   )
@@ -190,25 +296,15 @@ export function Contact() {
                     >
                       {copy.service}
                     </label>
-                    <select
+                    <ServiceSelect
                       id={serviceId}
                       name="service"
-                      defaultValue=""
-                      className={cn(
-                        'w-full appearance-none border-0 border-b border-white/30 bg-transparent px-0 pb-3 pt-7 text-base text-white outline-none focus:border-white [&>option]:bg-cream [&>option]:text-ink',
-                      )}
-                    >
-                      <option value="">{copy.selectService}</option>
-                      {services.map((s) => (
-                        <option key={s.id} value={s.name}>
-                          {s.name}
-                        </option>
-                      ))}
-                      <option value="Other">{copy.somethingElse}</option>
-                    </select>
-                    <span className="pointer-events-none absolute bottom-4 right-0 text-white/80" aria-hidden="true">
-                      {'↓'}
-                    </span>
+                      placeholder={copy.selectService}
+                      options={[
+                        ...services.map((s) => ({ value: s.name, label: s.name })),
+                        { value: 'Other', label: copy.somethingElse },
+                      ]}
+                    />
                   </div>
                   <Field label={copy.message} name="message" as="textarea" required className="md:col-span-2" error={state.errors?.message} />
                   {state.status === 'error' && state.message && (

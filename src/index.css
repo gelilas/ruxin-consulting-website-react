@@ -212,6 +212,18 @@
   select {
     font-family: var(--font-body);
   }
+  /* Browser autofill paints a pale-blue box that hides the white labels/text
+     on dark sections. Repaint it with the section's own background. */
+  #contact input:-webkit-autofill,
+  #contact input:-webkit-autofill:hover,
+  #contact input:-webkit-autofill:focus,
+  #contact textarea:-webkit-autofill {
+    -webkit-text-fill-color: #fff;
+    caret-color: #fff;
+    -webkit-box-shadow: 0 0 0 1000px var(--brand-wine-red) inset;
+    box-shadow: 0 0 0 1000px var(--brand-wine-red) inset;
+    transition: background-color 9999s ease-out 0s;
+  }
   ::selection {
     background: var(--brand-wine-red);
     color: var(--brand-vanilla-white);
