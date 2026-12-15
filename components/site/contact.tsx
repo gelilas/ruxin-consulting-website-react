@@ -285,6 +285,12 @@ export function Contact() {
                   className="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2"
                   exit={{ opacity: 0 }}
                 >
+                  <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+                    <label>
+                      Website
+                      <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+                    </label>
+                  </div>
                   <Field label={copy.name} name="name" required autoComplete="name" error={state.errors?.name} />
                   <Field label={copy.email} name="email" type="email" required autoComplete="email" error={state.errors?.email} />
                   <Field label={copy.phone} name="phone" type="tel" autoComplete="tel" />
