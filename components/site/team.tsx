@@ -26,12 +26,12 @@ export function Team() {
               id="team-heading"
               lines={['The people', 'behind Ruxin.']}
               accentLast
-              accentClassName="text-ink/40"
+              accentClassName="text-ink/70"
               className="mt-7 text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
             />
           </div>
           <Reveal delay={0.15} className="lg:col-span-4 lg:col-start-9">
-            <p className="text-pretty leading-relaxed text-ink/60">
+            <p className="text-pretty leading-relaxed text-ink/70">
               Strategists, operators, analysts, and advisors — a multidisciplinary team connected by one standard: results that last.
             </p>
           </Reveal>
@@ -43,13 +43,13 @@ export function Team() {
               <article className="group relative">
                 <div className="relative aspect-[4/5] overflow-hidden bg-paper">
                   <img
-                    src={person.image || '/placeholder.svg'}
+                    src={person.image}
                     alt={`Portrait of ${person.name}, ${person.role}`}
                     className="absolute inset-0 size-full object-cover grayscale-[35%] transition-all duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 group-hover:grayscale-0"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent opacity-70 transition-opacity duration-700 group-hover:opacity-100" />
                   <div className="absolute inset-x-0 bottom-0 p-5">
-                    <p className="max-h-0 overflow-hidden text-sm leading-relaxed text-white/80 opacity-0 transition-all duration-700 group-focus-within:max-h-40 group-focus-within:opacity-100 group-hover:max-h-40 group-hover:opacity-100 max-md:max-h-40 max-md:opacity-100">
+                    <p className="max-h-0 overflow-hidden text-sm leading-relaxed text-white/85 opacity-0 transition-all duration-700 group-focus-within:max-h-40 group-focus-within:opacity-100 group-hover:max-h-40 group-hover:opacity-100 max-md:max-h-40 max-md:opacity-100">
                       {person.bio}
                     </p>
                   </div>
@@ -58,17 +58,19 @@ export function Team() {
                 <div className="mt-5 flex items-start justify-between gap-4 transition-transform duration-500 group-hover:translate-x-1">
                   <div>
                     <h3 className="text-lg font-semibold tracking-tight">{person.name}</h3>
-                    <p className="mt-1 text-sm text-ink/55">{person.role}</p>
+                    <p className="mt-1 text-sm text-ink/70">{person.role}</p>
                   </div>
+                  {person.linkedin && (
                   <a
                     href={person.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex size-10 shrink-0 items-center justify-center rounded-full border border-ink/12 text-ink/60 transition-colors hover:border-ruxin hover:bg-ruxin hover:text-white"
+                    className="flex size-10 shrink-0 items-center justify-center rounded-full border border-ink/12 text-ink/70 transition-colors hover:border-ruxin hover:bg-ruxin hover:text-white"
                     aria-label={`${person.name} on LinkedIn`}
                   >
                     <Linkedin className="size-3.5" />
                   </a>
+                  )}
                 </div>
                 <span className="mt-5 block h-px w-full bg-ink/10" aria-hidden="true">
                   <span className="block h-full w-0 bg-ruxin transition-all duration-700 group-hover:w-full" />

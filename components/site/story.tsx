@@ -44,37 +44,21 @@ function Hero() {
     <section ref={ref} aria-labelledby="hero-heading" className="relative flex min-h-svh items-end lg:items-center">
       <motion.div style={{ y, opacity }} className="relative mx-auto w-full max-w-[1440px] px-5 pb-20 pt-[48svh] md:px-10 lg:pb-0 lg:pt-0">
         <div className="max-w-2xl xl:max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE, delay: 0.5 }}
-          >
+          <div>
             <Eyebrow dark>{hero.eyebrow}</Eyebrow>
-          </motion.div>
+          </div>
           <SplitHeading
             as="h1"
             id="hero-heading"
             animateOnMount
-            delay={0.7}
+            instant
             lines={hero.headline}
             accentLast
             accentClassName="text-ruxin"
-            className="mt-7 text-balance text-[clamp(2.6rem,6.4vw,6rem)] font-semibold leading-[0.98] tracking-[-0.035em]"
+            className="mt-7 text-balance text-[clamp(2.2rem,4.8vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
           />
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: EASE, delay: 1.3 }}
-            className="mt-8 max-w-xl text-pretty text-base leading-relaxed text-ink/65 md:text-lg"
-          >
-            {hero.body}
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: EASE, delay: 1.5 }}
-            className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
-          >
+          <p className="mt-8 max-w-xl text-pretty text-base leading-relaxed text-ink/75 md:text-lg">{hero.body}</p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Magnetic>
               <a
                 href={hero.primaryCta.href}
@@ -93,7 +77,7 @@ function Hero() {
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
               </a>
             </Magnetic>
-          </motion.div>
+          </div>
         </div>
       </motion.div>
 
@@ -102,7 +86,7 @@ function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 3.4, duration: 1 }}
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-ink/40 transition-colors hover:text-ink lg:flex"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 font-mono text-sm uppercase tracking-[0.3em] text-ink/70 transition-colors hover:text-ink lg:flex"
       >
         Scroll
         <ArrowDown className="size-3.5 motion-safe:animate-bounce" aria-hidden="true" />
@@ -133,17 +117,17 @@ function About() {
             className="mt-7 text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
           />
           <Reveal delay={0.2}>
-            <p className="mt-8 text-pretty text-base leading-relaxed text-ink/65 md:text-lg">{about.body}</p>
+            <p className="mt-8 text-pretty text-base leading-relaxed text-ink/70 md:text-lg">{about.body}</p>
           </Reveal>
           <Reveal delay={0.25}>
-            <div className="mt-8 space-y-4 text-pretty text-sm leading-relaxed text-ink/60 md:text-base">
+            <div className="mt-8 space-y-4 text-pretty text-sm leading-relaxed text-ink/70 md:text-base">
               {about.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
           </Reveal>
           <Reveal delay={0.3}>
-            <ol className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ink/50">
+            <ol className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-sm uppercase tracking-[0.18em] text-ink/70">
               {about.stages.map((s, i) => (
                 <li key={s} className="flex items-center gap-3">
                   <span className={i === about.stages.length - 1 ? 'text-ruxin' : ''}>{s}</span>
@@ -194,7 +178,7 @@ function PurposeToggle() {
               onClick={() => setActiveId(panel.id)}
               className={cn(
                 'relative rounded-full px-5 py-2 text-sm font-medium transition-colors',
-                selected ? 'text-white' : 'text-ink/55 hover:text-ink',
+                selected ? 'text-white' : 'text-ink/70 hover:text-ink',
               )}
             >
               {selected && (
@@ -253,7 +237,7 @@ function Values() {
           <ul className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
             {about.values.map((value, index) => (
               <Reveal key={value.title} as="li" delay={index * 0.05}>
-                <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-ruxin">{value.title}</h3>
+                <h3 className="font-mono text-sm uppercase tracking-[0.18em] text-ruxin">{value.title}</h3>
                 <p className="mt-2 text-pretty text-sm leading-relaxed text-ink/70">{value.body}</p>
               </Reveal>
             ))}
@@ -339,7 +323,7 @@ function ServicesIntro() {
             className="mt-7 text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
           />
           <Reveal delay={0.2}>
-            <p className="mt-8 text-lg text-ink/65 md:text-xl">
+            <p className="mt-8 text-lg text-ink/70 md:text-xl">
               Five services. <span className="text-ink">One reliable partner.</span>
             </p>
           </Reveal>
@@ -353,12 +337,12 @@ function ServicesIntro() {
                     className="group flex items-center justify-between border-b border-ink/10 py-4 text-sm text-ink/70 transition-colors hover:text-ink"
                   >
                     <span className="flex items-center gap-5">
-                      <span className="flex size-7 items-center justify-center bg-ruxin font-mono text-[10px] text-white">
+                      <span className="flex size-7 items-center justify-center bg-ruxin font-mono text-sm text-white">
                         {s.number}
                       </span>
                       {s.name}
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink/35">
+                    <span className="font-mono text-sm uppercase tracking-[0.18em] text-ink/70">
                       {s.concept.join(' → ')}
                     </span>
                   </a>

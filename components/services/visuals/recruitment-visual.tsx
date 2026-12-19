@@ -112,7 +112,7 @@ export function RecruitmentVisual() {
           <rect x={opportunity.x - 28} y={opportunity.y - 28} width={56} height={56} fill="#0c0c0c" stroke="rgba(255,255,255,0.35)" />
           <rect x={opportunity.x - 12} y={opportunity.y - 6} width={24} height={16} fill="none" stroke="#fff" strokeWidth={1.25} />
           <path d={`M ${opportunity.x - 5} ${opportunity.y - 6} v -4 h 10 v 4`} fill="none" stroke="#fff" strokeWidth={1.25} />
-          <text x={opportunity.x} y={opportunity.y + 50} textAnchor="middle" className="fill-white/70 font-mono text-[10px] uppercase tracking-[0.14em]">
+          <text x={opportunity.x} y={opportunity.y + 50} textAnchor="middle" className="fill-white/70 font-mono text-sm uppercase tracking-[0.14em]">
             Opportunity
           </text>
           <text x={opportunity.x} y={opportunity.y + 66} textAnchor="middle" className="fill-white/40 font-mono text-[9px] uppercase tracking-[0.14em]">

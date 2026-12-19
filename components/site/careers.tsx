@@ -3,11 +3,9 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, ArrowUpRight, Briefcase, Clock, MapPin, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { careers as careersShape } from '@/lib/content'
+import type { Job } from '@/lib/content'
 import { useSiteContent } from '@/lib/site-content'
 import { EASE, Eyebrow, Reveal, SplitHeading } from '@/components/motion/primitives'
-
-type Job = (typeof careersShape.jobs)[number]
 
 export function Careers() {
   const { careers } = useSiteContent()
@@ -30,7 +28,7 @@ export function Careers() {
               className="mt-7 text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
             />
             <Reveal delay={0.15}>
-              <p className="mt-8 max-w-md text-pretty text-lg leading-relaxed text-ink/60">{careers.body}</p>
+              <p className="mt-8 max-w-md text-pretty text-lg leading-relaxed text-ink/70">{careers.body}</p>
             </Reveal>
             <Reveal delay={0.25}>
               <ul className="mt-10 space-y-3 border-t border-ink/10 pt-8">
@@ -46,7 +44,7 @@ export function Careers() {
 
           <div className="lg:col-span-7">
             <Reveal>
-              <p className="flex items-center justify-between border-b border-ink/10 pb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/40">
+              <p className="flex items-center justify-between border-b border-ink/10 pb-4 font-mono text-sm uppercase tracking-[0.2em] text-ink/70">
                 <span>Open positions</span>
                 <span>{String(careers.jobs.length).padStart(2, '0')} roles</span>
               </p>
@@ -65,15 +63,15 @@ export function Careers() {
                   >
                     <span className="absolute inset-0 origin-left scale-x-0 bg-ruxin/[0.06] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" aria-hidden="true" />
                     <span className="relative">
-                      <span className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ruxin">
+                      <span className="flex items-center gap-3 font-mono text-sm uppercase tracking-[0.18em] text-ruxin">
                         {j.department}
                       </span>
                       <span className="mt-2 block text-xl font-semibold tracking-tight transition-transform duration-500 group-hover:translate-x-2 md:text-2xl">
                         {j.title}
                       </span>
-                      <span className="mt-2 block max-w-lg text-sm text-ink/50">{j.summary}</span>
+                      <span className="mt-2 block max-w-lg text-sm text-ink/70">{j.summary}</span>
                     </span>
-                    <span className="relative flex shrink-0 items-center gap-5 text-xs text-ink/50">
+                    <span className="relative flex shrink-0 items-center gap-5 text-xs text-ink/70">
                       <span className="flex items-center gap-1.5">
                         <MapPin className="size-3.5" aria-hidden="true" />
                         {j.location}
@@ -161,7 +159,7 @@ function JobDrawer({ job, onClose }: { job: Job | null; onClose: () => void }) {
             transition={{ duration: 0.6, ease: EASE }}
           >
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-ink/8 bg-cream/90 px-6 py-4 backdrop-blur md:px-10">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ruxin">{job.department}</p>
+              <p className="font-mono text-sm uppercase tracking-[0.2em] text-ruxin">{job.department}</p>
               <button
                 type="button"
                 onClick={onClose}
@@ -211,7 +209,7 @@ function JobDrawer({ job, onClose }: { job: Job | null; onClose: () => void }) {
 function DrawerList({ title, items }: { title: string; items: string[] }) {
   return (
     <div className="mt-10">
-      <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/45">{title}</h4>
+      <h4 className="font-mono text-sm uppercase tracking-[0.2em] text-ink/70">{title}</h4>
       <ul className="mt-4 divide-y divide-ink/8 border-y border-ink/8">
         {items.map((item) => (
           <li key={item} className="flex gap-4 py-3.5 text-sm leading-relaxed">

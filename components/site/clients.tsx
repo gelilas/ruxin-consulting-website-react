@@ -32,7 +32,7 @@ function ClientMark({ client, i }: { client: (typeof clientShape)[number]; i: nu
       ) : (
         <span
           className={cn(
-            'flex items-center gap-2 text-xl text-ink/35 transition-all duration-500 group-hover:scale-105 group-hover:text-ink',
+            'flex items-center gap-2 text-xl text-ink/70 transition-all duration-500 group-hover:scale-105 group-hover:text-ink',
             markStyles[i % markStyles.length],
           )}
         >
@@ -68,7 +68,7 @@ export function Clients() {
               accentClassName="text-ruxin"
               className="text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
             />
-            <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-ink/65">
+            <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-ink/70">
               Varying scales and complexities, with tailored solutions for each business.
             </p>
           </div>
@@ -138,7 +138,7 @@ function ClientVoices() {
                   {item.logo ? (
                     <img src={item.logo} alt="" className="max-h-full max-w-full object-contain" />
                   ) : (
-                    <span className="px-1 text-center text-[10px] font-semibold tracking-wide text-ink/70">{item.mark}</span>
+                    <span className="px-1 text-center text-sm font-semibold tracking-wide text-ink/70">{item.mark}</span>
                   )}
                   {selected && (
                     <motion.span
@@ -177,7 +177,7 @@ function ClientVoices() {
                 ) : null}
                 <figcaption>
                   <p className="font-semibold tracking-tight">{active.company}</p>
-                  <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-ruxin">{active.detail}</p>
+                  <p className="mt-1 font-mono text-sm uppercase tracking-[0.18em] text-ruxin">{active.detail}</p>
                 </figcaption>
               </div>
               <blockquote className="mt-6 text-pretty text-xl font-medium leading-snug tracking-tight text-ink md:text-[1.7rem] md:leading-snug">
@@ -215,7 +215,7 @@ export function WhyChoose() {
             accentClassName="text-ruxin"
             className="text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
           />
-          <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ink/65">{whyChoose.body}</p>
+          <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ink/70">{whyChoose.body}</p>
         </div>
       </div>
       <ul className="mt-16 grid gap-10 md:grid-cols-2">
@@ -223,7 +223,7 @@ export function WhyChoose() {
           <li key={item.title} className="grid gap-5 border-t border-ink/10 pt-6 sm:grid-cols-[148px_1fr]">
             <img src={item.image} alt="" className="aspect-[4/3] w-full object-cover" />
             <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-ruxin">{item.title}</h3>
+              <h3 className="font-mono text-sm uppercase tracking-[0.18em] text-ruxin">{item.title}</h3>
               <p className="mt-3 text-pretty leading-relaxed text-ink/70">{item.body}</p>
             </div>
           </li>

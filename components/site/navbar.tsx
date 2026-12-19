@@ -21,7 +21,7 @@ export function Logo({ className, light = true, mark = 'red' }: { className?: st
       </span>
       <span className="flex flex-col leading-none">
         <span className={cn('text-[17px] font-bold tracking-[0.18em]', light ? 'text-white' : 'text-ink')}>RUXIN</span>
-        <span className={cn('mt-1 font-mono text-[8.5px] tracking-[0.42em]', light ? 'text-mute' : 'text-ink/45')}>
+        <span className={cn('mt-1 font-mono text-[8.5px] tracking-[0.42em]', light ? 'text-mute' : 'text-ink/70')}>
           CONSULTING
         </span>
       </span>
@@ -87,7 +87,7 @@ export function Navbar() {
                     href={link.href}
                     className={cn(
                       'relative px-3.5 py-2 text-[13px] tracking-wide transition-colors',
-                      isActive ? 'text-white' : 'text-white/75 hover:text-white',
+                      isActive ? 'text-white' : 'text-white/85 hover:text-white',
                     )}
                   >
                     {link.label}
@@ -152,7 +152,7 @@ export function Navbar() {
                     className="flex items-baseline justify-between py-4 text-3xl font-medium tracking-tight text-white"
                   >
                     {link.label}
-                    <span className="font-mono text-xs text-white/55">0{i + 1}</span>
+                    <span className="font-mono text-xs text-white/85">0{i + 1}</span>
                   </a>
                 </motion.li>
               ))}

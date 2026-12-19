@@ -119,9 +119,9 @@ export function ServicesSection() {
 
       <div className="relative mx-auto max-w-[1440px] px-5 pt-10 md:px-10">
         <div className="flex items-end justify-between border-b border-ink/10 pb-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-ink/45">Capabilities</p>
+          <p className="font-mono text-sm uppercase tracking-[0.22em] text-ink/70">Capabilities</p>
           <div className="flex items-center gap-4">
-            <p className="font-mono text-[11px] tracking-[0.2em] text-ink/45" aria-live="polite">
+            <p className="font-mono text-sm tracking-[0.2em] text-ink/70" aria-live="polite">
               <span className="text-ink">{service.number}</span> / {String(services.length).padStart(2, '0')}
             </p>
             {!reduce && (
@@ -170,8 +170,8 @@ export function ServicesSection() {
                   >
                     <span
                       className={cn(
-                        'font-mono text-[11px] transition-colors',
-                        isActive ? 'text-white' : 'text-ink/40',
+                        'font-mono text-sm transition-colors',
+                        isActive ? 'text-white' : 'text-ink/70',
                       )}
                     >
                       {s.number}
@@ -180,7 +180,7 @@ export function ServicesSection() {
                     <span
                       className={cn(
                         'text-sm font-medium transition-all duration-500 lg:text-[clamp(1.5rem,2.4vw,2.25rem)] lg:font-semibold lg:tracking-tight',
-                        isActive ? 'text-white lg:translate-x-1' : 'text-ink/50 group-hover:text-ink/80',
+                        isActive ? 'text-white lg:translate-x-1' : 'text-ink/70 group-hover:text-ink/80',
                       )}
                     >
                       {s.name}
@@ -328,7 +328,7 @@ function ServiceDetails({ index }: { index: number }) {
   return (
     <div>
       <h3 className="text-balance text-2xl font-semibold leading-tight tracking-tight md:text-3xl">{s.title}</h3>
-      <p className="mt-4 max-w-md text-pretty leading-relaxed text-ink/60">{s.description}</p>
+      <p className="mt-4 max-w-md text-pretty leading-relaxed text-ink/70">{s.description}</p>
       <ul className="mt-6 flex flex-wrap gap-2">
         {s.capabilities.map((c) => (
           <li key={c} className="rounded-full border border-ink/12 px-3 py-1.5 text-xs text-ink/70">
@@ -352,7 +352,7 @@ function ConceptChain({ index }: { index: number }) {
   const s = services[index]
   if (!s) return null
   return (
-    <div className="mt-4 flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/40 md:text-[11px]">
+    <div className="mt-4 flex items-center justify-between gap-4 font-mono text-sm uppercase tracking-[0.18em] text-ink/70 md:text-sm">
       <AnimatePresence mode="wait">
         <motion.ol
           key={s.id}
@@ -364,7 +364,7 @@ function ConceptChain({ index }: { index: number }) {
         >
           {s.concept.map((c, i) => (
             <li key={c} className="flex items-center gap-3">
-              <span className={i === s.concept.length - 1 ? 'text-ruxin' : 'text-ink/60'}>{c}</span>
+              <span className={i === s.concept.length - 1 ? 'text-ruxin' : 'text-ink/70'}>{c}</span>
               {i < s.concept.length - 1 && <span aria-hidden="true">{'→'}</span>}
             </li>
           ))}

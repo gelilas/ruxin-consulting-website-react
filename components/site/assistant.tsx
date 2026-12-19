@@ -87,7 +87,7 @@ export function Assistant() {
                 </span>
                 <div>
                   <p className="text-sm font-semibold">Ruxin Assistant</p>
-                  <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
+                  <p className="flex items-center gap-1.5 font-mono text-sm uppercase tracking-[0.16em] text-white/85">
                     <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
                     Online
                   </p>
@@ -99,7 +99,7 @@ export function Assistant() {
                   setOpen(false)
                   triggerRef.current?.focus()
                 }}
-                className="relative flex size-9 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+                className="relative flex size-9 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/10 hover:text-white"
                 aria-label="Close assistant"
               >
                 <X className="size-4" />
@@ -130,7 +130,7 @@ export function Assistant() {
                           key={l.label}
                           href={l.href}
                           onClick={() => setOpen(false)}
-                          className="rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/80 transition-colors hover:border-ruxin hover:text-white"
+                          className="rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/85 transition-colors hover:border-ruxin hover:text-white"
                         >
                           {l.label} {'→'}
                         </a>
@@ -153,14 +153,14 @@ export function Assistant() {
               )}
               {showSuggestions && (
                 <div className="pt-2">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">Suggested</p>
+                  <p className="font-mono text-sm uppercase tracking-[0.16em] text-white/85">Suggested</p>
                   <ul className="mt-3 flex flex-col gap-2">
                     {assistant.suggestions.map((s) => (
                       <li key={s}>
                         <button
                           type="button"
                           onClick={() => send(s)}
-                          className="group flex w-full items-center justify-between rounded-xl border border-white/10 px-4 py-3 text-left text-sm text-white/80 transition-colors hover:border-white/25 hover:bg-white/[0.04]"
+                          className="group flex w-full items-center justify-between rounded-xl border border-white/10 px-4 py-3 text-left text-sm text-white/85 transition-colors hover:border-white/25 hover:bg-white/[0.04]"
                         >
                           {s}
                           <span className="text-ruxin transition-transform group-hover:translate-x-0.5" aria-hidden="true">
@@ -195,7 +195,7 @@ export function Assistant() {
                 placeholder="Ask about services, careers…"
                 maxLength={2000}
                 autoComplete="off"
-                className="h-11 flex-1 rounded-full bg-white/[0.06] px-4 text-sm text-white placeholder:text-white/35 outline-none focus-visible:ring-1 focus-visible:ring-ruxin"
+                className="h-11 flex-1 rounded-full bg-white/[0.06] px-4 text-sm text-white placeholder:text-white/85 outline-none focus-visible:ring-1 focus-visible:ring-ruxin"
               />
               <button
                 type="submit"

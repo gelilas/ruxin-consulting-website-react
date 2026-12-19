@@ -62,10 +62,10 @@ export function Testimonials() {
                 <p className="mt-5 text-lg font-semibold tracking-[0.2em] text-ink">{t.mark}</p>
               </motion.div>
             </AnimatePresence>
-            <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.22em] text-neutral-500">Testimonials</p>
+            <p className="mt-8 font-mono text-sm uppercase tracking-[0.22em] text-neutral-500">Testimonials</p>
             <p className="mt-3 font-mono text-sm text-ink" aria-live="polite">
               <span className="font-semibold">{String(index + 1).padStart(2, '0')}</span>
-              <span className="text-ink/40"> / {String(testimonials.length).padStart(2, '0')}</span>
+              <span className="text-ink/70"> / {String(testimonials.length).padStart(2, '0')}</span>
             </p>
           </div>
           <div className="flex gap-2">
@@ -120,13 +120,13 @@ export function Testimonials() {
                     {t.quote}
                     <span className="text-ruxin">{'”'}</span>
                   </p>
-                  <p className="mt-6 max-w-2xl text-pretty leading-relaxed text-ink/60">{t.detail}</p>
+                  <p className="mt-6 max-w-2xl text-pretty leading-relaxed text-ink/70">{t.detail}</p>
                 </blockquote>
                 <figcaption className="mt-10 flex items-center gap-4">
                   <span className="h-px w-10 bg-ruxin" aria-hidden="true" />
                   <span>
                     <span className="block font-medium">{t.name}</span>
-                    <span className="block text-sm text-ink/55">
+                    <span className="block text-sm text-ink/70">
                       {t.role}, {t.company}
                     </span>
                   </span>

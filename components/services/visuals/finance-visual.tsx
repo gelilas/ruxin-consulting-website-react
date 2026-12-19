@@ -45,7 +45,7 @@ export function FinanceVisual() {
             key={n}
             x={90 + ((i * 67) % 480)}
             y={130 + ((i * 97) % 250)}
-            className="fill-white/40 font-mono text-[10px]"
+            className="fill-white/40 font-mono text-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: [0, 0.8, 0], y: [130 + ((i * 97) % 250), 110 + ((i * 97) % 250)] }}
             transition={{ delay: d(0.1 + i * 0.12), duration: dur(1.8) }}
@@ -123,8 +123,8 @@ export function FinanceVisual() {
           +{pct}
           <span className="text-ruxin">%</span>
         </span>
-        <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/55">Business Performance</span>
-        <span className="mt-2 w-fit rounded-sm border border-white/15 px-1.5 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.16em] text-white/40">
+        <span className="mt-2 font-mono text-sm uppercase tracking-[0.18em] text-white/85">Business Performance</span>
+        <span className="mt-2 w-fit rounded-sm border border-white/15 px-1.5 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.16em] text-white/85">
           Illustrative demo data
         </span>
       </motion.div>

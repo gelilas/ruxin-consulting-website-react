@@ -6,6 +6,7 @@ import { Clients, WhyChoose } from '@/components/site/clients'
 import { Contact } from '@/components/site/contact'
 import { Footer } from '@/components/site/footer'
 import { Assistant } from '@/components/site/assistant'
+import { WhatsAppButton } from '@/components/site/whatsapp'
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
       </main>
       <Footer />
       <Assistant />
+      <WhatsAppButton />
     </>
   )
 }

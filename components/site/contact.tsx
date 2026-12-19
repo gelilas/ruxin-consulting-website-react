@@ -62,7 +62,7 @@ function Field({
       <label
         htmlFor={id}
         className={cn(
-          'pointer-events-none absolute left-0 top-1 font-mono text-[10.5px] uppercase tracking-[0.18em] text-white/55 transition-colors peer-focus:text-white',
+          'pointer-events-none absolute left-0 top-1 font-mono text-sm uppercase tracking-[0.18em] text-white/85 transition-colors peer-focus:text-white',
         )}
       >
         {label}
@@ -86,7 +86,7 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-heading" className="relative overflow-hidden bg-ruxin py-24 text-white md:py-36">
       <div className="relative mx-auto max-w-[1440px] px-5 md:px-10">
         <Reveal>
-          <Eyebrow dark mark="white" className="text-white/70">
+          <Eyebrow dark mark="white" className="text-white/85">
             Contact
           </Eyebrow>
         </Reveal>
@@ -94,7 +94,7 @@ export function Contact() {
           id="contact-heading"
           lines={["Let's build", "what's next."]}
           accentLast
-          accentClassName="text-white/55"
+          accentClassName="text-white/85"
           className="mt-7 text-balance text-[clamp(3rem,9vw,8.5rem)] font-semibold leading-[0.92] tracking-[-0.045em]"
         />
 
@@ -102,7 +102,7 @@ export function Contact() {
           <div className="lg:col-span-4">
             <Reveal>
               <img src="/profile/contact.jpg" alt="A Ruxin consultant speaking with a client" className="mb-8 aspect-[4/3] w-full object-cover" />
-              <p className="max-w-sm text-pretty text-lg leading-relaxed text-white/75">
+              <p className="max-w-sm text-pretty text-lg leading-relaxed text-white/85">
                 Have a challenge, opportunity, or idea? {"Let's"} start a conversation.
               </p>
             </Reveal>
@@ -117,7 +117,7 @@ export function Contact() {
                   <div key={label} className="flex items-start gap-4 py-5">
                     <Icon className="mt-0.5 size-4 text-white" aria-hidden="true" />
                     <div>
-                      <dt className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-white/55">{label}</dt>
+                      <dt className="font-mono text-sm uppercase tracking-[0.18em] text-white/85">{label}</dt>
                       <dd className="mt-1.5">
                         {href ? (
                           <a href={href} className="text-white transition-colors hover:text-cream">
@@ -149,9 +149,17 @@ export function Contact() {
                     <Check className="size-5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-6 text-3xl font-semibold tracking-tight">Thank you{state.name ? `, ${state.name}` : ''}.</h3>
-                  <p className="mt-3 max-w-md text-white/70">
-                    Your message is on its way. A member of the Ruxin team will be in touch within one business day.
+                  <p className="mt-3 max-w-md text-white/85">
+                    One last step: send your enquiry from your email app. If it did not open, use the button below or write to {company.email}.
                   </p>
+                  {state.mailto && (
+                    <a
+                      href={state.mailto}
+                      className="mt-6 inline-flex h-12 items-center rounded-full bg-cream px-6 text-sm font-medium text-ink transition-colors hover:bg-white"
+                    >
+                      Open email to send
+                    </a>
+                  )}
                 </motion.div>
               ) : (
                 <motion.form key="form" action={action} noValidate className="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2" exit={{ opacity: 0 }}>
@@ -162,7 +170,7 @@ export function Contact() {
                   <div className="relative md:col-span-2">
                     <label
                       htmlFor={serviceId}
-                      className="absolute left-0 top-1 font-mono text-[10.5px] uppercase tracking-[0.18em] text-white/55"
+                      className="absolute left-0 top-1 font-mono text-sm uppercase tracking-[0.18em] text-white/85"
                     >
                       Service
                     </label>
@@ -182,7 +190,7 @@ export function Contact() {
                       ))}
                       <option value="Other">Something else</option>
                     </select>
-                    <span className="pointer-events-none absolute bottom-4 right-0 text-white/50" aria-hidden="true">
+                    <span className="pointer-events-none absolute bottom-4 right-0 text-white/85" aria-hidden="true">
                       {'↓'}
                     </span>
                   </div>
@@ -192,6 +200,9 @@ export function Contact() {
                       {state.message}
                     </p>
                   )}
+                  <p className="text-sm text-white/85 md:col-span-2">
+                    We use the details you enter only to reply to your enquiry.
+                  </p>
                   <div className="md:col-span-2">
                     <Magnetic>
                       <button

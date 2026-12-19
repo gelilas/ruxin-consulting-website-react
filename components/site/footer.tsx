@@ -18,7 +18,7 @@ function Column({
 }) {
   return (
     <div>
-      <h3 className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ruxin">{title}</h3>
+      <h3 className="font-mono text-sm uppercase tracking-[0.2em] text-ruxin">{title}</h3>
       <ul className="mt-5 space-y-3">
         {links.map((l) => (
           <li key={l.label}>
@@ -70,7 +70,7 @@ export function Footer() {
           RUXIN
         </p>
 
-        <div className="mt-6 flex flex-col-reverse items-start justify-between gap-6 border-t border-ink/10 pt-8 text-xs text-ink/45 md:flex-row md:items-center">
+        <div className="mt-6 flex flex-col-reverse items-start justify-between gap-6 border-t border-ink/10 pt-8 text-xs text-ink/70 md:flex-row md:items-center">
           <p>{'© 2026 Ruxin Consulting. All rights reserved.'}</p>
           <a href="#top" className="group inline-flex items-center gap-2 transition-colors hover:text-ruxin">
             Back to top
