@@ -53,7 +53,7 @@ export function SplitHeading({
   delay?: number
   accentLast?: boolean
   animateOnMount?: boolean
-  /** Render the final state immediately, with no entrance animation (use for above-the-fold text). */
+  /** Show the final state immediately, with no entrance animation (above-the-fold text). */
   instant?: boolean
   id?: string
   accentClassName?: string

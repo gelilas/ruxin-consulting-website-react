@@ -40,9 +40,13 @@ function Hero() {
       <div className="absolute inset-0 bg-gradient-to-r from-ruxin/55 via-ruxin/20 to-ruxin/5" aria-hidden="true" />
       <motion.div style={{ y, opacity }} className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-20 pt-[48svh] md:px-10 lg:pb-0 lg:pt-0">
         <div className="max-w-2xl xl:max-w-3xl">
-          <div>
-            <Eyebrow dark>{hero.eyebrow}</Eyebrow>
-          </div>
+          {hero.eyebrow && (
+            <div>
+              <Eyebrow icon={Flag} dark mark="white" className="text-white/85">
+                {hero.eyebrow}
+              </Eyebrow>
+            </div>
+          )}
           <SplitHeading
             as="h1"
             id="hero-heading"
@@ -50,10 +54,10 @@ function Hero() {
             instant
             lines={hero.headline}
             accentLast
-            accentClassName="text-ruxin"
-            className="mt-7 text-balance text-[clamp(2.2rem,4.8vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
+            accentClassName="text-white/85"
+            className={cn(hero.eyebrow && 'mt-7', 'text-balance text-[clamp(2.2rem,4.8vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white')}
           />
-          <p className="mt-8 max-w-xl text-pretty text-base leading-relaxed text-ink/75 md:text-lg">{hero.body}</p>
+          <p className="mt-8 max-w-xl text-pretty text-base leading-relaxed text-white/90 md:text-lg">{hero.body}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Magnetic>
               <a
@@ -84,7 +88,7 @@ function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 3.4, duration: 1 }}
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 font-mono text-sm uppercase tracking-[0.3em] text-ink/70 transition-colors hover:text-ink lg:flex"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 font-mono text-sm uppercase tracking-[0.3em] text-white/85 transition-colors hover:text-white lg:flex"
       >
         {copy.scroll}
         <ArrowDown className="size-3.5 motion-safe:animate-bounce" aria-hidden="true" />
@@ -106,36 +110,21 @@ function About() {
     <section id="about" aria-labelledby="about-heading" className="relative isolate overflow-hidden bg-cream">
       <div className="pointer-events-none absolute -right-32 top-24 -z-10 size-[520px] rounded-full bg-ruxin/10 blur-3xl" aria-hidden="true" />
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 py-28 text-ink md:px-10 md:py-36">
-        <div className="max-w-xl lg:max-w-[34rem]">
-          <Reveal>
-            <Eyebrow>{about.eyebrow}</Eyebrow>
-          </Reveal>
-          <SplitHeading
-            id="about-heading"
-            lines={about.headline}
-            accentLast
-            accentClassName="text-ruxin"
-            className="mt-7 text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
-          />
-          <Reveal delay={0.2}>
-            <p className="mt-8 text-pretty text-base leading-relaxed text-ink/70 md:text-lg">{about.body}</p>
-          </Reveal>
-          <Reveal delay={0.25}>
-            <div className="mt-8 space-y-4 text-pretty text-sm leading-relaxed text-ink/70 md:text-base">
-              {about.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </Reveal>
-          <Reveal delay={0.3}>
-            <ol className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-sm uppercase tracking-[0.18em] text-ink/70">
-              {about.stages.map((s, i) => (
-                <li key={s} className="flex items-center gap-3">
-                  <span className={i === about.stages.length - 1 ? 'text-ruxin' : ''}>{s}</span>
-                  {i < about.stages.length - 1 && <ArrowRight className="size-3" aria-hidden="true" />}
-                </li>
-              ))}
-            </ol>
+        <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-8">
+            <Reveal>
+              <Eyebrow icon={Building2}>{about.eyebrow}</Eyebrow>
+            </Reveal>
+            <SplitHeading
+              id="about-heading"
+              lines={about.headline}
+              accentLast
+              accentClassName="text-ruxin"
+              className="mt-7 text-balance text-[clamp(2.4rem,5.4vw,5.5rem)] font-semibold leading-[1] tracking-[-0.035em]"
+            />
+          </div>
+          <Reveal delay={0.2} className="lg:col-span-4">
+            <p className="text-pretty text-base leading-relaxed text-ink/70 md:text-lg">{about.body}</p>
           </Reveal>
         </div>
 
@@ -159,7 +148,7 @@ function About() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.5, duration: 0.7, ease: EASE }}
-              className="absolute left-[62%] top-6 flex size-28 items-center justify-center rounded-full bg-ruxin p-4 text-center text-[10px] font-medium uppercase leading-snug tracking-[0.16em] text-white shadow-[0_20px_40px_-20px_rgba(130,7,16,0.7)] md:size-36 md:text-[11px]"
+              className="absolute left-[62%] top-6 flex size-28 items-center justify-center rounded-full bg-ruxin p-4 text-center text-sm font-medium uppercase leading-snug tracking-[0.16em] text-white shadow-[0_20px_40px_-20px_rgba(130,7,16,0.7)] md:size-36 md:text-sm"
             >
               <motion.span
                 aria-hidden="true"
@@ -173,7 +162,7 @@ function About() {
 
           <div className="lg:col-span-6">
             <Reveal delay={0.1}>
-              <div className="space-y-4 text-pretty text-sm leading-relaxed text-ink/65 md:text-base">
+              <div className="space-y-4 text-pretty text-sm leading-relaxed text-ink/70 md:text-base">
                 {about.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -220,12 +209,12 @@ function JourneySteps({ stages }: { stages: string[] }) {
             <span
               className={cn(
                 'relative flex size-10 items-center justify-center rounded-full border font-mono text-xs transition-all duration-500',
-                i <= lit ? 'scale-105 border-ruxin bg-ruxin text-white' : 'border-ink/20 bg-cream text-ink/50',
+                i <= lit ? 'scale-105 border-ruxin bg-ruxin text-white' : 'border-ink/20 bg-cream text-ink/70',
               )}
             >
               {i + 1}
             </span>
-            <span className={cn('font-mono text-[11px] uppercase tracking-[0.18em] transition-colors', i <= lit ? 'text-ruxin' : 'text-ink/60')}>{stage}</span>
+            <span className={cn('font-mono text-sm uppercase tracking-[0.18em] transition-colors', i <= lit ? 'text-ruxin' : 'text-ink/70')}>{stage}</span>
           </li>
         ))}
       </ol>
@@ -241,51 +230,18 @@ function PurposeCards() {
   ]
 
   return (
-    <div className="mt-10 max-w-lg">
-      <div role="tablist" aria-label="Vision and mission" onKeyDown={onKeyDown} className="inline-flex rounded-full bg-white/80 p-1 ring-1 ring-ink/10">
-        {panels.map((panel) => {
-          const selected = panel.id === active.id
-          return (
-            <button
-              key={panel.id}
-              id={`purpose-tab-${panel.id}`}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              aria-controls="purpose-panel"
-              tabIndex={selected ? 0 : -1}
-              onClick={() => setActiveId(panel.id)}
-              className={cn(
-                'relative rounded-full px-5 py-2 text-sm font-medium transition-colors',
-                selected ? 'text-white' : 'text-ink/70 hover:text-ink',
-              )}
-            >
-              {selected && (
-                <motion.span
-                  layoutId="purpose-pill"
-                  className="absolute inset-0 rounded-full bg-ruxin"
-                  transition={reduce ? { duration: 0.2 } : { type: 'spring', stiffness: 420, damping: 32 }}
-                />
-              )}
-              <span className="relative">{panel.title}</span>
-            </button>
-          )
-        })}
-      </div>
-      <div id="purpose-panel" role="tabpanel" aria-labelledby={`purpose-tab-${active.id}`} className="relative mt-5 min-h-24">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.p
-            key={active.id}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -10 }}
-            transition={{ duration: 0.4, ease: EASE }}
-            className="text-pretty text-base leading-relaxed text-ink/75"
-          >
-            {active.body}
-          </motion.p>
-        </AnimatePresence>
-      </div>
+    <div className="mt-12 grid gap-4 sm:grid-cols-2">
+      {panels.map((panel, i) => (
+        <Reveal key={panel.id} delay={0.1 + i * 0.1}>
+          <article className="group relative h-full overflow-hidden rounded-2xl border border-ink/10 bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:border-ruxin hover:bg-ruxin hover:shadow-[0_28px_50px_-30px_rgba(130,7,16,0.6)]">
+            <span className="absolute -right-3 -top-5 font-heading text-8xl font-semibold leading-none text-ruxin/8 transition-colors duration-500 group-hover:text-white/85" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 className="relative font-mono text-sm uppercase tracking-[0.18em] text-ruxin transition-colors duration-500 group-hover:text-white">{panel.title}</h3>
+            <p className="relative mt-3 text-pretty text-sm leading-relaxed text-ink/70 transition-colors duration-500 group-hover:text-white/85">{panel.body}</p>
+          </article>
+        </Reveal>
+      ))}
     </div>
   )
 }
@@ -313,32 +269,49 @@ function Values() {
   const current = values[active] ?? values[0]
 
   return (
-    <section aria-labelledby="values-heading" className="relative">
-      <div className="mx-auto max-w-[1440px] px-5 py-28 md:px-10">
-        <div className="max-w-xl lg:max-w-[34rem]">
-          <Reveal>
-            <Eyebrow>Our core values</Eyebrow>
-          </Reveal>
-          <SplitHeading
-            id="values-heading"
-            lines={['How we work', 'with every client.']}
-            accentLast
-            accentClassName="text-ruxin"
-            className="mt-7 text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
-          />
-          <ul className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
-            {about.values.map((value, index) => (
-              <Reveal key={value.title} as="li" delay={index * 0.05}>
-                <h3 className="font-mono text-sm uppercase tracking-[0.18em] text-ruxin">{value.title}</h3>
-                <p className="mt-2 text-pretty text-sm leading-relaxed text-ink/70">{value.body}</p>
-              </Reveal>
-            ))}
-          </ul>
-          {photos.length > 0 && (
-            <div className="mt-12">
-              <ValueCollage photos={photos} />
-            </div>
-          )}
+    <section id="values" aria-labelledby="values-heading" className="relative isolate overflow-hidden">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 py-28 md:px-10">
+        <div
+          className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16"
+          onMouseEnter={() => setHovering(true)}
+          onMouseLeave={() => setHovering(false)}
+        >
+          <div className="max-w-xl lg:col-span-6 lg:max-w-[34rem]">
+            <Reveal>
+              <Eyebrow icon={Gem}>{copy.coreValues}</Eyebrow>
+            </Reveal>
+            <SplitHeading
+              id="values-heading"
+              lines={copy.howWeWork}
+              accentLast
+              accentClassName="text-ruxin"
+              className="mt-7 text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
+            />
+            <ul className="mt-10 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              {values.map((value, index) => (
+                <Reveal key={value.title} as="li" delay={index * 0.05}>
+                  <div
+                    tabIndex={0}
+                    onMouseEnter={() => setActive(index)}
+                    onFocus={() => setActive(index)}
+                    className={cn(
+                      'rounded-xl border-l-2 px-4 py-3 transition-all duration-500 outline-none focus-visible:ring-2 focus-visible:ring-ruxin',
+                      index === active ? 'border-ruxin bg-white shadow-[0_18px_40px_-28px_rgba(130,7,16,0.5)]' : 'border-transparent',
+                    )}
+                  >
+                    <h3 className={cn('font-mono text-sm uppercase tracking-[0.18em] transition-colors', index === active ? 'text-ruxin' : 'text-ruxin/70')}>
+                      {value.title}
+                    </h3>
+                    <p className="mt-2 text-pretty text-sm leading-relaxed text-ink/70">{value.body}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+
+          <div ref={ref} className="relative mx-auto aspect-square w-full max-w-[34rem] lg:col-span-6 lg:col-start-7 lg:max-w-none">
+            <ValueOrbit values={values} active={active} onSelect={setActive} current={current} reduce={!!reduce} />
+          </div>
         </div>
       </div>
     </section>
@@ -385,51 +358,73 @@ function ValueOrbit({
         <span className="absolute bottom-0 left-1/2 size-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-ruxin/40" />
       </motion.div>
 
-function ServicesIntro() {
-  const { services } = useSiteContent()
-  return (
-    <section id="services-intro" aria-labelledby="services-heading" className="relative">
-      <div className="mx-auto flex min-h-[110svh] max-w-[1440px] flex-col justify-center px-5 py-28 md:px-10">
-        <div className="max-w-xl">
-          <Reveal>
-            <Eyebrow dark>Our services</Eyebrow>
-          </Reveal>
-          <SplitHeading
-            id="services-heading"
-            lines={['Essential support,', 'under one roof.']}
-            accentLast
-            accentClassName="text-ruxin"
-            className="mt-7 text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
-          />
-          <Reveal delay={0.2}>
-            <p className="mt-8 text-lg text-ink/70 md:text-xl">
-              Five services. <span className="text-ink">One reliable partner.</span>
-            </p>
-          </Reveal>
-          <Reveal delay={0.3}>
-            <ul className="mt-12 flex flex-col border-t border-ink/10">
-              {services.map((s) => (
-                <li key={s.id}>
-                  <a
-                    href="#services"
-                    onClick={() => window.dispatchEvent(new CustomEvent('ruxin:service', { detail: s.id }))}
-                    className="group flex items-center justify-between border-b border-ink/10 py-4 text-sm text-ink/70 transition-colors hover:text-ink"
-                  >
-                    <span className="flex items-center gap-5">
-                      <span className="flex size-7 items-center justify-center bg-ruxin font-mono text-sm text-white">
-                        {s.number}
-                      </span>
-                      {s.name}
-                    </span>
-                    <span className="font-mono text-sm uppercase tracking-[0.18em] text-ink/70">
-                      {s.concept.join(' → ')}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
+      <svg viewBox="0 0 100 100" className="absolute inset-0 size-full" aria-hidden="true">
+        <motion.line
+          x1="50"
+          y1="50"
+          animate={{ x2: target.x, y2: target.y }}
+          transition={{ duration: 0.7, ease: EASE }}
+          stroke="var(--ruxin)"
+          strokeWidth="0.35"
+          strokeLinecap="round"
+          strokeDasharray="1.2 1.2"
+        />
+      </svg>
+
+      {values.map((value, i) => {
+        const Icon = valueIcons[i % valueIcons.length]
+        const { x, y } = point(i, 40)
+        const isActive = i === active
+        return (
+          <button
+            key={value.title}
+            type="button"
+            onClick={() => onSelect(i)}
+            onMouseEnter={() => onSelect(i)}
+            aria-label={value.title}
+            aria-pressed={isActive}
+            style={{ left: `${x}%`, top: `${y}%` }}
+            className="group absolute -translate-x-1/2 -translate-y-1/2"
+          >
+            {isActive && (
+              <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-ruxin/25 motion-reduce:hidden" aria-hidden="true" />
+            )}
+            <motion.span
+              animate={{ scale: isActive ? 1.18 : 1 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+              className={cn(
+                'flex size-12 items-center justify-center rounded-full border shadow-[0_14px_30px_-16px_rgba(130,7,16,0.55)] transition-colors duration-500 md:size-16',
+                isActive ? 'border-ruxin bg-ruxin text-white' : 'border-ruxin/20 bg-white text-ruxin group-hover:border-ruxin/50',
+              )}
+            >
+              <Icon className="size-5 md:size-6" aria-hidden="true" />
+            </motion.span>
+          </button>
+        )
+      })}
+
+      <div className="absolute left-1/2 top-1/2 flex aspect-square w-[46%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ruxin/15 bg-white p-[5%] text-center shadow-[0_40px_80px_-40px_rgba(130,7,16,0.55)]">
+        <span className="absolute inset-[5px] rounded-full border border-ruxin/10" aria-hidden="true" />
+        <AnimatePresence mode="wait">
+          {current && (
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, y: 10, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.4, ease: EASE }}
+              aria-live="polite"
+            >
+              <p className="font-mono text-sm tracking-[0.2em] text-ruxin/60">
+                {String(active + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+              </p>
+              <p className="mt-2 text-balance font-heading text-[clamp(1rem,2vw,1.75rem)] font-semibold leading-tight tracking-tight text-ruxin">
+                {current.title}
+              </p>
+              <p className="mt-2 hidden text-pretty text-xs leading-relaxed text-ink/70 xl:block">{current.body}</p>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   )

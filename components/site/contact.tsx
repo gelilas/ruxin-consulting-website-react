@@ -148,11 +148,11 @@ function ServiceSelect({
         className={cn(
           'flex w-full items-center justify-between gap-4 border-0 border-b bg-transparent px-0 pb-3 pt-7 text-left text-base outline-none transition-colors focus-visible:outline-none',
           open ? 'border-white' : 'border-white/30 focus:border-white',
-          current ? 'text-white' : 'text-white/60',
+          current ? 'text-white' : 'text-white/85',
         )}
       >
         <span className="truncate">{current ? current.label : placeholder}</span>
-        <ChevronDown className={cn('size-4 shrink-0 text-white/80 transition-transform duration-200', open && 'rotate-180')} aria-hidden="true" />
+        <ChevronDown className={cn('size-4 shrink-0 text-white/85 transition-transform duration-200', open && 'rotate-180')} aria-hidden="true" />
       </button>
       {open && (
         <ul
@@ -205,8 +205,8 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-heading" className="relative overflow-hidden bg-ruxin py-24 text-white md:py-36">
       <div className="relative mx-auto max-w-[1440px] px-5 md:px-10">
         <Reveal>
-          <Eyebrow dark mark="white" className="text-white/85">
-            Contact
+          <Eyebrow icon={Mail} dark mark="white" className="text-white/85">
+            {copy.contact}
           </Eyebrow>
         </Reveal>
         <SplitHeading
@@ -222,7 +222,7 @@ export function Contact() {
             <Reveal>
               <img src="/profile/contact.jpg" alt="A Ruxin consultant speaking with a client" className="mb-8 aspect-[4/3] w-full object-cover" />
               <p className="max-w-sm text-pretty text-lg leading-relaxed text-white/85">
-                Have a challenge, opportunity, or idea? {"Let's"} start a conversation.
+                {copy.contactIntro}
               </p>
             </Reveal>
             <Reveal delay={0.1}>
@@ -267,9 +267,9 @@ export function Contact() {
                   <span className="flex size-12 items-center justify-center rounded-full bg-white text-ruxin">
                     <Check className="size-5" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-6 text-3xl font-semibold tracking-tight">Thank you{state.name ? `, ${state.name}` : ''}.</h3>
+                  <h3 className="mt-6 text-3xl font-semibold tracking-tight">{copy.thankYou}{state.name ? `, ${state.name}` : ''}.</h3>
                   <p className="mt-3 max-w-md text-white/85">
-                    One last step: send your enquiry from your email app. If it did not open, use the button below or write to {company.email}.
+                    {copy.messageSent}
                   </p>
                   {state.mailto && (
                     <a
@@ -364,10 +364,10 @@ export function Contact() {
         <Reveal delay={0.2} className="mt-16 border-t border-white/20 pt-8 md:mt-24">
           <div className="grid gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-end">
             <div>
-              <Eyebrow icon={Send} dark mark="white" className="text-white/70">
+              <Eyebrow icon={Send} dark mark="white" className="text-white/85">
                 {copy.findUs}
               </Eyebrow>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-white/70">
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-white/85">
                 {copy.visitUs}
               </p>
             </div>
@@ -382,7 +382,7 @@ export function Contact() {
                 target="_blank"
                 rel="noreferrer"
                 data-analytics-event="map_clicked"
-                className="block border-t border-white/20 px-4 py-3 text-xs text-white/75 transition-colors hover:text-white"
+                className="block border-t border-white/20 px-4 py-3 text-xs text-white/85 transition-colors hover:text-white"
               >
                 {copy.openMap}
               </a>

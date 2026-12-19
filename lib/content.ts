@@ -26,10 +26,11 @@ export const navLinks = [
 ]
 
 export const hero = {
-  eyebrow: 'FDI consulting · Ethiopia',
+  eyebrow: '',
   headline: ['Set up and run your business', 'in Ethiopia with one local partner.'],
   body: 'We bring investment licensing, customs clearing, financial reporting, recruitment and legal support together, so you always know what happens next and who is responsible.',
   image: '/profile/hero.jpg',
+  video: '',
   primaryCta: { label: 'Request a consultation', href: '#contact' },
   secondaryCta: { label: 'Explore our services', href: '#services' },
 }

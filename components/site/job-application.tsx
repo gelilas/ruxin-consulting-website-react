@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 import { EASE } from '@/components/motion/primitives'
 
 const field =
-  'mt-1.5 w-full rounded-lg border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition-colors placeholder:text-ink/35 focus:border-ruxin'
+  'mt-1.5 w-full rounded-lg border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition-colors placeholder:text-ink/70 focus:border-ruxin'
 
 export function JobApplicationForm({ jobId, jobTitle }: { jobId: string; jobTitle: string }) {
   const [state, setState] = useState<ApplicationState>({ status: 'idle' })
@@ -43,7 +43,7 @@ export function JobApplicationForm({ jobId, jobTitle }: { jobId: string; jobTitl
       >
         <CheckCircle2 className="mx-auto size-10 text-ruxin" aria-hidden="true" />
         <h3 className="mt-5 text-xl font-semibold tracking-tight">Application received</h3>
-        <p className="mt-3 text-pretty text-sm leading-relaxed text-ink/65">{state.message}</p>
+        <p className="mt-3 text-pretty text-sm leading-relaxed text-ink/70">{state.message}</p>
         <button
           type="button"
           onClick={() => setState({ status: 'idle' })}
@@ -60,7 +60,7 @@ export function JobApplicationForm({ jobId, jobTitle }: { jobId: string; jobTitl
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="rounded-2xl border border-ink/10 bg-white p-7 md:p-9">
       <h3 className="text-xl font-semibold tracking-tight">Apply for this role</h3>
-      <p className="mt-2 text-sm text-ink/60">
+      <p className="mt-2 text-sm text-ink/70">
         Fields marked with <span aria-hidden="true">*</span> are required.
       </p>
 
@@ -105,7 +105,7 @@ export function JobApplicationForm({ jobId, jobTitle }: { jobId: string; jobTitl
           )}
         >
           <Paperclip className="size-4 shrink-0 text-ruxin" aria-hidden="true" />
-          <span className={fileName ? 'text-ink' : 'text-ink/55'}>
+          <span className={fileName ? 'text-ink' : 'text-ink/70'}>
             {fileName || 'Attach a PDF, DOC or DOCX (max 10 MB)'}
           </span>
           <input
@@ -150,7 +150,7 @@ export function JobApplicationForm({ jobId, jobTitle }: { jobId: string; jobTitl
           </>
         )}
       </button>
-      <p className="mt-4 text-center text-xs text-ink/50">
+      <p className="mt-4 text-center text-xs text-ink/70">
         We use your details only to assess this application.
       </p>
     </form>

@@ -69,7 +69,7 @@ export function EventsSection() {
               className="mt-7 text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
             />
             <Reveal delay={0.15}>
-              <p className="mt-6 max-w-xl text-pretty text-lg text-ink/65">{events.body}</p>
+              <p className="mt-6 max-w-xl text-pretty text-lg text-ink/70">{events.body}</p>
             </Reveal>
           </div>
           <Reveal delay={0.2}>
@@ -84,7 +84,7 @@ export function EventsSection() {
         </div>
 
         {upcoming.length === 0 ? (
-          <p className="mt-14 border-t border-ink/10 pt-10 text-ink/60">
+          <p className="mt-14 border-t border-ink/10 pt-10 text-ink/70">
             No upcoming events right now — past sessions are in the{' '}
             <Link to="/events" className="text-ruxin underline underline-offset-4">
               events archive
@@ -121,23 +121,23 @@ function EventCard({ item }: { item: EventItem }) {
             className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
         ) : null}
-        <span className="absolute left-4 top-4 rounded-full bg-ruxin px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white">
+        <span className="absolute left-4 top-4 rounded-full bg-ruxin px-3 py-1 font-mono text-sm uppercase tracking-[0.18em] text-white">
           {item.category}
         </span>
         {!isUpcoming(item) && (
-          <span className="absolute right-4 top-4 rounded-full bg-black/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white">
+          <span className="absolute right-4 top-4 rounded-full bg-black/70 px-3 py-1 font-mono text-sm uppercase tracking-[0.18em] text-white">
             Past
           </span>
         )}
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ruxin">
+        <p className="flex items-center gap-2 font-mono text-sm uppercase tracking-[0.16em] text-ruxin">
           <CalendarDays className="size-3.5" aria-hidden="true" />
           {formatEventDate(item)}
         </p>
         <h3 className="mt-3 text-balance text-xl font-semibold leading-tight tracking-tight">{item.title}</h3>
-        <p className="mt-3 flex-1 text-pretty text-sm leading-relaxed text-ink/65">{item.summary}</p>
-        <p className="mt-5 flex items-center gap-2 text-xs text-ink/60">
+        <p className="mt-3 flex-1 text-pretty text-sm leading-relaxed text-ink/70">{item.summary}</p>
+        <p className="mt-5 flex items-center gap-2 text-xs text-ink/70">
           <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
           {item.location}
         </p>
@@ -169,7 +169,7 @@ export function EventsPage() {
           accentClassName="text-ruxin"
           className="mt-7 max-w-4xl text-balance text-[clamp(2.4rem,5vw,5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
         />
-        <p className="mt-6 max-w-2xl text-pretty text-lg text-ink/65">{events.body}</p>
+        <p className="mt-6 max-w-2xl text-pretty text-lg text-ink/70">{events.body}</p>
 
         <EventGroup title="Upcoming" items={upcoming} empty="Nothing scheduled at the moment. Check back soon." />
         {past.length > 0 && <EventGroup title="Past events" items={past} />}
@@ -181,12 +181,12 @@ export function EventsPage() {
 function EventGroup({ title, items, empty }: { title: string; items: EventItem[]; empty?: string }) {
   return (
     <section className="mt-16">
-      <h2 className="flex items-center justify-between border-b border-ink/10 pb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/65">
+      <h2 className="flex items-center justify-between border-b border-ink/10 pb-4 font-mono text-sm uppercase tracking-[0.2em] text-ink/70">
         <span>{title}</span>
         <span>{String(items.length).padStart(2, '0')}</span>
       </h2>
       {items.length === 0 ? (
-        <p className="mt-8 text-ink/60">{empty}</p>
+        <p className="mt-8 text-ink/70">{empty}</p>
       ) : (
         <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item, i) => (
@@ -216,7 +216,7 @@ export function EventDetailPage() {
     return (
       <div className="mx-auto max-w-[1440px] px-5 pb-24 pt-40 text-ink md:px-10">
         <h1 className="text-3xl font-semibold tracking-tight">We could not find that event.</h1>
-        <p className="mt-4 text-ink/65">It may have been removed or the link may be out of date.</p>
+        <p className="mt-4 text-ink/70">It may have been removed or the link may be out of date.</p>
         <Link to="/events" className="mt-8 inline-flex items-center gap-2 text-ruxin underline underline-offset-4">
           <ArrowLeft className="size-4" aria-hidden="true" />
           Back to all events
@@ -242,19 +242,19 @@ export function EventDetailPage() {
         >
           <Link
             to="/events"
-            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/75 transition-colors hover:text-white"
+            className="inline-flex items-center gap-2 font-mono text-sm uppercase tracking-[0.2em] text-white/85 transition-colors hover:text-white"
           >
             <ArrowLeft className="size-3.5" aria-hidden="true" />
             All events
           </Link>
           <p className="mt-6 flex flex-wrap items-center gap-3">
-            <span className="rounded-full bg-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em]">
+            <span className="rounded-full bg-white/15 px-3 py-1 font-mono text-sm uppercase tracking-[0.18em]">
               {item.category}
             </span>
             <span
               className={cn(
-                'rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em]',
-                upcoming ? 'bg-white text-ruxin' : 'bg-black/50 text-white/80',
+                'rounded-full px-3 py-1 font-mono text-sm uppercase tracking-[0.18em]',
+                upcoming ? 'bg-white text-ruxin' : 'bg-black/50 text-white/85',
               )}
             >
               {upcoming ? 'Upcoming' : 'Past'}
@@ -304,7 +304,7 @@ function Detail({ icon, label, value }: { icon: React.ReactNode; label: string; 
         {icon}
       </span>
       <div>
-        <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink/55">{label}</dt>
+        <dt className="font-mono text-sm uppercase tracking-[0.18em] text-ink/70">{label}</dt>
         <dd className="mt-1 text-sm text-ink/80">{value}</dd>
       </div>
     </div>

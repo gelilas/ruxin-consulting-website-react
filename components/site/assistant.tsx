@@ -138,7 +138,7 @@ export function Assistant() {
                     setOpen(false)
                     triggerRef.current?.focus()
                   }}
-                  className="flex size-9 shrink-0 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+                  className="flex size-9 shrink-0 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/15 hover:text-white"
                   aria-label="Close assistant"
                 >
                   <X className="size-4" />
@@ -270,30 +270,33 @@ export function Assistant() {
               }}
               className="border-t border-ink/10 bg-paper p-3"
             >
-              <label htmlFor="assistant-input" className="sr-only">
-                Message Ruxin Assistant
-              </label>
-              <input
-                id="assistant-input"
-                ref={inputRef}
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && (e.nativeEvent.isComposing || e.keyCode === 229)) e.preventDefault()
-                }}
-                placeholder="Ask about services, careers…"
-                maxLength={2000}
-                autoComplete="off"
-                className="h-11 flex-1 rounded-full bg-white/[0.06] px-4 text-sm text-white placeholder:text-white/85 outline-none focus-visible:ring-1 focus-visible:ring-ruxin"
-              />
-              <button
-                type="submit"
-                disabled={!input.trim() || pending}
-                className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ruxin text-white transition-colors hover:bg-ruxin-bright disabled:opacity-40"
-                aria-label="Send message"
-              >
-                <ArrowUp className="size-4" />
-              </button>
+              <div className="flex items-center gap-2">
+                <label htmlFor="assistant-input" className="sr-only">
+                  Message Ruxin Assistant
+                </label>
+                <input
+                  id="assistant-input"
+                  ref={inputRef}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && (e.nativeEvent.isComposing || e.keyCode === 229)) e.preventDefault()
+                  }}
+                  placeholder="Ask your question"
+                  maxLength={2000}
+                  autoComplete="off"
+                  className="h-12 flex-1 rounded-2xl border border-ink/10 bg-white px-4 text-sm text-ink placeholder:text-mute outline-none focus-visible:ring-1 focus-visible:ring-ruxin"
+                />
+                <button
+                  type="submit"
+                  disabled={!input.trim() || pending}
+                  className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-ruxin text-white transition-colors hover:bg-ruxin-bright disabled:opacity-40"
+                  aria-label="Send message"
+                >
+                  <ArrowUp className="size-4" />
+                </button>
+              </div>
+              <p className="mt-2 text-center text-sm text-mute">Answers use Ruxin’s services and contact details.</p>
             </form>
           </motion.div>
         )}

@@ -109,9 +109,9 @@ export function RecruitmentVisual() {
             animate={{ opacity: 1 }}
             transition={{ delay: d(4.3), duration: dur(0.8) }}
           />
-          <rect x={opportunity.x - 28} y={opportunity.y - 28} width={56} height={56} fill="#0c0c0c" stroke="rgba(255,255,255,0.35)" />
-          <rect x={opportunity.x - 12} y={opportunity.y - 6} width={24} height={16} fill="none" stroke="#fff" strokeWidth={1.25} />
-          <path d={`M ${opportunity.x - 5} ${opportunity.y - 6} v -4 h 10 v 4`} fill="none" stroke="#fff" strokeWidth={1.25} />
+          <rect x={opportunity.x - 28} y={opportunity.y - 28} width={56} height={56} fill="#820710" stroke="rgba(240,237,232,0.35)" />
+          <rect x={opportunity.x - 12} y={opportunity.y - 6} width={24} height={16} fill="none" stroke="#f0ede8" strokeWidth={1.25} />
+          <path d={`M ${opportunity.x - 5} ${opportunity.y - 6} v -4 h 10 v 4`} fill="none" stroke="#f0ede8" strokeWidth={1.25} />
           <text x={opportunity.x} y={opportunity.y + 50} textAnchor="middle" className="fill-white/70 font-mono text-sm uppercase tracking-[0.14em]">
             Opportunity
           </text>

@@ -24,7 +24,7 @@ export function InvestmentIntelligence() {
               className="mt-7 text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
             />
             <Reveal delay={0.15}>
-              <p className="mt-8 max-w-xl text-pretty text-lg leading-relaxed text-ink/65">
+              <p className="mt-8 max-w-xl text-pretty text-lg leading-relaxed text-ink/70">
                 {investmentIntelligence.body}
               </p>
             </Reveal>
@@ -45,7 +45,7 @@ export function InvestmentIntelligence() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ruxin/85 via-ruxin/10 to-transparent" aria-hidden="true" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">{investmentIntelligence.frameworkLabel}</p>
+                <p className="font-mono text-sm uppercase tracking-[0.2em] text-white/85">{investmentIntelligence.frameworkLabel}</p>
                 <p className="mt-2 max-w-sm text-xl font-semibold leading-tight">{investmentIntelligence.frameworkBody}</p>
               </div>
             </div>
@@ -59,7 +59,7 @@ export function InvestmentIntelligence() {
               <Reveal as="li" key={label} delay={index * 0.08}>
                 <Icon className="size-5 text-ruxin" aria-hidden="true" />
                 <h3 className="mt-5 text-lg font-semibold tracking-tight">{label}</h3>
-                <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink/65">{body}</p>
+                <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink/70">{body}</p>
               </Reveal>
             )
           })}

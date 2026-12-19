@@ -123,7 +123,7 @@ export function ServicesSection() {
           className="mt-7 text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
         />
         <Reveal delay={0.2}>
-          <p className="mt-6 text-lg text-ink/65 md:text-xl">{copy.servicesLead}</p>
+          <p className="mt-6 text-lg text-ink/70 md:text-xl">{copy.servicesLead}</p>
         </Reveal>
       </div>
     </div>
@@ -154,44 +154,33 @@ export function ServicesSection() {
                 aria-hidden="true"
               />
 
-        <div className="mt-8 grid grid-cols-1 gap-10 lg:mt-12 lg:grid-cols-12 lg:gap-12">
-          {/* Navigation */}
-          <div className="lg:col-span-4">
-            <div
-              role="tablist"
-              aria-label="Ruxin services"
-              aria-orientation="vertical"
-              onKeyDown={onTabKey}
-              className="no-scrollbar -mx-5 flex snap-x gap-2 overflow-x-auto px-5 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0"
-            >
-              {services.map((s, i) => {
-                const isActive = i === index
-                return (
-                  <button
-                    key={s.id}
-                    id={`service-tab-${s.id}`}
-                    role="tab"
-                    type="button"
-                    aria-selected={isActive}
-                    aria-controls="service-panel"
-                    tabIndex={isActive ? 0 : -1}
-                    onClick={() => select(i)}
-                    onMouseEnter={() => hoverSelect(i)}
-                    onMouseLeave={cancelHover}
-                    className={cn(
-                      'group relative flex shrink-0 snap-start items-center gap-3 rounded-full border px-4 py-2.5 text-left transition-colors lg:gap-6 lg:rounded-none lg:border-0 lg:border-b lg:border-ink/10 lg:px-0 lg:py-6',
-                      isActive
-                        ? 'border-ruxin bg-ruxin text-white lg:px-5'
-                        : 'border-ink/15 text-ink/70 hover:border-ink/30',
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        'font-mono text-sm transition-colors',
-                        isActive ? 'text-white' : 'text-ink/70',
-                      )}
-                    >
-                      {s.number}
+              {/* Closed rail: vertical label, centred. */}
+              <span
+                className={cn(
+                  'absolute inset-0 flex items-center justify-between gap-3 px-5 transition-opacity duration-300 md:justify-center md:px-0',
+                  isActive ? 'pointer-events-none opacity-0' : 'opacity-100 delay-200',
+                )}
+              >
+                <span className="font-heading text-base font-semibold text-white md:rotate-180 md:text-[1.0625rem] md:[writing-mode:vertical-rl]">
+                  {item.name}
+                </span>
+                <span className="font-mono text-sm text-white/85 md:hidden">{item.number}</span>
+              </span>
+
+              {/* Open card: normal flow anchored to the bottom, so nothing clips. */}
+              <span
+                className={cn(
+                  'relative flex h-full min-w-0 flex-col justify-end p-7 transition-opacity duration-500 md:p-10',
+                  isActive ? 'opacity-100 delay-200' : 'pointer-events-none opacity-0',
+                )}
+              >
+                <span className="flex items-end justify-between gap-6">
+                  <span className="min-w-0 max-w-2xl">
+                    <span className="block font-mono text-sm uppercase tracking-[0.22em] text-white/85">
+                      {item.number} / {String(services.length).padStart(2, '0')}
+                    </span>
+                    <span className="mt-4 block text-balance font-heading text-[clamp(1.75rem,2.9vw,3.25rem)] font-semibold leading-[1.04] tracking-tight text-white">
+                      {item.title || item.name}
                     </span>
                     <span className={cn('hidden h-px w-6 lg:block', isActive ? 'bg-white/40' : 'bg-ink/20')} aria-hidden="true" />
                     <span
@@ -237,51 +226,12 @@ export function ServicesSection() {
         })}
       </div>
 
-function ServiceDetails({ index }: { index: number }) {
-  const { services } = useSiteContent()
-  const s = services[index]
-  if (!s) return null
-  return (
-    <div>
-      <h3 className="text-balance text-2xl font-semibold leading-tight tracking-tight md:text-3xl">{s.title}</h3>
-      <p className="mt-4 max-w-md text-pretty leading-relaxed text-ink/70">{s.description}</p>
-      <ul className="mt-6 flex flex-wrap gap-2">
-        {s.capabilities.map((c) => (
-          <li key={c} className="rounded-full border border-ink/12 px-3 py-1.5 text-xs text-ink/70">
-            {c}
-          </li>
-        ))}
-      </ul>
-      <a
-        href="#contact"
-        className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-ink underline-offset-8 hover:underline"
-      >
-        Discuss {s.name.toLowerCase()}
-        <ArrowRight className="size-4 text-ruxin transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-      </a>
-    </div>
-  )
-}
-
-function ConceptChain({ index }: { index: number }) {
-  const { services } = useSiteContent()
-  const s = services[index]
-  if (!s) return null
-  return (
-    <div className="mt-4 flex items-center justify-between gap-4 font-mono text-sm uppercase tracking-[0.18em] text-ink/70 md:text-sm">
-      <AnimatePresence mode="wait">
-        <motion.ol
-          key={s.id}
-          className="flex flex-wrap items-center gap-x-3 gap-y-1"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-        >
-          {s.concept.map((c, i) => (
-            <li key={c} className="flex items-center gap-3">
-              <span className={i === s.concept.length - 1 ? 'text-ruxin' : 'text-ink/70'}>{c}</span>
-              {i < s.concept.length - 1 && <span aria-hidden="true">{'→'}</span>}
+      <div className="mt-7 flex items-center justify-between gap-4 font-mono text-sm uppercase tracking-[0.18em] text-ink/70 md:text-sm">
+        <ol className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          {service.concept.map((step, i) => (
+            <li key={step} className="flex items-center gap-3">
+              <span className={i === service.concept.length - 1 ? 'text-ruxin' : 'text-ink/70'}>{step}</span>
+              {i < service.concept.length - 1 && <span aria-hidden="true">{'→'}</span>}
             </li>
           ))}
         </ol>

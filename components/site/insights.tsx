@@ -143,7 +143,7 @@ export function Insights() {
             )}
             {rest.length > 0 && (
               <div className="lg:col-span-5">
-                <p className="border-b border-ink/10 pb-4 font-mono text-sm uppercase tracking-[0.2em] text-ink/70">Latest</p>
+                <p className="border-b border-ink/10 pb-4 font-mono text-sm uppercase tracking-[0.2em] text-ink/70">{copy.latest}</p>
                 {rest.slice(0, 4).map((item) => (
                   <SideArticle key={item.id} item={item} />
                 ))}
