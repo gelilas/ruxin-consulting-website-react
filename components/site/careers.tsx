@@ -1,18 +1,15 @@
 'use client'
 
-import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Clock, MapPin, Users } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
-import { careers as careersShape } from '@/lib/content'
+import { AnimatePresence, motion } from 'motion/react'
+import { ArrowRight, ArrowUpRight, Briefcase, Clock, MapPin, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import type { Job } from '@/lib/content'
 import { useSiteContent } from '@/lib/site-content'
 import { usePageMeta } from '@/lib/seo'
 import { useUiCopy } from '@/lib/ui-copy'
 import { EASE, Eyebrow, Reveal, SplitHeading } from '@/components/motion/primitives'
 import { JobApplicationForm } from '@/components/site/job-application'
 import { motion } from 'motion/react'
-
-type Job = (typeof careersShape.jobs)[number]
-
-/* -------------------------------------------------------------- home teaser */
 
 export function Careers() {
   const { careers } = useSiteContent()
