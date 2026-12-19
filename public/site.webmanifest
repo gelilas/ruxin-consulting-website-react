@@ -1,0 +1,9 @@
+{
+  "name": "Ruxin Consulting",
+  "short_name": "Ruxin",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#b0161e",
+  "background_color": "#f7f4f2",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

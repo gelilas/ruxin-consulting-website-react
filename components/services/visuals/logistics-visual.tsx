@@ -107,9 +107,9 @@ export function LogisticsVisual() {
                   transition={{ delay: d(4.2), duration: 1.4, repeat: reduce ? 0 : Infinity, repeatDelay: 0.6 }}
                 />
               )}
-              <circle cx={h.x} cy={h.y} r={isStart || isEnd ? 5 : 3} fill={isStart || isEnd ? '#f0ede8' : 'rgba(240,237,232,0.6)'} />
-              {(isStart || isEnd) && <circle cx={h.x} cy={h.y} r={11} fill="none" stroke="rgba(240,237,232,0.3)" />}
-              <text x={h.x + 12} y={h.y + 4} className="fill-white/60 font-mono text-[10px] tracking-[0.14em]">
+              <circle cx={h.x} cy={h.y} r={isStart || isEnd ? 5 : 3} fill={isStart || isEnd ? '#fff' : 'rgba(255,255,255,0.6)'} />
+              {(isStart || isEnd) && <circle cx={h.x} cy={h.y} r={11} fill="none" stroke="rgba(255,255,255,0.3)" />}
+              <text x={h.x + 12} y={h.y + 4} className="fill-white/60 font-mono text-sm tracking-[0.14em]">
                 {h.code}
               </text>
             </motion.g>

@@ -52,24 +52,24 @@ export function Team() {
               id="team-heading"
               lines={copy.teamHeadline}
               accentLast
-              accentClassName="text-ruxin"
+              accentClassName="text-ink/70"
               className="mt-7 text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
             />
           </div>
           <Reveal delay={0.15} className="lg:col-span-4 lg:col-start-9">
-            <p className="text-pretty leading-relaxed text-ink/65">{copy.teamIntro}</p>
+            <p className="text-pretty leading-relaxed text-ink/70">
+              Strategists, operators, analysts, and advisors — a multidisciplinary team connected by one standard: results that last.
+            </p>
           </Reveal>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-5">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              <span className="absolute -bottom-4 -right-4 size-full border-2 border-ruxin" aria-hidden="true" />
-              <div className="relative aspect-[4/5] overflow-hidden bg-white shadow-[0_28px_60px_-36px_rgba(130,7,16,0.45)]">
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.img
-                    key={active}
-                    src={mediaUrl(person.image) || '/placeholder.svg'}
+        <ul className="no-scrollbar -mx-5 mt-16 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 lg:grid-cols-4">
+          {team.map((person, i) => (
+            <Reveal as="li" key={person.name} delay={i * 0.08} className={`w-[78%] shrink-0 snap-start md:w-auto ${i % 2 === 1 ? 'lg:mt-16' : ''}`}>
+              <article className="group relative">
+                <div className="relative aspect-[4/5] overflow-hidden bg-paper">
+                  <img
+                    src={person.image}
                     alt={`Portrait of ${person.name}, ${person.role}`}
                     className="absolute inset-0 size-full object-cover"
                     initial={{ opacity: 0, scale: reduce ? 1 : 1.07 }}
@@ -77,10 +77,33 @@ export function Team() {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.7, ease: EASE }}
                   />
-                </AnimatePresence>
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" aria-hidden="true" />
-                <span className="absolute bottom-4 left-5 font-heading text-7xl font-semibold leading-none text-white/30" aria-hidden="true">
-                  {String(active + 1).padStart(2, '0')}
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent opacity-70 transition-opacity duration-700 group-hover:opacity-100" />
+                  <div className="absolute inset-x-0 bottom-0 p-5">
+                    <p className="max-h-0 overflow-hidden text-sm leading-relaxed text-white/85 opacity-0 transition-all duration-700 group-focus-within:max-h-40 group-focus-within:opacity-100 group-hover:max-h-40 group-hover:opacity-100 max-md:max-h-40 max-md:opacity-100">
+                      {person.bio}
+                    </p>
+                  </div>
+                  <span className="absolute left-0 top-0 h-full w-0.5 origin-top scale-y-0 bg-ruxin transition-transform duration-700 group-hover:scale-y-100" aria-hidden="true" />
+                </div>
+                <div className="mt-5 flex items-start justify-between gap-4 transition-transform duration-500 group-hover:translate-x-1">
+                  <div>
+                    <h3 className="text-lg font-semibold tracking-tight">{person.name}</h3>
+                    <p className="mt-1 text-sm text-ink/70">{person.role}</p>
+                  </div>
+                  {person.linkedin && (
+                  <a
+                    href={person.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex size-10 shrink-0 items-center justify-center rounded-full border border-ink/12 text-ink/70 transition-colors hover:border-ruxin hover:bg-ruxin hover:text-white"
+                    aria-label={`${person.name} on LinkedIn`}
+                  >
+                    <Linkedin className="size-3.5" />
+                  </a>
+                  )}
+                </div>
+                <span className="mt-5 block h-px w-full bg-ink/10" aria-hidden="true">
+                  <span className="block h-full w-0 bg-ruxin transition-all duration-700 group-hover:w-full" />
                 </span>
               </div>
             </div>

@@ -126,10 +126,10 @@ export function Assistant() {
             <header className="relative bg-[linear-gradient(118deg,var(--brand-wine-red)_0%,var(--brand-bright-red)_100%)] px-5 py-5 text-white">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <LogoMark light className="h-8 md:h-8" />
-                  <p className="mt-3 font-heading text-xl font-semibold tracking-tight">Ruxin Assistant</p>
-                  <p className="mt-1 text-sm leading-relaxed text-white/90">
-                    Ask about services, documents, and how to get started in Ethiopia.
+                  <p className="text-sm font-semibold">Ruxin Assistant</p>
+                  <p className="flex items-center gap-1.5 font-mono text-sm uppercase tracking-[0.16em] text-white/85">
+                    <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                    Online
                   </p>
                 </div>
                 <button
@@ -157,6 +157,17 @@ export function Assistant() {
                   + New conversation
                 </button>
               </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false)
+                  triggerRef.current?.focus()
+                }}
+                className="relative flex size-9 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+                aria-label="Close assistant"
+              >
+                <X className="size-4" />
+              </button>
             </header>
 
             <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
@@ -199,35 +210,55 @@ export function Assistant() {
                         : 'rounded-bl-md border-ink/10 bg-white text-ink/85',
                     )}
                   >
-                    <p className="text-pretty">{linkify(m.content)}</p>
-                    {m.links && (
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {m.links.map((l) => (
-                          <a
-                            key={l.label}
-                            href={l.href}
-                            onClick={() => setOpen(false)}
-                            className={cn(
-                              'rounded-full border px-3 py-1 text-xs transition-colors',
-                              m.role === 'user'
-                                ? 'border-white/30 text-white hover:bg-white/10'
-                                : 'border-ink/10 text-ruxin hover:border-ruxin',
-                            )}
-                          >
-                            {l.label} {'→'}
-                          </a>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                    {m.content}
+                  </p>
+                  {m.links && (
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {m.links.map((l) => (
+                        <a
+                          key={l.label}
+                          href={l.href}
+                          onClick={() => setOpen(false)}
+                          className="rounded-full border border-white/15 px-3 py-1.5 text-xs text-white/85 transition-colors hover:border-ruxin hover:text-white"
+                        >
+                          {l.label} {'→'}
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </motion.div>
               ))}
               {pending && (
-                <div
-                  className="w-fit rounded-2xl rounded-bl-md border border-ink/10 bg-white px-4 py-3 text-sm text-mute"
-                  aria-label="Assistant is typing"
-                >
-                  Looking that up…
+                <div className="flex w-fit gap-1 rounded-2xl rounded-bl-sm bg-white/[0.06] px-4 py-4" aria-label="Assistant is typing">
+                  {[0, 1, 2].map((i) => (
+                    <motion.span
+                      key={i}
+                      className="size-1.5 rounded-full bg-white/60"
+                      animate={{ opacity: [0.3, 1, 0.3] }}
+                      transition={{ duration: 1, repeat: Infinity, delay: i * 0.15 }}
+                    />
+                  ))}
+                </div>
+              )}
+              {showSuggestions && (
+                <div className="pt-2">
+                  <p className="font-mono text-sm uppercase tracking-[0.16em] text-white/85">Suggested</p>
+                  <ul className="mt-3 flex flex-col gap-2">
+                    {assistant.suggestions.map((s) => (
+                      <li key={s}>
+                        <button
+                          type="button"
+                          onClick={() => send(s)}
+                          className="group flex w-full items-center justify-between rounded-xl border border-white/10 px-4 py-3 text-left text-sm text-white/85 transition-colors hover:border-white/25 hover:bg-white/[0.04]"
+                        >
+                          {s}
+                          <span className="text-ruxin transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+                            {'→'}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
             </div>
@@ -239,33 +270,30 @@ export function Assistant() {
               }}
               className="border-t border-ink/10 bg-paper p-3"
             >
-              <div className="flex items-center gap-2">
-                <label htmlFor="assistant-input" className="sr-only">
-                  Message Ruxin Assistant
-                </label>
-                <input
-                  id="assistant-input"
-                  ref={inputRef}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && (e.nativeEvent.isComposing || e.keyCode === 229)) e.preventDefault()
-                  }}
-                  placeholder="Ask your question"
-                  maxLength={2000}
-                  autoComplete="off"
-                  className="h-12 flex-1 rounded-2xl border border-ink/10 bg-white px-4 text-sm text-ink placeholder:text-mute outline-none focus-visible:ring-1 focus-visible:ring-ruxin"
-                />
-                <button
-                  type="submit"
-                  disabled={!input.trim() || pending}
-                  className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-ruxin text-white transition-colors hover:bg-ruxin-bright disabled:opacity-40"
-                  aria-label="Send message"
-                >
-                  <ArrowUp className="size-4" />
-                </button>
-              </div>
-              <p className="mt-2 text-center text-[11px] text-mute">Answers use Ruxin’s services and contact details.</p>
+              <label htmlFor="assistant-input" className="sr-only">
+                Message Ruxin Assistant
+              </label>
+              <input
+                id="assistant-input"
+                ref={inputRef}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && (e.nativeEvent.isComposing || e.keyCode === 229)) e.preventDefault()
+                }}
+                placeholder="Ask about services, careers…"
+                maxLength={2000}
+                autoComplete="off"
+                className="h-11 flex-1 rounded-full bg-white/[0.06] px-4 text-sm text-white placeholder:text-white/85 outline-none focus-visible:ring-1 focus-visible:ring-ruxin"
+              />
+              <button
+                type="submit"
+                disabled={!input.trim() || pending}
+                className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ruxin text-white transition-colors hover:bg-ruxin-bright disabled:opacity-40"
+                aria-label="Send message"
+              >
+                <ArrowUp className="size-4" />
+              </button>
             </form>
           </motion.div>
         )}
