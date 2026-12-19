@@ -10,47 +10,8 @@ import { Careers, CareersPage, JobDetailPage } from '@/components/site/careers'
 import { EventsSection, EventsPage, EventDetailPage } from '@/components/site/events'
 import { Contact } from '@/components/site/contact'
 import { Footer } from '@/components/site/footer'
-import { AnalyticsTracker } from '@/lib/analytics'
-import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, usePageMeta } from '@/lib/seo'
-import { NotFoundPage } from '@/components/site/not-found'
-// import { Assistant } from '@/components/site/assistant'
-
-function Home() {
-  usePageMeta({ title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, path: '/' })
-  return (
-    <>
-      <Story />
-      <ServicesSection />
-      <WhyChoose />
-      <Team />
-      <EventsSection />
-      <Careers />
-      <Clients />
-      <Contact />
-    </>
-  )
-}
-
-/**
- * Router default is to keep the previous scroll position. Jump to the top on a
- * new page, but honour an in-page #anchor (the navbar links to /#about etc.).
- */
-function ScrollBehaviour() {
-  const { pathname, hash } = useLocation()
-
-  useEffect(() => {
-    if (hash) {
-      const target = document.getElementById(hash.slice(1))
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' })
-        return
-      }
-    }
-    window.scrollTo({ top: 0 })
-  }, [pathname, hash])
-
-  return null
-}
+import { Assistant } from '@/components/site/assistant'
+import { WhatsAppButton } from '@/components/site/whatsapp'
 
 export default function App() {
   return (
@@ -75,9 +36,8 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
-      <AnalyticsTracker />
-      {/* Chatbot paused until the client-support workflow is ready. */}
-      {/* <Assistant /> */}
+      <Assistant />
+      <WhatsAppButton />
     </>
   )
 }

@@ -129,56 +129,19 @@ export function ServicesSection() {
     </div>
   )
 
-  const accordion = (
-    <div className="mx-auto w-full max-w-[1600px] px-5 md:px-10">
-      <div
-        role="tablist"
-        aria-label={copy.services}
-        aria-orientation="horizontal"
-        onKeyDown={onKeyDown}
-        className="flex w-full flex-col gap-2.5 md:h-[clamp(30rem,74svh,46rem)] md:flex-row md:gap-3"
-      >
-        {services.map((item, i) => {
-          const isActive = i === index
-          const Visual = visuals[(Object.hasOwn(visuals, item.id) ? item.id : 'consulting') as ServiceId]
-          return (
-            <button
-              key={item.id}
-              id={`service-panel-${item.id}`}
-              role="tab"
-              type="button"
-              aria-selected={isActive}
-              aria-expanded={isActive}
-              tabIndex={isActive ? 0 : -1}
-              onClick={() => (stacked.current && isActive ? setIndex(-1) : select(i))}
-              style={{
-                backgroundColor: railTints[i % railTints.length],
-                // flex-grow/basis are animatable, so the panels slide open
-                // without a layout library fighting the flex container.
-                // Desktop animates flex sizing; mobile animates an explicit height
-                // (min-height jumps can't be transitioned, which made it feel stuck).
-                ['--grow' as string]: isActive ? 1 : 0,
-                ['--basis' as string]: isActive ? '0%' : RAIL,
-                ['--shrink' as string]: isActive ? 1 : 0,
-                ['--h' as string]: isActive ? '28rem' : '4.25rem',
-                transition: reduce
-                  ? undefined
-                  : `flex-grow 700ms ${PANEL_EASE}, flex-basis 700ms ${PANEL_EASE}, height 550ms ${PANEL_EASE}`,
-              }}
-              className={cn(
-                'group relative overflow-hidden rounded-[1.75rem] text-left outline-none ring-ruxin/60 focus-visible:ring-2',
-                // Mobile stacks: the open card gets real height, rails stay short.
-                'h-[var(--h)] cursor-pointer will-change-[height] md:h-auto md:[flex-basis:var(--basis)] md:[flex-grow:var(--grow)] md:[flex-shrink:var(--shrink)]',
-                !isActive && 'hover:brightness-110',
-              )}
-            >
-              {/* Media sits behind everything. Collapsed rails keep a dim blur. */}
-              <span
-                className={cn(
-                  'absolute inset-0 transition-[opacity,filter] duration-700',
-                  isActive ? 'opacity-70' : 'opacity-30 blur-[3px]',
-                )}
-                aria-hidden="true"
+      <div className="relative mx-auto max-w-[1440px] px-5 pt-10 md:px-10">
+        <div className="flex items-end justify-between border-b border-ink/10 pb-6">
+          <p className="font-mono text-sm uppercase tracking-[0.22em] text-ink/70">Capabilities</p>
+          <div className="flex items-center gap-4">
+            <p className="font-mono text-sm tracking-[0.2em] text-ink/70" aria-live="polite">
+              <span className="text-ink">{service.number}</span> / {String(services.length).padStart(2, '0')}
+            </p>
+            {!reduce && (
+              <button
+                type="button"
+                onClick={() => setPlaying((p) => !p)}
+                className="flex size-8 items-center justify-center rounded-full border border-ink/15 text-ink/70 transition-colors hover:border-ink/40 hover:text-ink"
+                aria-label={playing ? 'Pause service rotation' : 'Play service rotation'}
               >
                 {item.image || item.video ? (
                   <Media image={item.image} video={item.video} paused={!isActive} className="size-full object-cover" />
@@ -191,36 +154,53 @@ export function ServicesSection() {
                 aria-hidden="true"
               />
 
-              {/* Closed rail: vertical label, centred. */}
-              <span
-                className={cn(
-                  'absolute inset-0 flex items-center justify-between gap-3 px-5 transition-opacity duration-300 md:justify-center md:px-0',
-                  isActive ? 'pointer-events-none opacity-0' : 'opacity-100 delay-200',
-                )}
-              >
-                <span className="font-heading text-base font-semibold text-white md:rotate-180 md:text-[1.0625rem] md:[writing-mode:vertical-rl]">
-                  {item.name}
-                </span>
-                <span className="font-mono text-[11px] text-white/70 md:hidden">{item.number}</span>
-              </span>
-
-              {/* Open card: normal flow anchored to the bottom, so nothing clips. */}
-              <span
-                className={cn(
-                  'relative flex h-full min-w-0 flex-col justify-end p-7 transition-opacity duration-500 md:p-10',
-                  isActive ? 'opacity-100 delay-200' : 'pointer-events-none opacity-0',
-                )}
-              >
-                <span className="flex items-end justify-between gap-6">
-                  <span className="min-w-0 max-w-2xl">
-                    <span className="block font-mono text-[11px] uppercase tracking-[0.22em] text-white/70">
-                      {item.number} / {String(services.length).padStart(2, '0')}
+        <div className="mt-8 grid grid-cols-1 gap-10 lg:mt-12 lg:grid-cols-12 lg:gap-12">
+          {/* Navigation */}
+          <div className="lg:col-span-4">
+            <div
+              role="tablist"
+              aria-label="Ruxin services"
+              aria-orientation="vertical"
+              onKeyDown={onTabKey}
+              className="no-scrollbar -mx-5 flex snap-x gap-2 overflow-x-auto px-5 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0"
+            >
+              {services.map((s, i) => {
+                const isActive = i === index
+                return (
+                  <button
+                    key={s.id}
+                    id={`service-tab-${s.id}`}
+                    role="tab"
+                    type="button"
+                    aria-selected={isActive}
+                    aria-controls="service-panel"
+                    tabIndex={isActive ? 0 : -1}
+                    onClick={() => select(i)}
+                    onMouseEnter={() => hoverSelect(i)}
+                    onMouseLeave={cancelHover}
+                    className={cn(
+                      'group relative flex shrink-0 snap-start items-center gap-3 rounded-full border px-4 py-2.5 text-left transition-colors lg:gap-6 lg:rounded-none lg:border-0 lg:border-b lg:border-ink/10 lg:px-0 lg:py-6',
+                      isActive
+                        ? 'border-ruxin bg-ruxin text-white lg:px-5'
+                        : 'border-ink/15 text-ink/70 hover:border-ink/30',
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        'font-mono text-sm transition-colors',
+                        isActive ? 'text-white' : 'text-ink/70',
+                      )}
+                    >
+                      {s.number}
                     </span>
-                    <span className="mt-4 block text-balance font-heading text-[clamp(1.75rem,2.9vw,3.25rem)] font-semibold leading-[1.04] tracking-tight text-white">
-                      {item.title || item.name}
-                    </span>
-                    <span className="mt-4 line-clamp-4 block text-pretty text-sm leading-relaxed text-white/85 md:text-base">
-                      {item.description}
+                    <span className={cn('hidden h-px w-6 lg:block', isActive ? 'bg-white/40' : 'bg-ink/20')} aria-hidden="true" />
+                    <span
+                      className={cn(
+                        'text-sm font-medium transition-all duration-500 lg:text-[clamp(1.5rem,2.4vw,2.25rem)] lg:font-semibold lg:tracking-tight',
+                        isActive ? 'text-white lg:translate-x-1' : 'text-ink/70 group-hover:text-ink/80',
+                      )}
+                    >
+                      {s.name}
                     </span>
                     {item.capabilities.length > 0 && (
                       <span className="mt-6 hidden flex-wrap gap-2 lg:flex">
@@ -257,12 +237,51 @@ export function ServicesSection() {
         })}
       </div>
 
-      <div className="mt-7 flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/60 md:text-[11px]">
-        <ol className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          {service.concept.map((step, i) => (
-            <li key={step} className="flex items-center gap-3">
-              <span className={i === service.concept.length - 1 ? 'text-ruxin' : 'text-ink/60'}>{step}</span>
-              {i < service.concept.length - 1 && <span aria-hidden="true">{'→'}</span>}
+function ServiceDetails({ index }: { index: number }) {
+  const { services } = useSiteContent()
+  const s = services[index]
+  if (!s) return null
+  return (
+    <div>
+      <h3 className="text-balance text-2xl font-semibold leading-tight tracking-tight md:text-3xl">{s.title}</h3>
+      <p className="mt-4 max-w-md text-pretty leading-relaxed text-ink/70">{s.description}</p>
+      <ul className="mt-6 flex flex-wrap gap-2">
+        {s.capabilities.map((c) => (
+          <li key={c} className="rounded-full border border-ink/12 px-3 py-1.5 text-xs text-ink/70">
+            {c}
+          </li>
+        ))}
+      </ul>
+      <a
+        href="#contact"
+        className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-ink underline-offset-8 hover:underline"
+      >
+        Discuss {s.name.toLowerCase()}
+        <ArrowRight className="size-4 text-ruxin transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+      </a>
+    </div>
+  )
+}
+
+function ConceptChain({ index }: { index: number }) {
+  const { services } = useSiteContent()
+  const s = services[index]
+  if (!s) return null
+  return (
+    <div className="mt-4 flex items-center justify-between gap-4 font-mono text-sm uppercase tracking-[0.18em] text-ink/70 md:text-sm">
+      <AnimatePresence mode="wait">
+        <motion.ol
+          key={s.id}
+          className="flex flex-wrap items-center gap-x-3 gap-y-1"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+        >
+          {s.concept.map((c, i) => (
+            <li key={c} className="flex items-center gap-3">
+              <span className={i === s.concept.length - 1 ? 'text-ruxin' : 'text-ink/70'}>{c}</span>
+              {i < s.concept.length - 1 && <span aria-hidden="true">{'→'}</span>}
             </li>
           ))}
         </ol>

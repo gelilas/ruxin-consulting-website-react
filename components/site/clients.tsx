@@ -35,7 +35,7 @@ function ClientMark({ client, i }: { client: (typeof clientShape)[number]; i: nu
       ) : (
         <span
           className={cn(
-            'flex items-center gap-2 text-xl text-ink/35 transition-all duration-500 group-hover:scale-105 group-hover:text-ink',
+            'flex items-center gap-2 text-xl text-ink/70 transition-all duration-500 group-hover:scale-105 group-hover:text-ink',
             markStyles[i % markStyles.length],
           )}
         >
@@ -72,8 +72,8 @@ export function Clients() {
               accentClassName="text-ruxin"
               className="text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
             />
-            <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-ink/65">
-              {copy.clientsIntro}
+            <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-ink/70">
+              Varying scales and complexities, with tailored solutions for each business.
             </p>
           </div>
         </div>
@@ -143,7 +143,7 @@ function ClientVoices() {
                   {item.logo ? (
                     <img src={mediaUrl(item.logo)} alt="" className="max-h-full max-w-full object-contain" />
                   ) : (
-                    <span className="px-1 text-center text-[10px] font-semibold tracking-wide text-ink/70">{item.mark}</span>
+                    <span className="px-1 text-center text-sm font-semibold tracking-wide text-ink/70">{item.mark}</span>
                   )}
                   {selected && (
                     <motion.span
@@ -182,7 +182,7 @@ function ClientVoices() {
                 ) : null}
                 <figcaption>
                   <p className="font-semibold tracking-tight">{active.company}</p>
-                  <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-ruxin">{active.detail}</p>
+                  <p className="mt-1 font-mono text-sm uppercase tracking-[0.18em] text-ruxin">{active.detail}</p>
                 </figcaption>
               </div>
               <blockquote className="mt-6 text-pretty text-xl font-medium leading-snug tracking-tight text-ink md:text-[1.7rem] md:leading-snug">
@@ -264,122 +264,29 @@ export function WhyChoose() {
             <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-white/75">{whyChoose.body}</p>
           </div>
         </div>
-
-        <div
-          className="mt-14 grid grid-cols-1 gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-14"
-          onMouseEnter={() => setHovering(true)}
-          onMouseLeave={() => setHovering(false)}
-        >
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.75rem] bg-ruxin/20 lg:col-span-7 lg:order-2 lg:aspect-auto lg:min-h-[34rem]">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div
-                key={active}
-                className="absolute inset-0"
-                initial={{ opacity: 0, scale: reduce ? 1 : 1.08 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.8, ease: EASE }}
-              >
-                <img src={mediaUrl(item.image)} alt="" className="size-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ruxin/90 via-ruxin/20 to-transparent" aria-hidden="true" />
-              </motion.div>
-            </AnimatePresence>
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 md:p-8">
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={active}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.45, ease: EASE }}
-                  className="max-w-md text-balance text-2xl font-semibold leading-tight tracking-tight md:text-3xl"
-                >
-                  {item.title}
-                </motion.p>
-              </AnimatePresence>
-              <span className="font-heading text-6xl font-semibold leading-none text-white/25 md:text-8xl" aria-hidden="true">
-                {String(active + 1).padStart(2, '0')}
-              </span>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 lg:order-1">
-            <div role="tablist" aria-orientation="vertical" onKeyDown={onKeyDown} className="flex flex-col">
-              {items.map((it, i) => {
-                const isActive = i === active
-                return (
-                  <div key={it.title} className="relative border-t border-white/20 last:border-b">
-                    <button
-                      id={`why-tab-${i}`}
-                      role="tab"
-                      type="button"
-                      aria-selected={isActive}
-                      aria-controls="why-panel"
-                      tabIndex={isActive ? 0 : -1}
-                      onClick={() => pick(i)}
-                      onMouseEnter={() => {
-                        if (!isActive) pick(i)
-                      }}
-                      className="group flex w-full items-center gap-5 py-5 text-left"
-                    >
-                      <span className={cn('font-mono text-[11px] transition-colors', isActive ? 'text-white' : 'text-white/50')}>
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
-                      <span
-                        className={cn(
-                          'font-heading text-xl font-semibold tracking-tight transition-all duration-500 md:text-2xl',
-                          isActive ? 'translate-x-1 text-white' : 'text-white/55 group-hover:text-white/85',
-                        )}
-                      >
-                        {it.title}
-                      </span>
-                    </button>
-                    <AnimatePresence initial={false}>
-                      {isActive && (
-                        <motion.div
-                          id="why-panel"
-                          role="tabpanel"
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.45, ease: EASE }}
-                          className="overflow-hidden"
-                        >
-                          <p className="pb-6 pl-10 pr-2 text-pretty leading-relaxed text-white/75">{it.body}</p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                    {isActive && (
-                      <span className="absolute inset-x-0 -top-px h-px overflow-hidden" aria-hidden="true">
-                        <motion.span
-                          key={`${active}-${running}`}
-                          className="block h-full origin-left bg-white"
-                          initial={{ scaleX: running ? 0 : 1 }}
-                          animate={{ scaleX: 1 }}
-                          transition={{ duration: running ? WHY_CYCLE_MS / 1000 : 0.4, ease: 'linear' }}
-                        />
-                      </span>
-                    )}
-                  </div>
-                )
-              })}
-            </div>
-
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Magnetic>
-                <a
-                  href="#contact"
-                  data-analytics-location="why"
-                  className="group inline-flex h-13 items-center justify-center gap-3 rounded-full bg-white px-7 text-sm font-medium text-ruxin transition-colors hover:bg-cream"
-                >
-                  {copy.talk}
-                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-                </a>
-              </Magnetic>
-            </div>
-          </div>
+        <div className="lg:col-span-9">
+          <SplitHeading
+            lines={whyChoose.headline}
+            accentLast
+            accentClassName="text-ruxin"
+            className="text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
+          />
+          <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ink/70">{whyChoose.body}</p>
         </div>
       </div>
+      <ul className="mt-16 grid gap-10 md:grid-cols-2">
+        {whyChoose.items.map((item) => (
+          <li key={item.title} className="grid gap-5 border-t border-ink/10 pt-6 sm:grid-cols-[148px_1fr]">
+            <img src={item.image} alt="" className="aspect-[4/3] w-full object-cover" />
+            <div>
+              <h3 className="font-mono text-sm uppercase tracking-[0.18em] text-ruxin">{item.title}</h3>
+              <p className="mt-3 text-pretty leading-relaxed text-ink/70">{item.body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <img src={whyChoose.image} alt="Clients meeting with Ruxin" className="mt-16 aspect-[16/8] w-full object-cover" />
+    </div>
     </section>
   )
 }

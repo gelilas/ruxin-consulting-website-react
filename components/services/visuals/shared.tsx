@@ -64,7 +64,7 @@ export function MonoLabel({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ delay, duration: 0.6 }}
-      className={cn('font-mono text-[11px] uppercase tracking-[0.16em]', red ? 'fill-ruxin' : 'fill-white/70', className)}
+      className={cn('font-mono text-sm uppercase tracking-[0.16em]', red ? 'fill-ruxin' : 'fill-white/70', className)}
     >
       {children}
     </motion.text>
@@ -159,7 +159,7 @@ export function StatusBadge({
       </span>
       <span className="flex flex-col leading-tight">
         <span className="text-[13px] font-semibold text-white">{children}</span>
-        {sub && <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/50">{sub}</span>}
+        {sub && <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/85">{sub}</span>}
       </span>
     </motion.div>
   )
