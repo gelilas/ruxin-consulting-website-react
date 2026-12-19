@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#090909" />
+    <meta name="theme-color" content="#820710" />
     <meta name="color-scheme" content="light" />
     <title>Ethiopia Investment &amp; Business Setup Consultants | Ruxin</title>
     <meta
@@ -24,9 +24,66 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+
+    <!-- Tells Google that "Ruxin Consulting" is a business: its name, address, phone and map pin.
+         This is what feeds the business panel shown beside brand-name searches. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://ruxinconsulting.com/#website",
+            "url": "https://ruxinconsulting.com/",
+            "name": "Ruxin Consulting",
+            "alternateName": "Ruxin",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://ruxinconsulting.com/#organization" }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://ruxinconsulting.com/#organization",
+            "name": "Ruxin Consulting",
+            "alternateName": "Ruxin",
+            "url": "https://ruxinconsulting.com/",
+            "logo": "https://ruxinconsulting.com/icon.svg",
+            "image": "https://ruxinconsulting.com/profile/hero.jpg",
+            "description": "Ethiopia-based FDI consulting firm helping businesses establish, operate and grow in Ethiopia through investment consultancy, customs clearing, financial reporting, recruitment and legal advisory.",
+            "email": "ruxinconsulting@gmail.com",
+            "telephone": "+251988987777",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rwanda Street, Bole",
+              "addressLocality": "Addis Ababa",
+              "addressCountry": "ET"
+            },
+            "geo": { "@type": "GeoCoordinates", "latitude": 8.9913286, "longitude": 38.7790575 },
+            "hasMap": "https://www.google.com/maps/place/Ruxin+Consulting/@8.9913339,38.7764826,17z/data=!4m15!1m8!3m7!1s0x164b85ea367df1a9:0x71eaf705c5b7e08e!2sRuxin+Consulting!8m2!3d8.9913286!4d38.7790575!10e1!16s%2Fg%2F11p27bxz_3!3m5!1s0x164b85ea367df1a9:0x71eaf705c5b7e08e!8m2!3d8.9913286!4d38.7790575!16s%2Fg%2F11p27bxz_3",
+            "areaServed": { "@type": "Country", "name": "Ethiopia" },
+            "knowsAbout": [
+              "Investment consultancy",
+              "Customs clearing",
+              "Financial reporting",
+              "Recruitment",
+              "Legal advisory",
+              "Foreign direct investment in Ethiopia"
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <!-- Shown only to crawlers and browsers that don't run JavaScript. -->
+    <noscript>
+      <h1>Ruxin Consulting</h1>
+      <p>
+        Ruxin Consulting is an Addis Ababa-based FDI consulting firm helping businesses establish, operate and grow in
+        Ethiopia: investment consultancy, customs clearing, financial reporting, recruitment and legal advisory.
+      </p>
+      <p>Rwanda Street, Bole, Addis Ababa, Ethiopia &middot; +251 988 987 777 &middot; ruxinconsulting@gmail.com</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

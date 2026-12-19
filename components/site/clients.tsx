@@ -1,11 +1,14 @@
 'use client'
 
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { useState } from 'react'
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react'
+import { ArrowRight, Handshake, MessageSquareQuote, ShieldCheck } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { clients as clientShape } from '@/lib/content'
+import { mediaUrl } from '@/lib/media'
 import { useSiteContent } from '@/lib/site-content'
+import { useUiCopy } from '@/lib/ui-copy'
 import { cn } from '@/lib/utils'
-import { EASE, Eyebrow, Reveal, SplitHeading } from '@/components/motion/primitives'
+import { EASE, Eyebrow, Magnetic, Reveal, SplitHeading } from '@/components/motion/primitives'
 
 const markStyles = [
   'font-semibold tracking-[0.28em]',
@@ -23,7 +26,7 @@ function ClientMark({ client, i }: { client: (typeof clientShape)[number]; i: nu
     >
       {client.logo ? (
         <img
-          src={client.logo}
+          src={mediaUrl(client.logo)}
           alt={client.name}
           width={140}
           height={40}
@@ -50,6 +53,7 @@ function ClientMark({ client, i }: { client: (typeof clientShape)[number]; i: nu
 
 export function Clients() {
   const { clients } = useSiteContent()
+  const copy = useUiCopy()
   const row = [...clients, ...clients]
   return (
     <section id="clients" aria-labelledby="clients-heading" className="relative bg-paper py-24 text-ink md:py-36">
@@ -57,13 +61,13 @@ export function Clients() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <Reveal>
-              <Eyebrow>Clients</Eyebrow>
+              <Eyebrow icon={Handshake}>{copy.clients}</Eyebrow>
             </Reveal>
           </div>
           <div className="lg:col-span-9">
             <SplitHeading
               id="clients-heading"
-              lines={['Proudly serving clients', 'across industries.']}
+              lines={copy.clientsHeadline}
               accentLast
               accentClassName="text-ruxin"
               className="text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
@@ -96,6 +100,7 @@ export function Clients() {
 
 function ClientVoices() {
   const { testimonials } = useSiteContent()
+  const copy = useUiCopy()
   const [index, setIndex] = useState(0)
   const [burst, setBurst] = useState(0)
   const reduce = useReducedMotion()
@@ -110,7 +115,7 @@ function ClientVoices() {
   return (
     <div className="mx-auto mt-20 max-w-[1440px] px-5 md:mt-28 md:px-10">
       <Reveal>
-        <Eyebrow>Testimonials</Eyebrow>
+        <Eyebrow icon={MessageSquareQuote}>{copy.testimonials}</Eyebrow>
         <h3 className="mt-4 max-w-xl text-balance text-3xl font-semibold tracking-tight md:text-4xl">
           In our clients’ words.
         </h3>
@@ -132,11 +137,11 @@ function ClientVoices() {
                   transition={reduce ? { duration: 0.2 } : { type: 'spring', stiffness: 460, damping: 22 }}
                   className={cn(
                     'relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl bg-white p-2.5 shadow-sm ring-1 ring-ink/10',
-                    selected && 'shadow-[0_16px_30px_-18px_rgba(176,22,30,0.65)] ring-2 ring-ruxin',
+                    selected && 'shadow-[0_16px_30px_-18px_rgba(171,38,28,0.65)] ring-2 ring-ruxin',
                   )}
                 >
                   {item.logo ? (
-                    <img src={item.logo} alt="" className="max-h-full max-w-full object-contain" />
+                    <img src={mediaUrl(item.logo)} alt="" className="max-h-full max-w-full object-contain" />
                   ) : (
                     <span className="px-1 text-center text-sm font-semibold tracking-wide text-ink/70">{item.mark}</span>
                   )}
@@ -161,13 +166,13 @@ function ClientVoices() {
               animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: -16, scale: 0.98 }}
               transition={{ duration: 0.5, ease: EASE }}
-              className="rounded-[1.75rem] bg-white p-7 shadow-[0_28px_60px_-36px_rgba(26,18,20,0.45)] ring-1 ring-ink/8 md:p-10"
+              className="rounded-[1.75rem] bg-white p-7 shadow-[0_28px_60px_-36px_rgba(130,7,16,0.28)] ring-1 ring-ink/8 md:p-10"
             >
               <div className="flex items-center gap-4">
                 {active.logo ? (
                 <motion.img
                   key={`${active.company}-${burst}`}
-                  src={active.logo}
+                  src={mediaUrl(active.logo)}
                   alt=""
                   initial={reduce ? { opacity: 1 } : { scale: 0.82, rotate: -6 }}
                   animate={{ scale: 1, rotate: 0 }}
@@ -197,16 +202,67 @@ function ClientVoices() {
   )
 }
 
+const WHY_CYCLE_MS = 7000
+
 export function WhyChoose() {
   const { whyChoose } = useSiteContent()
+  const copy = useUiCopy()
+  const reduce = useReducedMotion()
+  const ref = useRef<HTMLElement>(null)
+  const inView = useInView(ref, { margin: '-25% 0px' })
+  const [active, setActive] = useState(0)
+  const [auto, setAuto] = useState(true)
+  const [hovering, setHovering] = useState(false)
+  const items = whyChoose.items
+  const item = items[active] ?? items[0]
+  const running = auto && !hovering && inView && !reduce
+
+  useEffect(() => {
+    if (!running) return
+    const id = setTimeout(() => setActive((i) => (i + 1) % items.length), WHY_CYCLE_MS)
+    return () => clearTimeout(id)
+  }, [running, active, items.length])
+
+  const pick = (i: number) => {
+    setActive(i)
+    setAuto(false)
+  }
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0
+    if (!step) return
+    e.preventDefault()
+    const next = (active + step + items.length) % items.length
+    pick(next)
+    document.getElementById(`why-tab-${next}`)?.focus()
+  }
+
+  if (!item) return null
+
   return (
-    <section id="why" className="bg-cream py-24 text-ink md:py-36">
-    <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-3">
-          <Reveal>
-            <Eyebrow>{whyChoose.eyebrow}</Eyebrow>
-          </Reveal>
+    <section ref={ref} id="why" aria-labelledby="why-heading" className="relative isolate overflow-hidden bg-ruxin py-24 text-white md:py-36">
+      <div
+        className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[640px] rounded-full opacity-40 blur-3xl"
+        style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.22), transparent 65%)' }}
+        aria-hidden="true"
+      />
+      <div className="mx-auto max-w-[1440px] px-5 md:px-10">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-3">
+            <Reveal>
+              <Eyebrow icon={ShieldCheck} dark mark="white" className="text-white/80">{whyChoose.eyebrow}</Eyebrow>
+            </Reveal>
+          </div>
+          <div className="lg:col-span-9">
+            <SplitHeading
+              id="why-heading"
+              lines={whyChoose.headline}
+              accentLast
+              accentClassName="text-white/70"
+              className="text-balance text-[clamp(2.4rem,5.4vw,5.5rem)] font-semibold leading-[1] tracking-[-0.035em] text-white"
+            />
+            <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-white/75">{whyChoose.body}</p>
+          </div>
         </div>
         <div className="lg:col-span-9">
           <SplitHeading

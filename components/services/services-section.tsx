@@ -1,12 +1,15 @@
 'use client'
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react'
-import { ArrowRight, Pause, Play } from 'lucide-react'
+import { useReducedMotion } from 'motion/react'
+import { ArrowRight, Briefcase } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react'
 import { type ServiceId } from '@/lib/content'
+import { trackAnalytics } from '@/lib/analytics'
 import { useSiteContent } from '@/lib/site-content'
+import { useUiCopy } from '@/lib/ui-copy'
 import { cn } from '@/lib/utils'
-import { EASE } from '@/components/motion/primitives'
+import { EASE, Eyebrow, Reveal, SplitHeading } from '@/components/motion/primitives'
+import { Media } from '@/components/ui/media'
 import { ConsultingVisual } from './visuals/consulting-visual'
 import { FinanceVisual } from './visuals/finance-visual'
 import { LegalVisual } from './visuals/legal-visual'
@@ -21,56 +24,74 @@ const visuals: Record<ServiceId, ComponentType> = {
   legal: LegalVisual,
 }
 
-/** Where the ambient red glow sits for each service — it drifts as the system transforms. */
-const glowPositions: Record<ServiceId, { x: string; y: string }> = {
-  consulting: { x: '85%', y: '15%' },
-  logistics: { x: '40%', y: '30%' },
-  recruitment: { x: '82%', y: '62%' },
-  finance: { x: '90%', y: '25%' },
-  legal: { x: '55%', y: '88%' },
-}
+/**
+ * Collapsed-rail tints. The brand is only three colours, so panels are
+ * separated by depth within the red range rather than by hue.
+ */
+const railTints = [
+  'color-mix(in srgb, var(--brand-wine-red) 94%, black)',
+  'var(--brand-wine-red)',
+  'color-mix(in srgb, var(--brand-bright-red) 85%, var(--brand-wine-red))',
+  'color-mix(in srgb, var(--brand-wine-red) 65%, var(--brand-bright-red))',
+  'var(--brand-bright-red)',
+  'color-mix(in srgb, var(--brand-bright-red) 80%, black)',
+]
 
-const CYCLE_MS = 9000
+const PANEL_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
+/** Width of a closed rail. Wide enough for vertical text plus breathing room. */
+const RAIL = '5.25rem'
 
 export function ServicesSection() {
   const { services } = useSiteContent()
-  const [index, setIndex] = useState(0)
-  const [playing, setPlaying] = useState(true)
-  const [hoverPaused, setHoverPaused] = useState(false)
-  const [cycle, setCycle] = useState(0)
-  const [burst, setBurst] = useState(0)
-  const [lifted, setLifted] = useState(false)
-  const sectionRef = useRef<HTMLElement>(null)
-  const inView = useInView(sectionRef, { margin: '-30% 0px' })
+  const copy = useUiCopy()
   const reduce = useReducedMotion()
-  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const swiped = useRef(false)
-  const service = services[index] ?? services[0]
-  const autoplay = playing && !hoverPaused && inView && !reduce
+  const [index, setIndex] = useState(0)
+  const stacked = useRef(false)
 
-  const select = useCallback((i: number, fromUser = true) => {
-    setLifted(false)
-    setIndex((prev) => {
-      if (prev === i) setCycle((c) => c + 1)
-      return (i + services.length) % services.length
-    })
-    if (fromUser) setPlaying(false)
-  }, [services.length])
-
-  const focusVisual = useCallback(() => {
-    setBurst((n) => n + 1)
-    setLifted((open) => !open)
+  // Page scrolls normally: cards change only on click / keyboard, never on scroll or hover.
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)')
+    const update = () => {
+      stacked.current = mq.matches
+      // Desktop rails always keep one panel open.
+      if (!mq.matches) setIndex((prev) => (prev < 0 ? 0 : prev))
+    }
+    update()
+    mq.addEventListener('change', update)
+    return () => mq.removeEventListener('change', update)
   }, [])
 
-  useEffect(() => {
-    if (!autoplay) return
-    const id = setTimeout(() => select(index + 1, false), CYCLE_MS)
-    return () => clearTimeout(id)
-  }, [autoplay, index, cycle, select])
+  const select = useCallback(
+    (i: number, fromUser = true) => {
+      if (services.length === 0) return
+      const bounded = (i + services.length) % services.length
+      if (fromUser) {
+        const service = services[bounded]
+        if (service) trackAnalytics('service_interest', { service: service.id })
+      }
+      setIndex(bounded)
+      // On mobile the cards stack: once the previous one collapses, bring the opened one into view.
+      if (fromUser && stacked.current) {
+        window.setTimeout(() => {
+          const el = document.getElementById(`service-panel-${services[bounded].id}`)
+          if (!el) return
+          const top = el.getBoundingClientRect().top + window.scrollY - 88
+          window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' })
+        }, 580)
+      }
+    },
+    [services, reduce],
+  )
+
+  const service = services[index] ?? services[0]
 
   useEffect(() => {
-    const onSelect = (e: Event) => {
-      const id = (e as CustomEvent<ServiceId>).detail
+    if (service && index >= 0) trackAnalytics('service_viewed', { service: service.id })
+  }, [service?.id, index >= 0])
+
+  useEffect(() => {
+    const onSelect = (event: Event) => {
+      const id = (event as CustomEvent<ServiceId>).detail
       const i = services.findIndex((s) => s.id === id)
       if (i >= 0) select(i)
     }
@@ -78,44 +99,35 @@ export function ServicesSection() {
     return () => window.removeEventListener('ruxin:service', onSelect)
   }, [select, services])
 
-  const onTabKey = (e: React.KeyboardEvent) => {
-    const keys: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }
-    if (e.key in keys) {
-      e.preventDefault()
-      const next = (index + keys[e.key] + services.length) % services.length
-      select(next)
-      document.getElementById(`service-tab-${services[next].id}`)?.focus()
-    }
-  }
-
-  const hoverSelect = (i: number) => {
-    if (hoverTimer.current) clearTimeout(hoverTimer.current)
-    hoverTimer.current = setTimeout(() => {
-      if (i !== index) select(i)
-    }, 220)
-  }
-  const cancelHover = () => {
-    if (hoverTimer.current) clearTimeout(hoverTimer.current)
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    const steps: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
+    if (!(event.key in steps)) return
+    event.preventDefault()
+    const next = (index + steps[event.key] + services.length) % services.length
+    select(next)
+    document.getElementById(`service-panel-${services[next].id}`)?.focus()
   }
 
   if (!service) return null
-  const visualKey = (Object.hasOwn(visuals, service.id) ? service.id : 'consulting') as ServiceId
-  const Visual = visuals[visualKey]
 
-  return (
-    <section
-      ref={sectionRef}
-      id="services"
-      aria-label="Services"
-      className="relative overflow-hidden bg-stone pb-24 text-ink md:pb-32"
-    >
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute size-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25 blur-3xl"
-        style={{ background: 'radial-gradient(circle, color-mix(in srgb, var(--ruxin) 28%, transparent), transparent 65%)' }}
-        animate={{ left: glowPositions[visualKey].x, top: glowPositions[visualKey].y }}
-        transition={{ duration: 1.6, ease: EASE }}
-      />
+  const header = (
+    <div className="mx-auto max-w-[1600px] px-5 md:px-10">
+      <div className="max-w-3xl">
+        <Reveal>
+          <Eyebrow icon={Briefcase}>{copy.services}</Eyebrow>
+        </Reveal>
+        <SplitHeading
+          lines={copy.essentialSupport}
+          accentLast
+          accentClassName="text-ruxin"
+          className="mt-7 text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
+        />
+        <Reveal delay={0.2}>
+          <p className="mt-6 text-lg text-ink/65 md:text-xl">{copy.servicesLead}</p>
+        </Reveal>
+      </div>
+    </div>
+  )
 
       <div className="relative mx-auto max-w-[1440px] px-5 pt-10 md:px-10">
         <div className="flex items-end justify-between border-b border-ink/10 pb-6">
@@ -131,11 +143,16 @@ export function ServicesSection() {
                 className="flex size-8 items-center justify-center rounded-full border border-ink/15 text-ink/70 transition-colors hover:border-ink/40 hover:text-ink"
                 aria-label={playing ? 'Pause service rotation' : 'Play service rotation'}
               >
-                {playing ? <Pause className="size-3" /> : <Play className="size-3" />}
-              </button>
-            )}
-          </div>
-        </div>
+                {item.image || item.video ? (
+                  <Media image={item.image} video={item.video} paused={!isActive} className="size-full object-cover" />
+                ) : (
+                  <Visual />
+                )}
+              </span>
+              <span
+                className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10"
+                aria-hidden="true"
+              />
 
         <div className="mt-8 grid grid-cols-1 gap-10 lg:mt-12 lg:grid-cols-12 lg:gap-12">
           {/* Navigation */}
@@ -185,141 +202,40 @@ export function ServicesSection() {
                     >
                       {s.name}
                     </span>
-                    {isActive && (
-                      <span className="absolute inset-x-0 -bottom-px hidden h-px overflow-hidden lg:block" aria-hidden="true">
-                        <motion.span
-                          key={`${index}-${cycle}-${autoplay}`}
-                          className="block h-full origin-left bg-white/80"
-                          initial={{ scaleX: autoplay ? 0 : 1 }}
-                          animate={{ scaleX: 1 }}
-                          transition={{ duration: autoplay ? CYCLE_MS / 1000 : 0.4, ease: 'linear' }}
-                        />
+                    {item.capabilities.length > 0 && (
+                      <span className="mt-6 hidden flex-wrap gap-2 lg:flex">
+                        {item.capabilities.slice(0, 4).map((capability) => (
+                          <span
+                            key={capability}
+                            className="rounded-full border border-white/30 px-3.5 py-1.5 text-xs text-white/90"
+                          >
+                            {capability}
+                          </span>
+                        ))}
                       </span>
                     )}
-                  </button>
-                )
-              })}
-            </div>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={service.id}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.5, ease: EASE }}
-                className="mt-10 hidden lg:block"
-              >
-                <ServiceDetails index={index} />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Visual stage */}
-          <div className="lg:col-span-8">
-            <div
-              id="service-panel"
-              role="tabpanel"
-              aria-labelledby={`service-tab-${service.id}`}
-              onMouseEnter={() => setHoverPaused(true)}
-              onMouseLeave={() => setHoverPaused(false)}
-              className="relative"
-            >
-              <div className="relative">
-                <motion.span
-                  key={burst}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-1.5 rounded-[2.1rem] ring-2 ring-ruxin"
-                  initial={{ opacity: burst ? 0.85 : 0, scale: 0.97 }}
-                  animate={{ opacity: 0, scale: 1.03 }}
-                  transition={{ duration: 0.7, ease: EASE }}
-                />
-                <motion.button
-                  type="button"
-                  drag={reduce ? false : 'x'}
-                  dragConstraints={{ left: 0, right: 0 }}
-                  dragElastic={0.15}
-                  dragSnapToOrigin
-                  onClick={() => {
-                    if (swiped.current) {
-                      swiped.current = false
-                      return
-                    }
-                    focusVisual()
-                  }}
-                  onDragEnd={(_, info) => {
-                    if (info.offset.x < -60) {
-                      swiped.current = true
-                      select(index + 1)
-                    } else if (info.offset.x > 60) {
-                      swiped.current = true
-                      select(index - 1)
-                    }
-                  }}
-                  aria-pressed={lifted}
-                  aria-label={lifted ? `Show the full ${service.name} image` : `Look closer at ${service.name}`}
-                  className="relative block aspect-[4/3] w-full cursor-pointer touch-pan-y overflow-hidden rounded-[1.75rem] border-2 border-ruxin bg-white text-left shadow-[0_28px_60px_-32px_rgba(26,18,20,0.55)]"
-                >
-                  <CornerTicks />
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    <motion.div
-                      key={service.id}
-                      className="absolute inset-0"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.45, ease: EASE }}
-                    >
-                      {service.image ? (
-                        <motion.img
-                          src={service.image}
-                          alt=""
-                          draggable={false}
-                          className="absolute inset-0 size-full object-cover"
-                          animate={{ scale: lifted ? 1.08 : 1 }}
-                          transition={{ type: 'spring', stiffness: 220, damping: 24 }}
-                        />
-                      ) : (
-                        <Visual key={cycle} />
-                      )}
-                    </motion.div>
-                  </AnimatePresence>
-                  <AnimatePresence>
-                    {burst > 0 && (
-                      <motion.span
-                        key={burst}
+                    <span className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-white">
+                      {copy.discuss} {item.name.toLowerCase()}
+                      <ArrowRight
+                        className="size-4 transition-transform duration-300 group-hover:translate-x-1"
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent"
-                        initial={{ x: '-130%' }}
-                        animate={{ x: '420%' }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.75, ease: EASE }}
                       />
-                    )}
-                  </AnimatePresence>
-                </motion.button>
-              </div>
-              <ConceptChain index={index} />
-            </div>
+                    </span>
+                  </span>
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={service.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.45, ease: EASE }}
-                className="mt-8 lg:hidden"
-              >
-                <ServiceDetails index={index} />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
+                  {/* Circular affordance, as in the reference. */}
+                  <span
+                    className="hidden size-24 shrink-0 items-center justify-center rounded-full border border-white/40 text-sm text-white backdrop-blur-sm transition-colors duration-300 group-hover:bg-white group-hover:text-ink xl:flex"
+                    aria-hidden="true"
+                  >
+                    Explore
+                  </span>
+                </span>
+              </span>
+            </button>
+          )
+        })}
       </div>
-    </section>
-  )
-}
 
 function ServiceDetails({ index }: { index: number }) {
   const { services } = useSiteContent()
@@ -368,21 +284,18 @@ function ConceptChain({ index }: { index: number }) {
               {i < s.concept.length - 1 && <span aria-hidden="true">{'→'}</span>}
             </li>
           ))}
-        </motion.ol>
-      </AnimatePresence>
-      <span className="hidden shrink-0 sm:block">Swipe or select to explore</span>
+        </ol>
+        <a href="#contact" className="shrink-0 underline-offset-4 transition-colors hover:text-ruxin hover:underline">
+          {copy.discuss}
+        </a>
+      </div>
     </div>
   )
-}
 
-function CornerTicks() {
-  const base = 'pointer-events-none absolute size-3 border-white/40'
   return (
-    <>
-      <span className={cn(base, 'left-3 top-3 border-l border-t')} aria-hidden="true" />
-      <span className={cn(base, 'right-3 top-3 border-r border-t')} aria-hidden="true" />
-      <span className={cn(base, 'bottom-3 left-3 border-b border-l')} aria-hidden="true" />
-      <span className={cn(base, 'bottom-3 right-3 border-b border-r')} aria-hidden="true" />
-    </>
+    <section id="services" aria-label={copy.services} className="bg-stone py-24 text-ink md:py-32">
+      {header}
+      <div className="mt-12">{accordion}</div>
+    </section>
   )
 }

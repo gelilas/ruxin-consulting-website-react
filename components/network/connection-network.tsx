@@ -22,7 +22,7 @@ function quad(p0: Vec, c: Vec, p1: Vec, t: number): Vec {
  * phase 0 = radial network (hero) → phase 1 = organized pathway (about) → phase 2 = five branches (services).
  * Phase anchors are read from elements with ids `about` and `services-intro`.
  */
-export function ConnectionNetwork({ onLight = false }: { onLight?: boolean }) {
+export function ConnectionNetwork({ onLight = false, static: isStatic = false }: { onLight?: boolean; static?: boolean }) {
   const { about, services } = useSiteContent()
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
@@ -32,10 +32,10 @@ export function ConnectionNetwork({ onLight = false }: { onLight?: boolean }) {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    const palette = { red: '176, 22, 30', ink: '#1c1916' }
+    const palette = { red: '171, 38, 28', ink: '#820710' }
     const readPalette = () => {
       const style = getComputedStyle(document.documentElement)
-      const hex = style.getPropertyValue('--ruxin').trim().replace('#', '')
+      const hex = style.getPropertyValue('--brand-bright-red').trim().replace('#', '')
       const ink = style.getPropertyValue('--ink').trim()
       if (/^[0-9a-fA-F]{6}$/.test(hex)) {
         const n = parseInt(hex, 16)
@@ -45,8 +45,8 @@ export function ConnectionNetwork({ onLight = false }: { onLight?: boolean }) {
     }
     readPalette()
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const fine = window.matchMedia('(pointer: fine)').matches
+    const reduce = isStatic || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const fine = !isStatic && window.matchMedia('(pointer: fine)').matches
     let w = 0
     let h = 0
     let compact = false
@@ -115,7 +115,7 @@ export function ConnectionNetwork({ onLight = false }: { onLight?: boolean }) {
     const draw = (now: number) => {
       const t = reduce ? 100 : (now - start) / 1000
       const target = readPhase()
-      phase = reduce ? target : lerp(phase, target, 0.07)
+      phase = isStatic ? 0 : reduce ? target : lerp(phase, target, 0.07)
       const { cx, cy, R } = layout()
 
       mouse.x = lerp(mouse.x || cx, mouse.active ? mouse.tx : cx, 0.06)
@@ -131,10 +131,10 @@ export function ConnectionNetwork({ onLight = false }: { onLight?: boolean }) {
       const pathness = clamp(1 - Math.abs(phase - 1) * 1.6)
       const alive = reduce ? 0 : ease((t - 3.2) / 1.5)
       const inkHex = palette.ink.replace('#', '')
-      const inkN = /^[0-9a-fA-F]{6}$/.test(inkHex) ? parseInt(inkHex, 16) : 0x1c1916
+      const inkN = /^[0-9a-fA-F]{6}$/.test(inkHex) ? parseInt(inkHex, 16) : 0x4b0b10
       const inkRgb = `${(inkN >> 16) & 255}, ${(inkN >> 8) & 255}, ${inkN & 255}`
       const line = (alpha: number) =>
-        onLight ? `rgba(${inkRgb}, ${Math.min(1, alpha * 2.4)})` : `rgba(255, 255, 255, ${alpha})`
+        onLight ? `rgba(${inkRgb}, ${Math.min(1, alpha * 2.4)})` : `rgba(240, 237, 232, ${alpha})`
 
       ctx.clearRect(0, 0, w, h)
 
@@ -303,14 +303,14 @@ export function ConnectionNetwork({ onLight = false }: { onLight?: boolean }) {
         ctx.beginPath()
         ctx.arc(n.x, n.y, 5 * appear, 0, Math.PI * 2)
         ctx.fill()
-        ctx.fillStyle = `rgba(255,255,255,${0.95 * appear})`
+        ctx.fillStyle = `rgba(240,237,232,${0.95 * appear})`
         ctx.beginPath()
         ctx.arc(n.x, n.y, 3.2 * appear, 0, Math.PI * 2)
         ctx.fill()
 
         const serviceLabelAlpha = labelIn * (1 - pathness)
         if (serviceLabelAlpha > 0.01) {
-          ctx.font = `500 ${compact ? 9 : 10.5}px ui-monospace, "Geist Mono", monospace`
+          ctx.font = `500 ${compact ? 9 : 10.5}px "Inter Tight Variable", "Inter Tight", sans-serif`
           if ('letterSpacing' in ctx) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '2px'
           const label = toBranch > 0.5 ? (compact ? services[i - 1].number : `${services[i - 1].number}  ${labels[i - 1]}`) : labels[i - 1]
           let ly: number
@@ -329,7 +329,7 @@ export function ConnectionNetwork({ onLight = false }: { onLight?: boolean }) {
 
       // Stage labels on the pathway
       if (pathness > 0.05 && !compact) {
-        ctx.font = '500 10.5px ui-monospace, "Geist Mono", monospace'
+        ctx.font = '500 10.5px "Inter Tight Variable", "Inter Tight", sans-serif'
         if ('letterSpacing' in ctx) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '2px'
         about.stages.forEach((stage, k) => {
           const pp = pathPoint((k / (about.stages.length - 1)) * 5)
@@ -363,7 +363,7 @@ export function ConnectionNetwork({ onLight = false }: { onLight?: boolean }) {
           ctx.stroke()
         }
 
-        ctx.fillStyle = '#0c0c0c'
+        ctx.fillStyle = palette.ink
         ctx.beginPath()
         ctx.arc(c.x, c.y, r, 0, Math.PI * 2)
         ctx.fill()
@@ -372,22 +372,25 @@ export function ConnectionNetwork({ onLight = false }: { onLight?: boolean }) {
         ctx.stroke()
 
         if (r > 18) {
-          ctx.fillStyle = `rgba(255,255,255,${centerIn})`
-          ctx.font = `700 ${Math.round(r * 0.3)}px ui-sans-serif, "Geist", sans-serif`
+          ctx.fillStyle = `rgba(240,237,232,${centerIn})`
+          ctx.font = `700 ${Math.round(r * 0.3)}px "Power Grotesk", "Inter Tight Variable", "Inter Tight", sans-serif`
           if ('letterSpacing' in ctx) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${Math.round(r * 0.06)}px`
           ctx.fillText('RUXIN', c.x + r * 0.03, c.y + 1)
         }
       }
 
-      if (running) raf = requestAnimationFrame(draw)
+      if (running && !isStatic) raf = requestAnimationFrame(draw)
     }
 
     resize()
-    const ro = new ResizeObserver(resize)
+    const ro = new ResizeObserver(() => {
+      resize()
+      if (isStatic) requestAnimationFrame(draw)
+    })
     ro.observe(canvas)
     const io = new IntersectionObserver(([entry]) => {
       const shouldRun = entry.isIntersecting && !document.hidden
-      if (shouldRun && !running) {
+      if (shouldRun && !running && !isStatic) {
         running = true
         raf = requestAnimationFrame(draw)
       } else if (!shouldRun) {
@@ -398,7 +401,8 @@ export function ConnectionNetwork({ onLight = false }: { onLight?: boolean }) {
     io.observe(canvas)
     window.addEventListener('pointermove', onMove, { passive: true })
     document.addEventListener('pointerleave', onLeave)
-    raf = requestAnimationFrame(draw)
+    if (isStatic) requestAnimationFrame(draw)
+    else raf = requestAnimationFrame(draw)
 
     return () => {
       running = false
@@ -408,7 +412,7 @@ export function ConnectionNetwork({ onLight = false }: { onLight?: boolean }) {
       window.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerleave', onLeave)
     }
-  }, [onLight, about, services])
+  }, [onLight, about, services, isStatic])
 
   return <canvas ref={canvasRef} className="block size-full" aria-hidden="true" />
 }

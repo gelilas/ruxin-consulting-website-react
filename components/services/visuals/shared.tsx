@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 
 export const VB_W = 640
 export const VB_H = 480
-export const RED = 'var(--ruxin)'
+export const RED = 'var(--brand-bright-red)'
 export const EASE = [0.22, 1, 0.36, 1] as const
 
 /** Shared props: every visual receives `active` so it can stay calm until shown. */
@@ -126,8 +126,8 @@ export function PathFollower({
 export function Node({ r = 4, red = false, ring = true }: { r?: number; red?: boolean; ring?: boolean }) {
   return (
     <>
-      {ring && <circle r={r * 3} fill="none" stroke={red ? RED : 'rgba(255,255,255,0.22)'} strokeWidth={1} />}
-      <circle r={r} fill={red ? RED : '#fff'} />
+      {ring && <circle r={r * 3} fill="none" stroke={red ? RED : 'rgba(240,237,232,0.22)'} strokeWidth={1} />}
+      <circle r={r} fill={red ? RED : '#f0ede8'} />
     </>
   )
 }

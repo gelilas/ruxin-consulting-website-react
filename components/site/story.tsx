@@ -1,39 +1,28 @@
 'use client'
 
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { ArrowDown, ArrowRight } from 'lucide-react'
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { ArrowDown, ArrowRight, BadgeCheck, Building2, Flag, Gauge, Gem, Handshake, HeartHandshake, ShieldCheck, TrendingUp, type LucideIcon } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { mediaUrl } from '@/lib/media'
 import { useSiteContent } from '@/lib/site-content'
+import { useUiCopy } from '@/lib/ui-copy'
 import { cn } from '@/lib/utils'
-import { ConnectionNetwork } from '@/components/network/connection-network'
 import { EASE, Eyebrow, Magnetic, Reveal, SplitHeading } from '@/components/motion/primitives'
-/** Hero → About → Services intro share one sticky, evolving network canvas. */
+import { Media } from '@/components/ui/media'
+/** Core Values uses the former hero network as a static visual; Services uses static imagery. */
 export function Story() {
   return (
     <div id="top" className="relative bg-paper text-ink">
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="sticky top-0 h-svh overflow-hidden">
-          <motion.div
-            className="absolute inset-0 grid-fine-dark [mask-image:radial-gradient(ellipse_at_70%_50%,black_20%,transparent_75%)]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.2, ease: 'easeOut' }}
-          />
-          <div className="absolute inset-0 opacity-40 lg:opacity-100">
-            <ConnectionNetwork onLight />
-          </div>
-        </div>
-      </div>
       <Hero />
       <About />
       <Values />
-      <ServicesIntro />
     </div>
   )
 }
 
 function Hero() {
   const { hero } = useSiteContent()
+  const copy = useUiCopy()
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
@@ -41,8 +30,15 @@ function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
 
   return (
-    <section ref={ref} aria-labelledby="hero-heading" className="relative flex min-h-svh items-end lg:items-center">
-      <motion.div style={{ y, opacity }} className="relative mx-auto w-full max-w-[1440px] px-5 pb-20 pt-[48svh] md:px-10 lg:pb-0 lg:pt-0">
+    <section id="hero" ref={ref} aria-labelledby="hero-heading" className="relative flex min-h-svh items-end overflow-hidden bg-ruxin text-white lg:items-center">
+      <Media
+        image={hero.image}
+        video={hero.video}
+        alt="Ruxin consultants working together"
+        className="absolute inset-0 size-full object-cover grayscale opacity-75"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-ruxin/55 via-ruxin/20 to-ruxin/5" aria-hidden="true" />
+      <motion.div style={{ y, opacity }} className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-20 pt-[48svh] md:px-10 lg:pb-0 lg:pt-0">
         <div className="max-w-2xl xl:max-w-3xl">
           <div>
             <Eyebrow dark>{hero.eyebrow}</Eyebrow>
@@ -62,7 +58,8 @@ function Hero() {
             <Magnetic>
               <a
                 href={hero.primaryCta.href}
-                className="group inline-flex h-13 w-full items-center justify-center gap-3 rounded-full bg-ruxin px-7 text-sm font-medium text-white transition-colors hover:bg-ruxin-bright sm:w-auto"
+                data-analytics-location="hero"
+                className="group inline-flex h-13 w-full items-center justify-center gap-3 rounded-full bg-white px-7 text-sm font-medium text-ruxin transition-colors hover:bg-cream sm:w-auto"
               >
                 {hero.primaryCta.label}
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
@@ -71,7 +68,8 @@ function Hero() {
             <Magnetic>
               <a
                 href={hero.secondaryCta.href}
-                className="group inline-flex h-13 w-full items-center justify-center gap-3 rounded-full border border-ruxin px-7 text-sm font-medium text-ruxin transition-colors hover:bg-ruxin hover:text-white sm:w-auto"
+                data-analytics-location="hero"
+                className="group inline-flex h-13 w-full items-center justify-center gap-3 rounded-full border border-white/70 px-7 text-sm font-medium text-white transition-colors hover:bg-white hover:text-ruxin sm:w-auto"
               >
                 {hero.secondaryCta.label}
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
@@ -88,7 +86,7 @@ function Hero() {
         transition={{ delay: 3.4, duration: 1 }}
         className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 font-mono text-sm uppercase tracking-[0.3em] text-ink/70 transition-colors hover:text-ink lg:flex"
       >
-        Scroll
+        {copy.scroll}
         <ArrowDown className="size-3.5 motion-safe:animate-bounce" aria-hidden="true" />
       </motion.a>
     </section>
@@ -97,13 +95,16 @@ function Hero() {
 
 function About() {
   const { about } = useSiteContent()
+  const copy = useUiCopy()
+  const reduce = useReducedMotion()
+  const stageRef = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: stageRef, offset: ['start end', 'end start'] })
+  const yMain = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [40, -40])
+  const ySecond = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-30, 50])
+
   return (
-    <section id="about" aria-labelledby="about-heading" className="relative isolate bg-cream">
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="sticky top-0 h-svh overflow-hidden">
-          <ConnectionNetwork onLight />
-        </div>
-      </div>
+    <section id="about" aria-labelledby="about-heading" className="relative isolate overflow-hidden bg-cream">
+      <div className="pointer-events-none absolute -right-32 top-24 -z-10 size-[520px] rounded-full bg-ruxin/10 blur-3xl" aria-hidden="true" />
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 py-28 text-ink md:px-10 md:py-36">
         <div className="max-w-xl lg:max-w-[34rem]">
           <Reveal>
@@ -136,30 +137,108 @@ function About() {
               ))}
             </ol>
           </Reveal>
-          <PurposeToggle />
+        </div>
+
+        <div className="mt-16 grid items-center gap-16 lg:mt-24 lg:grid-cols-12 lg:gap-20">
+          <div ref={stageRef} className="relative mx-auto w-full max-w-xl pb-16 lg:col-span-6 lg:max-w-none lg:pb-20">
+            <Reveal>
+              <motion.figure style={{ y: yMain }} className="relative w-[82%] overflow-hidden rounded-[1.75rem] border-t-8 border-ruxin bg-white shadow-[0_28px_60px_-36px_rgba(130,7,16,0.45)]">
+                <img src={mediaUrl(about.image)} alt="Business consultants collaborating around a table" className="aspect-[4/5] w-full object-cover" />
+              </motion.figure>
+            </Reveal>
+            {about.visionImage && (
+              <motion.div
+                style={{ y: ySecond }}
+                className="absolute bottom-0 right-0 w-[52%] overflow-hidden rounded-[1.5rem] border-4 border-cream shadow-[0_28px_60px_-30px_rgba(130,7,16,0.5)]"
+              >
+                <img src={mediaUrl(about.visionImage)} alt="A client meeting at Ruxin" className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105" />
+              </motion.div>
+            )}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5, duration: 0.7, ease: EASE }}
+              className="absolute left-[62%] top-6 flex size-28 items-center justify-center rounded-full bg-ruxin p-4 text-center text-[10px] font-medium uppercase leading-snug tracking-[0.16em] text-white shadow-[0_20px_40px_-20px_rgba(130,7,16,0.7)] md:size-36 md:text-[11px]"
+            >
+              <motion.span
+                aria-hidden="true"
+                className="absolute inset-1.5 rounded-full border border-dashed border-white/40"
+                animate={reduce ? undefined : { rotate: 360 }}
+                transition={{ duration: 40, ease: 'linear', repeat: Infinity }}
+              />
+              <span className="relative">{copy.oneTrustedPartner}</span>
+            </motion.div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <Reveal delay={0.1}>
+              <div className="space-y-4 text-pretty text-sm leading-relaxed text-ink/65 md:text-base">
+                {about.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </Reveal>
+            <JourneySteps stages={about.stages} />
+            <PurposeCards />
+          </div>
         </div>
       </div>
     </section>
   )
 }
 
-function PurposeToggle() {
+function JourneySteps({ stages }: { stages: string[] }) {
+  const [hovered, setHovered] = useState<number | null>(null)
+  const ref = useRef<HTMLOListElement>(null)
+  const seen = useInView(ref, { once: true, margin: '-15% 0px' })
+  const last = stages.length - 1
+  const lit = hovered ?? last
+
+  return (
+    <Reveal delay={0.15}>
+      <ol ref={ref} className="relative mt-12 grid" style={{ gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))` }}>
+        <span
+          className="absolute top-5 h-px bg-ink/15"
+          style={{ left: `${50 / stages.length}%`, right: `${50 / stages.length}%` }}
+          aria-hidden="true"
+        >
+          <motion.span
+            className="block h-full bg-ruxin"
+            initial={{ width: 0 }}
+            animate={{ width: seen ? `${(lit / Math.max(last, 1)) * 100}%` : 0 }}
+            transition={{ duration: 0.9, ease: EASE }}
+          />
+        </span>
+        {stages.map((stage, i) => (
+          <li
+            key={stage}
+            onMouseEnter={() => setHovered(i)}
+            onMouseLeave={() => setHovered(null)}
+            className="relative flex flex-col items-center gap-3 text-center"
+          >
+            <span
+              className={cn(
+                'relative flex size-10 items-center justify-center rounded-full border font-mono text-xs transition-all duration-500',
+                i <= lit ? 'scale-105 border-ruxin bg-ruxin text-white' : 'border-ink/20 bg-cream text-ink/50',
+              )}
+            >
+              {i + 1}
+            </span>
+            <span className={cn('font-mono text-[11px] uppercase tracking-[0.18em] transition-colors', i <= lit ? 'text-ruxin' : 'text-ink/60')}>{stage}</span>
+          </li>
+        ))}
+      </ol>
+    </Reveal>
+  )
+}
+
+function PurposeCards() {
   const { about } = useSiteContent()
-  const reduce = useReducedMotion()
   const panels = [
     { id: 'vision', title: about.vision.title, body: about.vision.body },
     { id: 'mission', title: about.mission.title, body: about.mission.body },
   ]
-  const [activeId, setActiveId] = useState(panels[0].id)
-  const active = panels.find((panel) => panel.id === activeId) ?? panels[0]
-
-  const onKeyDown = (event: KeyboardEvent) => {
-    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
-    event.preventDefault()
-    const next = active.id === 'vision' ? 'mission' : 'vision'
-    setActiveId(next)
-    document.getElementById(`purpose-tab-${next}`)?.focus()
-  }
 
   return (
     <div className="mt-10 max-w-lg">
@@ -211,14 +290,27 @@ function PurposeToggle() {
   )
 }
 
+const valueIcons: LucideIcon[] = [ShieldCheck, Gauge, HeartHandshake, BadgeCheck, Handshake, TrendingUp]
+const VALUE_CYCLE_MS = 4500
+
 function Values() {
-  const { about, hero } = useSiteContent()
-  const photos = [
-    { src: hero.image, alt: 'Ruxin consultants working together', frame: 'col-span-7', aspect: 'aspect-[4/3]', shift: [18, -14] as const },
-    { src: about.image, alt: 'A Ruxin consultant at work', frame: 'col-span-5 mt-6', aspect: 'aspect-[3/4]', shift: [28, -8] as const },
-    { src: about.visionImage, alt: 'A client meeting at Ruxin', frame: 'col-span-5', aspect: 'aspect-[4/3]', shift: [12, -18] as const },
-    { src: about.valuesImage, alt: 'A handshake after a client meeting', frame: 'col-span-7', aspect: 'aspect-[16/10]', shift: [22, -10] as const },
-  ].filter((photo) => photo.src)
+  const { about } = useSiteContent()
+  const copy = useUiCopy()
+  const reduce = useReducedMotion()
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { margin: '-20% 0px' })
+  const [active, setActive] = useState(0)
+  const [hovering, setHovering] = useState(false)
+  const values = about.values
+  const running = inView && !hovering && !reduce
+
+  useEffect(() => {
+    if (!running || values.length === 0) return
+    const id = setTimeout(() => setActive((i) => (i + 1) % values.length), VALUE_CYCLE_MS)
+    return () => clearTimeout(id)
+  }, [running, active, values.length])
+
+  const current = values[active] ?? values[0]
 
   return (
     <section aria-labelledby="values-heading" className="relative">
@@ -253,58 +345,45 @@ function Values() {
   )
 }
 
-function ValueCollage({
-  photos,
-}: {
-  photos: { src: string; alt: string; frame: string; aspect: string; shift: readonly [number, number] }[]
-}) {
-  const reduce = useReducedMotion()
-  const ref = useRef<HTMLUListElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-
-  return (
-    <ul ref={ref} className="grid grid-cols-12 gap-3 md:gap-4">
-      {photos.map((photo, index) => (
-        <CollagePhoto key={photo.src} photo={photo} index={index} progress={scrollYProgress} reduce={!!reduce} />
-      ))}
-    </ul>
-  )
-}
-
-function CollagePhoto({
-  photo,
-  index,
-  progress,
+function ValueOrbit({
+  values,
+  active,
+  onSelect,
+  current,
   reduce,
 }: {
-  photo: { src: string; alt: string; frame: string; aspect: string; shift: readonly [number, number] }
-  index: number
-  progress: ReturnType<typeof useScroll>['scrollYProgress']
+  values: { title: string; body: string }[]
+  active: number
+  onSelect: (i: number) => void
+  current?: { title: string; body: string }
   reduce: boolean
 }) {
-  const y = useTransform(progress, [0, 1], reduce ? [0, 0] : [photo.shift[0], photo.shift[1]])
+  const count = values.length || 1
+  const point = (i: number, radius: number) => {
+    const angle = (i / count) * Math.PI * 2 - Math.PI / 2
+    return { x: 50 + Math.cos(angle) * radius, y: 50 + Math.sin(angle) * radius }
+  }
+  const target = point(active, 40)
+
   return (
-    <motion.li
-      style={{ y }}
-      className={cn('self-start overflow-hidden rounded-[1.6rem] shadow-[0_24px_50px_-28px_rgba(26,18,20,0.55)]', photo.frame)}
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, margin: '-10% 0px' }}
-      transition={{ duration: 0.7, ease: EASE, delay: index * 0.08 }}
-    >
-      <motion.img
-        src={photo.src}
-        alt={photo.alt}
-        className={cn('w-full object-cover', photo.aspect)}
-        initial={{ scale: reduce ? 1 : 1.08 }}
-        whileInView={{ scale: 1 }}
-        whileHover={reduce ? undefined : { scale: 1.06 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.9, ease: EASE }}
+    <div className="absolute inset-0">
+      <div className="absolute inset-[6%] rounded-full bg-gradient-to-br from-ruxin/12 via-ruxin/5 to-transparent blur-2xl" aria-hidden="true" />
+
+      <motion.div
+        aria-hidden="true"
+        className="absolute inset-[10%] rounded-full border border-dashed border-ruxin/30"
+        animate={reduce ? undefined : { rotate: 360 }}
+        transition={{ duration: 90, ease: 'linear', repeat: Infinity }}
       />
-    </motion.li>
-  )
-}
+      <motion.div
+        aria-hidden="true"
+        className="absolute inset-[24%] rounded-full border border-ruxin/20"
+        animate={reduce ? undefined : { rotate: -360 }}
+        transition={{ duration: 120, ease: 'linear', repeat: Infinity }}
+      >
+        <span className="absolute left-1/2 top-0 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ruxin/60" />
+        <span className="absolute bottom-0 left-1/2 size-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-ruxin/40" />
+      </motion.div>
 
 function ServicesIntro() {
   const { services } = useSiteContent()
@@ -352,6 +431,6 @@ function ServicesIntro() {
           </Reveal>
         </div>
       </div>
-    </section>
+    </div>
   )
 }

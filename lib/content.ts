@@ -8,8 +8,9 @@ export const company = {
   tagline: 'Your partner in every step.',
   email: 'ruxinconsulting@gmail.com',
   phone: '+251 988 987 777',
-  location: 'Bole Rwanda, Fuad Building, Office no. 301, Addis Ababa',
-  website: 'https://www.ruxinconsulting.com',
+  location: 'Rwanda St, Addis Ababa',
+  mapEmbedUrl: 'https://www.google.com/maps/place/Ruxin+Consulting/@8.9913339,38.7764826,17z/data=!4m15!1m8!3m7!1s0x164b85ea367df1a9:0x71eaf705c5b7e08e!2sRuxin+Consulting!8m2!3d8.9913286!4d38.7790575!10e1!16s%2Fg%2F11p27bxz_3!3m5!1s0x164b85ea367df1a9:0x71eaf705c5b7e08e!8m2!3d8.9913286!4d38.7790575!16s%2Fg%2F11p27bxz_3?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
+  website: 'https://ruxinconsulting.com',
   socials: [] as { label: string; href: string }[],
 }
 
@@ -17,6 +18,9 @@ export const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },
   { label: 'Why us', href: '#why' },
+  { label: 'Our team', href: '#team' },
+  { label: 'Events', href: '/events' },
+  { label: 'Careers', href: '/careers' },
   { label: 'Clients', href: '#clients' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -38,7 +42,7 @@ export const about = {
     'Navigating Ethiopia’s business environment can involve complex administrative procedures, multiple government institutions, and fragmented service systems. These challenges can create additional time, coordination, and resource demands for businesses, particularly international investors unfamiliar with the local environment.',
     'Ruxin addresses these challenges through an integrated, one-stop service approach, bringing together essential business support services under one roof. From investment consulting and government liaison to logistics and customs clearance, financial services, recruitment, and legal support, we help clients coordinate their business needs through a single, reliable partner.',
   ],
-  image: '/profile/about.jpg',
+  image: '/profile/contact-handshake.jpg',
   visionImage: '/profile/vision.jpg',
   vision: {
     title: 'Vision',
@@ -90,6 +94,7 @@ export const services: {
   description: string
   capabilities: string[]
   image: string
+  video: string
 }[] = [
   {
     id: 'consulting',
@@ -100,7 +105,8 @@ export const services: {
     description:
       'We guide foreign investors through Ethiopia’s investment regulations and requirements, providing clarity on applicable procedures and assisting them throughout the business registration and licensing process.',
     capabilities: ['Investment regulations', 'Business registration', 'Licensing', 'Government liaison'],
-    image: '/profile/vision.jpg',
+    image: '/profile/consulting-team.jpg',
+    video: '',
   },
   {
     id: 'logistics',
@@ -111,7 +117,8 @@ export const services: {
     description:
       'We facilitate customs clearance by coordinating documentation, regulatory requirements, and relevant procedures to help businesses navigate import and export processes more smoothly and reduce unnecessary delays.',
     capabilities: ['Documentation', 'Import and export', 'Regulatory coordination', 'Clearance'],
-    image: '/profile/clients.jpg',
+    image: '/profile/customs-port.jpg',
+    video: '',
   },
   {
     id: 'finance',
@@ -122,7 +129,8 @@ export const services: {
     description:
       'We assist businesses with the preparation of monthly and annual financial reports in accordance with applicable local regulations, helping clients meet their reporting obligations and maintain proper financial documentation.',
     capabilities: ['Monthly reports', 'Annual reports', 'Local regulations', 'Financial documentation'],
-    image: '/profile/about.jpg',
+    image: '/profile/finance-lead.jpg',
+    video: '',
   },
   {
     id: 'recruitment',
@@ -133,7 +141,8 @@ export const services: {
     description:
       'We connect businesses with qualified talent by supporting candidate sourcing, screening, and recruitment coordination — helping clients build capable teams that align with their operational needs and business goals.',
     capabilities: ['Candidate sourcing', 'Screening', 'Recruitment coordination', 'Team building'],
-    image: '/profile/hero.jpg',
+    image: '/profile/recruitment-team.jpg',
+    video: '',
   },
   {
     id: 'legal',
@@ -144,7 +153,8 @@ export const services: {
     description:
       'We provide legal guidance and document review to help businesses understand relevant legal and regulatory requirements, address contractual matters, and navigate business-related legal procedures with greater confidence.',
     capabilities: ['Legal guidance', 'Document review', 'Contracts', 'Regulatory requirements'],
-    image: '/profile/cover.jpg',
+    image: '/profile/legal-advisor.jpg',
+    video: '',
   },
 ]
 
@@ -165,7 +175,7 @@ export const whyChoose = {
   eyebrow: 'Why choose us',
   headline: ['A local partner', 'for the whole journey.'],
   body: 'From investment registration to ongoing compliance, we support you at every stage of doing business in Ethiopia.',
-  image: '/profile/clients.jpg',
+  image: '/profile/why-banner.jpg',
   items: [
     {
       title: 'Local expertise',
@@ -192,6 +202,23 @@ export const whyChoose = {
       body: 'With a multilingual team, we connect international investors with the local market through effective communication and coordination.',
       image: '/profile/why-culture.jpg',
     },
+  ],
+}
+
+export const investmentIntelligence = {
+  eyebrow: 'Investment intelligence',
+  headline: ['Make decisions', 'with a clearer view.'],
+  body: 'Ruxin can turn the moving parts of an investment journey into a simple decision view — helping leadership see what is ready, what is at risk, and what needs attention next.',
+  image: '/profile/investment-intelligence.jpg',
+  imageAlt: 'Business partners reviewing financial reports and growth plans',
+  ctaLabel: 'Build an investor dashboard with us',
+  ctaHref: '#contact',
+  frameworkLabel: 'Illustrative framework',
+  frameworkBody: 'A dashboard built around the decisions your business actually needs to make.',
+  lenses: [
+    { label: 'Market entry readiness', body: 'Track registrations, licenses, regulatory actions, and the next steps needed to establish in Ethiopia.' },
+    { label: 'Operating performance', body: 'Bring reporting, compliance, customs, and administrative milestones into one clear operating view.' },
+    { label: 'Growth visibility', body: 'Turn finance, people, and expansion priorities into a practical roadmap for the next decision.' },
   ],
 }
 
@@ -349,5 +376,66 @@ export const assistant = {
     'I need investment consultancy',
     'Help with customs clearing',
     'How can I contact Ruxin?',
+  ],
+}
+
+export const events: {
+  eyebrow: string
+  headline: string[]
+  body: string
+  items: {
+    id: string
+    title: string
+    date: string
+    endDate: string
+    time: string
+    location: string
+    category: string
+    summary: string
+    description: string
+    image: string
+    video: string
+    registerUrl: string
+    registerLabel: string
+  }[]
+} = {
+  eyebrow: 'Events',
+  headline: ['Where we convene', 'investors and partners.'],
+  body: 'Briefings, roundtables and site visits that connect international investors with the people shaping business in Ethiopia.',
+  items: [
+    {
+      id: 'addis-investment-briefing',
+      title: 'Addis Investment Briefing',
+      date: '2026-03-12',
+      endDate: '',
+      time: '09:00 – 13:00 EAT',
+      location: 'Hyatt Regency, Addis Ababa',
+      category: 'Briefing',
+      summary:
+        'A half-day briefing on incentives, licensing and the practical steps to establishing a presence in Ethiopia.',
+      description:
+        'Our investment team walks through the current regulatory landscape, the incentives available by sector, and the licensing path from first application to operating permit. The session closes with an open clinic where you can put your own case to our consultants.',
+      image: '/profile/consulting-team.jpg',
+      video: '',
+      registerUrl: '#contact',
+      registerLabel: 'Request an invitation',
+    },
+    {
+      id: 'manufacturing-site-visit',
+      title: 'Industrial Park Site Visit',
+      date: '2026-04-24',
+      endDate: '',
+      time: '08:30 – 16:00 EAT',
+      location: 'Hawassa Industrial Park',
+      category: 'Site visit',
+      summary:
+        'A guided day inside one of Ethiopia’s flagship industrial parks, with park management and current tenants.',
+      description:
+        'See the facilities, utilities and logistics corridors first hand, meet park management, and hear directly from manufacturers already operating on site about what the first eighteen months actually involved.',
+      image: '/profile/customs-port.jpg',
+      video: '',
+      registerUrl: '#contact',
+      registerLabel: 'Reserve a place',
+    },
   ],
 }
