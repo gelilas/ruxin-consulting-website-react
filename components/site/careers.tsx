@@ -34,7 +34,7 @@ export function Careers() {
               className="mt-7 text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
             />
             <Reveal delay={0.15}>
-              <p className="mt-8 max-w-md text-pretty text-lg leading-relaxed text-ink/60">{careers.body}</p>
+              <p className="mt-8 max-w-md text-pretty text-lg leading-relaxed text-ink/70">{careers.body}</p>
             </Reveal>
             <Reveal delay={0.25}>
               <ul className="mt-10 space-y-3 border-t border-ink/10 pt-8">
@@ -50,7 +50,7 @@ export function Careers() {
 
           <div className="lg:col-span-7">
             <Reveal>
-              <p className="flex items-center justify-between border-b border-ink/10 pb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/65">
+              <p className="flex items-center justify-between border-b border-ink/10 pb-4 font-mono text-sm uppercase tracking-[0.2em] text-ink/70">
                 <span>{copy.openPositions}</span>
                 <span>
                   {String(careers.jobs.length).padStart(2, '0')} {copy.roles}
@@ -58,7 +58,7 @@ export function Careers() {
               </p>
             </Reveal>
             {careers.jobs.length === 0 ? (
-              <p className="mt-8 text-ink/60">No open positions right now — check back soon.</p>
+              <p className="mt-8 text-ink/70">No open positions right now — check back soon.</p>
             ) : (
               <ul>
                 {careers.jobs.map((job, i) => (
@@ -83,7 +83,7 @@ function JobRow({ job }: { job: Job }) {
     >
       <span className="absolute inset-0 origin-left scale-x-0 bg-ruxin/[0.06] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" aria-hidden="true" />
       <span className="relative">
-        <span className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ruxin">
+        <span className="flex items-center gap-3 font-mono text-sm uppercase tracking-[0.18em] text-ruxin">
           {job.department}
         </span>
         <span className="mt-2 block text-xl font-semibold tracking-tight transition-transform duration-500 group-hover:translate-x-2 md:text-2xl">
@@ -130,7 +130,7 @@ export function CareersPage() {
           accentClassName="text-ruxin"
           className="mt-7 max-w-4xl text-balance text-[clamp(2.4rem,5vw,5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
         />
-        <p className="mt-6 max-w-2xl text-pretty text-lg text-ink/65">{careers.body}</p>
+        <p className="mt-6 max-w-2xl text-pretty text-lg text-ink/70">{careers.body}</p>
 
         <ul className="mt-10 flex flex-wrap gap-3">
           {careers.benefits.map((benefit) => (
@@ -140,14 +140,14 @@ export function CareersPage() {
           ))}
         </ul>
 
-        <h2 className="mt-16 flex items-center justify-between border-b border-ink/10 pb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/65">
+        <h2 className="mt-16 flex items-center justify-between border-b border-ink/10 pb-4 font-mono text-sm uppercase tracking-[0.2em] text-ink/70">
           <span>{copy.openPositions}</span>
           <span>
             {String(careers.jobs.length).padStart(2, '0')} {copy.roles}
           </span>
         </h2>
         {careers.jobs.length === 0 ? (
-          <p className="mt-8 text-ink/60">
+          <p className="mt-8 text-ink/70">
             No open positions right now. We still welcome speculative applications —{' '}
             <Link to="/#contact" className="text-ruxin underline underline-offset-4">
               get in touch
@@ -184,7 +184,7 @@ export function JobDetailPage() {
     return (
       <div className="mx-auto max-w-[1440px] px-5 pb-24 pt-40 text-ink md:px-10">
         <h1 className="text-3xl font-semibold tracking-tight">We could not find that role.</h1>
-        <p className="mt-4 text-ink/65">It may have been filled or the link may be out of date.</p>
+        <p className="mt-4 text-ink/70">It may have been filled or the link may be out of date.</p>
         <Link to="/careers" className="mt-8 inline-flex items-center gap-2 text-ruxin underline underline-offset-4">
           <ArrowLeft className="size-4" aria-hidden="true" />
           See all open positions
@@ -204,12 +204,12 @@ export function JobDetailPage() {
         >
           <Link
             to="/careers"
-            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/75 transition-colors hover:text-white"
+            className="inline-flex items-center gap-2 font-mono text-sm uppercase tracking-[0.2em] text-white/85 transition-colors hover:text-white"
           >
             <ArrowLeft className="size-3.5" aria-hidden="true" />
             All positions
           </Link>
-          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-white/80">{job.department}</p>
+          <p className="mt-6 font-mono text-sm uppercase tracking-[0.18em] text-white/85">{job.department}</p>
           <h1 className="mt-4 max-w-4xl text-balance text-[clamp(2.2rem,5vw,4.5rem)] font-semibold leading-[1.03] tracking-[-0.03em]">
             {job.title}
           </h1>
@@ -260,7 +260,7 @@ function JobList({ title, items }: { title: string; items: string[] }) {
   if (items.length === 0) return null
   return (
     <section className="mt-12">
-      <h2 className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/65">{title}</h2>
+      <h2 className="font-mono text-sm uppercase tracking-[0.2em] text-ink/70">{title}</h2>
       <ul className="mt-5 space-y-3">
         {items.map((item) => (
           <li key={item} className="flex gap-3 text-pretty leading-relaxed text-ink/75">

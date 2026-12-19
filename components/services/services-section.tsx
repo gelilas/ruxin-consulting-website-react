@@ -123,7 +123,7 @@ export function ServicesSection() {
           className="mt-7 text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
         />
         <Reveal delay={0.2}>
-          <p className="mt-6 text-lg text-ink/65 md:text-xl">{copy.servicesLead}</p>
+          <p className="mt-6 text-lg text-ink/70 md:text-xl">{copy.servicesLead}</p>
         </Reveal>
       </div>
     </div>
@@ -201,7 +201,7 @@ export function ServicesSection() {
                 <span className="font-heading text-base font-semibold text-white md:rotate-180 md:text-[1.0625rem] md:[writing-mode:vertical-rl]">
                   {item.name}
                 </span>
-                <span className="font-mono text-[11px] text-white/70 md:hidden">{item.number}</span>
+                <span className="font-mono text-sm text-white/85 md:hidden">{item.number}</span>
               </span>
 
               {/* Open card: normal flow anchored to the bottom, so nothing clips. */}
@@ -213,7 +213,7 @@ export function ServicesSection() {
               >
                 <span className="flex items-end justify-between gap-6">
                   <span className="min-w-0 max-w-2xl">
-                    <span className="block font-mono text-[11px] uppercase tracking-[0.22em] text-white/70">
+                    <span className="block font-mono text-sm uppercase tracking-[0.22em] text-white/85">
                       {item.number} / {String(services.length).padStart(2, '0')}
                     </span>
                     <span className="mt-4 block text-balance font-heading text-[clamp(1.75rem,2.9vw,3.25rem)] font-semibold leading-[1.04] tracking-tight text-white">
@@ -257,11 +257,11 @@ export function ServicesSection() {
         })}
       </div>
 
-      <div className="mt-7 flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/60 md:text-[11px]">
+      <div className="mt-7 flex items-center justify-between gap-4 font-mono text-sm uppercase tracking-[0.18em] text-ink/70 md:text-sm">
         <ol className="flex flex-wrap items-center gap-x-3 gap-y-1">
           {service.concept.map((step, i) => (
             <li key={step} className="flex items-center gap-3">
-              <span className={i === service.concept.length - 1 ? 'text-ruxin' : 'text-ink/60'}>{step}</span>
+              <span className={i === service.concept.length - 1 ? 'text-ruxin' : 'text-ink/70'}>{step}</span>
               {i < service.concept.length - 1 && <span aria-hidden="true">{'→'}</span>}
             </li>
           ))}

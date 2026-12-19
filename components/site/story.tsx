@@ -41,40 +41,24 @@ function Hero() {
       <motion.div style={{ y, opacity }} className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-20 pt-[48svh] md:px-10 lg:pb-0 lg:pt-0">
         <div className="max-w-2xl xl:max-w-3xl">
           {hero.eyebrow && (
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.5 }}
-            >
-              <Eyebrow icon={Flag} dark mark="white" className="text-white/80">
+            <div>
+              <Eyebrow icon={Flag} dark mark="white" className="text-white/85">
                 {hero.eyebrow}
               </Eyebrow>
-            </motion.div>
+            </div>
           )}
           <SplitHeading
             as="h1"
             id="hero-heading"
             animateOnMount
-            delay={0.7}
+            instant
             lines={hero.headline}
             accentLast
             accentClassName="text-white/85"
-            className={cn(hero.eyebrow && 'mt-7', 'text-balance text-[clamp(2.6rem,6.4vw,6rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-white')}
+            className={cn(hero.eyebrow && 'mt-7', 'text-balance text-[clamp(2.2rem,4.8vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white')}
           />
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: EASE, delay: 1.3 }}
-            className="mt-8 max-w-xl text-pretty text-base leading-relaxed text-white/80 md:text-lg"
-          >
-            {hero.body}
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: EASE, delay: 1.5 }}
-            className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
-          >
+          <p className="mt-8 max-w-xl text-pretty text-base leading-relaxed text-white/90 md:text-lg">{hero.body}</p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Magnetic>
               <a
                 href={hero.primaryCta.href}
@@ -95,7 +79,7 @@ function Hero() {
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
               </a>
             </Magnetic>
-          </motion.div>
+          </div>
         </div>
       </motion.div>
 
@@ -104,7 +88,7 @@ function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 3.4, duration: 1 }}
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-white/75 transition-colors hover:text-white lg:flex"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 font-mono text-sm uppercase tracking-[0.3em] text-white/85 transition-colors hover:text-white lg:flex"
       >
         {copy.scroll}
         <ArrowDown className="size-3.5 motion-safe:animate-bounce" aria-hidden="true" />
@@ -140,7 +124,7 @@ function About() {
             />
           </div>
           <Reveal delay={0.2} className="lg:col-span-4">
-            <p className="text-pretty text-base leading-relaxed text-ink/65 md:text-lg">{about.body}</p>
+            <p className="text-pretty text-base leading-relaxed text-ink/70 md:text-lg">{about.body}</p>
           </Reveal>
         </div>
 
@@ -164,7 +148,7 @@ function About() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.5, duration: 0.7, ease: EASE }}
-              className="absolute left-[62%] top-6 flex size-28 items-center justify-center rounded-full bg-ruxin p-4 text-center text-[10px] font-medium uppercase leading-snug tracking-[0.16em] text-white shadow-[0_20px_40px_-20px_rgba(130,7,16,0.7)] md:size-36 md:text-[11px]"
+              className="absolute left-[62%] top-6 flex size-28 items-center justify-center rounded-full bg-ruxin p-4 text-center text-sm font-medium uppercase leading-snug tracking-[0.16em] text-white shadow-[0_20px_40px_-20px_rgba(130,7,16,0.7)] md:size-36 md:text-sm"
             >
               <motion.span
                 aria-hidden="true"
@@ -178,7 +162,7 @@ function About() {
 
           <div className="lg:col-span-6">
             <Reveal delay={0.1}>
-              <div className="space-y-4 text-pretty text-sm leading-relaxed text-ink/65 md:text-base">
+              <div className="space-y-4 text-pretty text-sm leading-relaxed text-ink/70 md:text-base">
                 {about.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -225,12 +209,12 @@ function JourneySteps({ stages }: { stages: string[] }) {
             <span
               className={cn(
                 'relative flex size-10 items-center justify-center rounded-full border font-mono text-xs transition-all duration-500',
-                i <= lit ? 'scale-105 border-ruxin bg-ruxin text-white' : 'border-ink/20 bg-cream text-ink/50',
+                i <= lit ? 'scale-105 border-ruxin bg-ruxin text-white' : 'border-ink/20 bg-cream text-ink/70',
               )}
             >
               {i + 1}
             </span>
-            <span className={cn('font-mono text-[11px] uppercase tracking-[0.18em] transition-colors', i <= lit ? 'text-ruxin' : 'text-ink/60')}>{stage}</span>
+            <span className={cn('font-mono text-sm uppercase tracking-[0.18em] transition-colors', i <= lit ? 'text-ruxin' : 'text-ink/70')}>{stage}</span>
           </li>
         ))}
       </ol>
@@ -250,10 +234,10 @@ function PurposeCards() {
       {panels.map((panel, i) => (
         <Reveal key={panel.id} delay={0.1 + i * 0.1}>
           <article className="group relative h-full overflow-hidden rounded-2xl border border-ink/10 bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:border-ruxin hover:bg-ruxin hover:shadow-[0_28px_50px_-30px_rgba(130,7,16,0.6)]">
-            <span className="absolute -right-3 -top-5 font-heading text-8xl font-semibold leading-none text-ruxin/8 transition-colors duration-500 group-hover:text-white/10" aria-hidden="true">
+            <span className="absolute -right-3 -top-5 font-heading text-8xl font-semibold leading-none text-ruxin/8 transition-colors duration-500 group-hover:text-white/85" aria-hidden="true">
               {String(i + 1).padStart(2, '0')}
             </span>
-            <h3 className="relative font-mono text-[11px] uppercase tracking-[0.18em] text-ruxin transition-colors duration-500 group-hover:text-white">{panel.title}</h3>
+            <h3 className="relative font-mono text-sm uppercase tracking-[0.18em] text-ruxin transition-colors duration-500 group-hover:text-white">{panel.title}</h3>
             <p className="relative mt-3 text-pretty text-sm leading-relaxed text-ink/70 transition-colors duration-500 group-hover:text-white/85">{panel.body}</p>
           </article>
         </Reveal>
@@ -315,7 +299,7 @@ function Values() {
                       index === active ? 'border-ruxin bg-white shadow-[0_18px_40px_-28px_rgba(130,7,16,0.5)]' : 'border-transparent',
                     )}
                   >
-                    <h3 className={cn('font-mono text-[11px] uppercase tracking-[0.18em] transition-colors', index === active ? 'text-ruxin' : 'text-ruxin/70')}>
+                    <h3 className={cn('font-mono text-sm uppercase tracking-[0.18em] transition-colors', index === active ? 'text-ruxin' : 'text-ruxin/70')}>
                       {value.title}
                     </h3>
                     <p className="mt-2 text-pretty text-sm leading-relaxed text-ink/70">{value.body}</p>
@@ -431,13 +415,13 @@ function ValueOrbit({
               transition={{ duration: 0.4, ease: EASE }}
               aria-live="polite"
             >
-              <p className="font-mono text-[10px] tracking-[0.2em] text-ruxin/60">
+              <p className="font-mono text-sm tracking-[0.2em] text-ruxin/60">
                 {String(active + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
               </p>
               <p className="mt-2 text-balance font-heading text-[clamp(1rem,2vw,1.75rem)] font-semibold leading-tight tracking-tight text-ruxin">
                 {current.title}
               </p>
-              <p className="mt-2 hidden text-pretty text-xs leading-relaxed text-ink/60 xl:block">{current.body}</p>
+              <p className="mt-2 hidden text-pretty text-xs leading-relaxed text-ink/70 xl:block">{current.body}</p>
             </motion.div>
           )}
         </AnimatePresence>

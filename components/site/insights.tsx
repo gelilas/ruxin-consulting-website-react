@@ -14,7 +14,7 @@ type Insight = (typeof insightShape)[number]
 
 function Meta({ item, light = false }: { item: Insight; light?: boolean }) {
   return (
-    <p className={cn('flex items-center gap-3 font-mono text-[10.5px] uppercase tracking-[0.18em]', light ? 'text-white/70' : 'text-ink/70')}>
+    <p className={cn('flex items-center gap-3 font-mono text-sm uppercase tracking-[0.18em]', light ? 'text-white/85' : 'text-ink/70')}>
       <span className="text-ruxin">{item.category}</span>
       <span aria-hidden="true">/</span>
       <time>{item.date}</time>
@@ -46,7 +46,7 @@ function FeatureArticle({ item }: { item: Insight }) {
           <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
             <Meta item={item} light />
             <h3 className="mt-4 max-w-xl text-balance text-2xl font-semibold leading-tight tracking-tight text-white md:text-4xl">{item.title}</h3>
-            <p className="mt-4 hidden max-w-lg text-pretty text-white/65 md:block">{item.description}</p>
+            <p className="mt-4 hidden max-w-lg text-pretty text-white/85 md:block">{item.description}</p>
             <div className="mt-6">
               <ReadMore light />
             </div>
@@ -103,7 +103,7 @@ export function Insights() {
               id="insights-heading"
               lines={copy.insightsHeadline}
               accentLast
-              accentClassName="text-ink/65"
+              accentClassName="text-ink/70"
               className="mt-7 text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
             />
           </div>
@@ -143,7 +143,7 @@ export function Insights() {
             )}
             {rest.length > 0 && (
               <div className="lg:col-span-5">
-                <p className="border-b border-ink/10 pb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/65">{copy.latest}</p>
+                <p className="border-b border-ink/10 pb-4 font-mono text-sm uppercase tracking-[0.2em] text-ink/70">{copy.latest}</p>
                 {rest.slice(0, 4).map((item) => (
                   <SideArticle key={item.id} item={item} />
                 ))}

@@ -43,6 +43,7 @@ export function SplitHeading({
   delay = 0,
   accentLast = false,
   animateOnMount = false,
+  instant = false,
   id,
   accentClassName = 'text-mute',
 }: {
@@ -52,6 +53,8 @@ export function SplitHeading({
   delay?: number
   accentLast?: boolean
   animateOnMount?: boolean
+  /** Show the final state immediately, with no entrance animation (above-the-fold text). */
+  instant?: boolean
   id?: string
   accentClassName?: string
 }) {
@@ -60,7 +63,7 @@ export function SplitHeading({
   let wordIndex = 0
   const trigger = animateOnMount ? { animate: 'show' } : { whileInView: 'show', viewport: { once: true, margin: '-10% 0px' } }
   return (
-    <Tag id={id} className={className} initial="hidden" {...trigger} aria-label={lines.join(' ')}>
+    <Tag id={id} className={className} initial={instant ? false : 'hidden'} {...trigger} aria-label={lines.join(' ')}>
       {lines.map((line, li) => (
         <span key={li} className="block" aria-hidden="true">
           {line.split(' ').map((word, wi) => {

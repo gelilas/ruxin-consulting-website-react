@@ -27,12 +27,12 @@ export const navLinks = [
 
 export const hero = {
   eyebrow: '',
-  headline: ['Your Partner', 'in Every Step!'],
-  body: 'Ruxin Consulting is an Ethiopia-based FDI consulting firm committed to simplifying the way businesses establish, operate, and grow in Ethiopia.',
+  headline: ['Set up and run your business', 'in Ethiopia with one local partner.'],
+  body: 'We bring investment licensing, customs clearing, financial reporting, recruitment and legal support together, so you always know what happens next and who is responsible.',
   image: '/profile/hero.jpg',
   video: '',
-  primaryCta: { label: 'Explore Our Services', href: '#services' },
-  secondaryCta: { label: 'Talk to Ruxin', href: '#contact' },
+  primaryCta: { label: 'Request a consultation', href: '#contact' },
+  secondaryCta: { label: 'Explore our services', href: '#services' },
 }
 
 export const about = {

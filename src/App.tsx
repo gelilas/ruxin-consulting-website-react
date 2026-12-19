@@ -10,6 +10,7 @@ import { Careers, CareersPage, JobDetailPage } from '@/components/site/careers'
 import { EventsSection, EventsPage, EventDetailPage } from '@/components/site/events'
 import { Contact } from '@/components/site/contact'
 import { Footer } from '@/components/site/footer'
+import { WhatsAppButton } from '@/components/site/whatsapp'
 import { AnalyticsTracker } from '@/lib/analytics'
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, usePageMeta } from '@/lib/seo'
 import { NotFoundPage } from '@/components/site/not-found'
@@ -75,6 +76,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <WhatsAppButton />
       <AnalyticsTracker />
       {/* Chatbot paused until the client-support workflow is ready. */}
       {/* <Assistant /> */}

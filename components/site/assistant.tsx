@@ -138,7 +138,7 @@ export function Assistant() {
                     setOpen(false)
                     triggerRef.current?.focus()
                   }}
-                  className="flex size-9 shrink-0 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+                  className="flex size-9 shrink-0 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/15 hover:text-white"
                   aria-label="Close assistant"
                 >
                   <X className="size-4" />
@@ -265,7 +265,7 @@ export function Assistant() {
                   <ArrowUp className="size-4" />
                 </button>
               </div>
-              <p className="mt-2 text-center text-[11px] text-mute">Answers use Ruxin’s services and contact details.</p>
+              <p className="mt-2 text-center text-sm text-mute">Answers use Ruxin’s services and contact details.</p>
             </form>
           </motion.div>
         )}

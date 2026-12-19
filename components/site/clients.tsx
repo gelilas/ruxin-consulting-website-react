@@ -35,7 +35,7 @@ function ClientMark({ client, i }: { client: (typeof clientShape)[number]; i: nu
       ) : (
         <span
           className={cn(
-            'flex items-center gap-2 text-xl text-ink/35 transition-all duration-500 group-hover:scale-105 group-hover:text-ink',
+            'flex items-center gap-2 text-xl text-ink/70 transition-all duration-500 group-hover:scale-105 group-hover:text-ink',
             markStyles[i % markStyles.length],
           )}
         >
@@ -72,7 +72,7 @@ export function Clients() {
               accentClassName="text-ruxin"
               className="text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
             />
-            <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-ink/65">
+            <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-ink/70">
               {copy.clientsIntro}
             </p>
           </div>
@@ -143,7 +143,7 @@ function ClientVoices() {
                   {item.logo ? (
                     <img src={mediaUrl(item.logo)} alt="" className="max-h-full max-w-full object-contain" />
                   ) : (
-                    <span className="px-1 text-center text-[10px] font-semibold tracking-wide text-ink/70">{item.mark}</span>
+                    <span className="px-1 text-center text-sm font-semibold tracking-wide text-ink/70">{item.mark}</span>
                   )}
                   {selected && (
                     <motion.span
@@ -182,7 +182,7 @@ function ClientVoices() {
                 ) : null}
                 <figcaption>
                   <p className="font-semibold tracking-tight">{active.company}</p>
-                  <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-ruxin">{active.detail}</p>
+                  <p className="mt-1 font-mono text-sm uppercase tracking-[0.18em] text-ruxin">{active.detail}</p>
                 </figcaption>
               </div>
               <blockquote className="mt-6 text-pretty text-xl font-medium leading-snug tracking-tight text-ink md:text-[1.7rem] md:leading-snug">
@@ -250,7 +250,7 @@ export function WhyChoose() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <Reveal>
-              <Eyebrow icon={ShieldCheck} dark mark="white" className="text-white/80">{whyChoose.eyebrow}</Eyebrow>
+              <Eyebrow icon={ShieldCheck} dark mark="white" className="text-white/85">{whyChoose.eyebrow}</Eyebrow>
             </Reveal>
           </div>
           <div className="lg:col-span-9">
@@ -258,10 +258,10 @@ export function WhyChoose() {
               id="why-heading"
               lines={whyChoose.headline}
               accentLast
-              accentClassName="text-white/70"
+              accentClassName="text-white/85"
               className="text-balance text-[clamp(2.4rem,5.4vw,5.5rem)] font-semibold leading-[1] tracking-[-0.035em] text-white"
             />
-            <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-white/75">{whyChoose.body}</p>
+            <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-white/85">{whyChoose.body}</p>
           </div>
         </div>
 
@@ -297,7 +297,7 @@ export function WhyChoose() {
                   {item.title}
                 </motion.p>
               </AnimatePresence>
-              <span className="font-heading text-6xl font-semibold leading-none text-white/25 md:text-8xl" aria-hidden="true">
+              <span className="font-heading text-6xl font-semibold leading-none text-white/85 md:text-8xl" aria-hidden="true">
                 {String(active + 1).padStart(2, '0')}
               </span>
             </div>
@@ -322,13 +322,13 @@ export function WhyChoose() {
                       }}
                       className="group flex w-full items-center gap-5 py-5 text-left"
                     >
-                      <span className={cn('font-mono text-[11px] transition-colors', isActive ? 'text-white' : 'text-white/50')}>
+                      <span className={cn('font-mono text-sm transition-colors', isActive ? 'text-white' : 'text-white/85')}>
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <span
                         className={cn(
                           'font-heading text-xl font-semibold tracking-tight transition-all duration-500 md:text-2xl',
-                          isActive ? 'translate-x-1 text-white' : 'text-white/55 group-hover:text-white/85',
+                          isActive ? 'translate-x-1 text-white' : 'text-white/85 group-hover:text-white/85',
                         )}
                       >
                         {it.title}
@@ -345,7 +345,7 @@ export function WhyChoose() {
                           transition={{ duration: 0.45, ease: EASE }}
                           className="overflow-hidden"
                         >
-                          <p className="pb-6 pl-10 pr-2 text-pretty leading-relaxed text-white/75">{it.body}</p>
+                          <p className="pb-6 pl-10 pr-2 text-pretty leading-relaxed text-white/85">{it.body}</p>
                         </motion.div>
                       )}
                     </AnimatePresence>

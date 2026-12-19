@@ -178,7 +178,7 @@ export function Navbar() {
                     isHome={isHome}
                     className={cn(
                       'relative px-3 py-2 text-[15px] tracking-wide transition-colors',
-                      current ? 'text-white' : 'text-white/75 hover:text-white',
+                      current ? 'text-white' : 'text-white/85 hover:text-white',
                     )}
                   >
                     {link.label}
@@ -204,8 +204,8 @@ export function Navbar() {
                     aria-pressed={locale === item}
                     onClick={() => setLocale(item)}
                     className={cn(
-                      'rounded-full px-2 py-1 text-[11px] font-medium transition-colors',
-                      locale === item ? 'bg-white text-ruxin' : 'text-white/70 hover:text-white',
+                      'rounded-full px-2 py-1 text-sm font-medium transition-colors',
+                      locale === item ? 'bg-white text-ruxin' : 'text-white/85 hover:text-white',
                     )}
                   >
                     {item === 'en' ? 'EN' : item === 'am' ? 'አማ' : '中'}
@@ -267,7 +267,7 @@ export function Navbar() {
                     className="flex items-baseline justify-between py-4 font-heading text-3xl font-medium tracking-tight text-white"
                   >
                     {link.label}
-                    <span className="font-mono text-xs text-white/80">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="font-mono text-xs text-white/85">{String(i + 1).padStart(2, '0')}</span>
                   </NavItem>
                 </motion.li>
               ))}

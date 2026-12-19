@@ -17,8 +17,8 @@ type LocationMapProps = {
 function AddressCard({ address }: { address: string }) {
   return (
     <div className="flex h-64 flex-col items-center justify-center gap-3 px-6 text-center md:h-80">
-      <MapPin className="size-6 text-white/70" aria-hidden="true" />
-      <p className="max-w-xs text-pretty text-sm leading-relaxed text-white/75">{address}</p>
+      <MapPin className="size-6 text-white/85" aria-hidden="true" />
+      <p className="max-w-xs text-pretty text-sm leading-relaxed text-white/85">{address}</p>
     </div>
   )
 }
@@ -74,7 +74,7 @@ export function LocationMap({ coords, label, address }: LocationMapProps) {
         href="https://www.openstreetmap.org/copyright"
         target="_blank"
         rel="noreferrer"
-        className="absolute bottom-0 right-0 bg-white/85 px-1.5 py-0.5 text-[10px] text-ink/70 hover:text-ink"
+        className="absolute bottom-0 right-0 bg-white/85 px-1.5 py-0.5 text-sm text-ink/70 hover:text-ink"
       >
         © OpenStreetMap contributors
       </a>

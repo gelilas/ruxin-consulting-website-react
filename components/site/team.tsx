@@ -57,7 +57,7 @@ export function Team() {
             />
           </div>
           <Reveal delay={0.15} className="lg:col-span-4 lg:col-start-9">
-            <p className="text-pretty leading-relaxed text-ink/65">{copy.teamIntro}</p>
+            <p className="text-pretty leading-relaxed text-ink/70">{copy.teamIntro}</p>
           </Reveal>
         </div>
 
@@ -79,7 +79,7 @@ export function Team() {
                   />
                 </AnimatePresence>
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" aria-hidden="true" />
-                <span className="absolute bottom-4 left-5 font-heading text-7xl font-semibold leading-none text-white/30" aria-hidden="true">
+                <span className="absolute bottom-4 left-5 font-heading text-7xl font-semibold leading-none text-white/85" aria-hidden="true">
                   {String(active + 1).padStart(2, '0')}
                 </span>
               </div>
@@ -103,18 +103,18 @@ export function Team() {
                       onMouseEnter={() => setActive(i)}
                       className="group flex w-full items-center gap-5 py-6 text-left"
                     >
-                      <span className={cn('font-mono text-[11px] transition-colors', isActive ? 'text-ruxin' : 'text-ink/40')}>
+                      <span className={cn('font-mono text-sm transition-colors', isActive ? 'text-ruxin' : 'text-ink/70')}>
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <span
                         className={cn(
                           'font-heading text-2xl font-semibold tracking-tight transition-all duration-500 md:text-4xl',
-                          isActive ? 'translate-x-1 text-ruxin' : 'text-ink/50 group-hover:text-ink/80',
+                          isActive ? 'translate-x-1 text-ruxin' : 'text-ink/70 group-hover:text-ink/80',
                         )}
                       >
                         {member.name}
                       </span>
-                      <span className={cn('ml-auto hidden text-right font-mono text-[11px] uppercase tracking-[0.16em] transition-colors sm:block', isActive ? 'text-ink/80' : 'text-ink/40')}>
+                      <span className={cn('ml-auto hidden text-right font-mono text-sm uppercase tracking-[0.16em] transition-colors sm:block', isActive ? 'text-ink/80' : 'text-ink/70')}>
                         {member.role}
                       </span>
                     </button>
@@ -131,9 +131,10 @@ export function Team() {
                         >
                           <div className="flex flex-col gap-5 pb-7 pl-10 sm:flex-row sm:items-start sm:justify-between">
                             <div className="max-w-lg">
-                              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/80 sm:hidden">{member.role}</p>
+                              <p className="font-mono text-sm uppercase tracking-[0.16em] text-ink/80 sm:hidden">{member.role}</p>
                               <p className="mt-2 text-pretty leading-relaxed text-ink/70 sm:mt-0">{member.bio}</p>
                             </div>
+                            {/linkedin\.com\/(in|company)\//.test(member.linkedin ?? '') && (
                             <a
                               href={member.linkedin}
                               target="_blank"
@@ -143,6 +144,7 @@ export function Team() {
                             >
                               <Linkedin className="size-4" />
                             </a>
+                            )}
                           </div>
                         </motion.div>
                       )}

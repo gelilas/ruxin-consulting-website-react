@@ -66,7 +66,7 @@ function Field({
       <label
         htmlFor={id}
         className={cn(
-          'pointer-events-none absolute left-0 top-1 font-mono text-[10.5px] uppercase tracking-[0.18em] text-white/80 transition-colors peer-focus:text-white',
+          'pointer-events-none absolute left-0 top-1 font-mono text-sm uppercase tracking-[0.18em] text-white/85 transition-colors peer-focus:text-white',
         )}
       >
         {label}
@@ -148,11 +148,11 @@ function ServiceSelect({
         className={cn(
           'flex w-full items-center justify-between gap-4 border-0 border-b bg-transparent px-0 pb-3 pt-7 text-left text-base outline-none transition-colors focus-visible:outline-none',
           open ? 'border-white' : 'border-white/30 focus:border-white',
-          current ? 'text-white' : 'text-white/60',
+          current ? 'text-white' : 'text-white/85',
         )}
       >
         <span className="truncate">{current ? current.label : placeholder}</span>
-        <ChevronDown className={cn('size-4 shrink-0 text-white/80 transition-transform duration-200', open && 'rotate-180')} aria-hidden="true" />
+        <ChevronDown className={cn('size-4 shrink-0 text-white/85 transition-transform duration-200', open && 'rotate-180')} aria-hidden="true" />
       </button>
       {open && (
         <ul
@@ -205,7 +205,7 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-heading" className="relative overflow-hidden bg-ruxin py-24 text-white md:py-36">
       <div className="relative mx-auto max-w-[1440px] px-5 md:px-10">
         <Reveal>
-          <Eyebrow icon={Mail} dark mark="white" className="text-white/70">
+          <Eyebrow icon={Mail} dark mark="white" className="text-white/85">
             {copy.contact}
           </Eyebrow>
         </Reveal>
@@ -213,7 +213,7 @@ export function Contact() {
           id="contact-heading"
           lines={copy.contactHeadline}
           accentLast
-          accentClassName="text-white/80"
+          accentClassName="text-white/85"
           className="mt-7 text-balance text-[clamp(3rem,9vw,8.5rem)] font-semibold leading-[0.92] tracking-[-0.045em]"
         />
 
@@ -221,7 +221,7 @@ export function Contact() {
           <div className="lg:col-span-4">
             <Reveal>
               <img src="/profile/contact.jpg" alt="A Ruxin consultant speaking with a client" className="mb-8 aspect-[4/3] w-full object-cover" />
-              <p className="max-w-sm text-pretty text-lg leading-relaxed text-white/75">
+              <p className="max-w-sm text-pretty text-lg leading-relaxed text-white/85">
                 {copy.contactIntro}
               </p>
             </Reveal>
@@ -236,7 +236,7 @@ export function Contact() {
                   <div key={label} className="flex items-start gap-4 py-5">
                     <Icon className="mt-0.5 size-4 text-white" aria-hidden="true" />
                     <div>
-                      <dt className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-white/80">{label}</dt>
+                      <dt className="font-mono text-sm uppercase tracking-[0.18em] text-white/85">{label}</dt>
                       <dd className="mt-1.5">
                         {href ? (
                           <a href={href} className="text-white transition-colors hover:text-cream">
@@ -268,7 +268,7 @@ export function Contact() {
                     <Check className="size-5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-6 text-3xl font-semibold tracking-tight">{copy.thankYou}{state.name ? `, ${state.name}` : ''}.</h3>
-                  <p className="mt-3 max-w-md text-white/70">
+                  <p className="mt-3 max-w-md text-white/85">
                     {copy.messageSent}
                   </p>
                 </motion.div>
@@ -298,7 +298,7 @@ export function Contact() {
                   <div className="relative md:col-span-2">
                     <label
                       htmlFor={serviceId}
-                      className="absolute left-0 top-1 font-mono text-[10.5px] uppercase tracking-[0.18em] text-white/80"
+                      className="absolute left-0 top-1 font-mono text-sm uppercase tracking-[0.18em] text-white/85"
                     >
                       {copy.service}
                     </label>
@@ -343,10 +343,10 @@ export function Contact() {
         <Reveal delay={0.2} className="mt-16 border-t border-white/20 pt-8 md:mt-24">
           <div className="grid gap-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-end">
             <div>
-              <Eyebrow icon={Send} dark mark="white" className="text-white/70">
+              <Eyebrow icon={Send} dark mark="white" className="text-white/85">
                 {copy.findUs}
               </Eyebrow>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-white/70">
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-white/85">
                 {copy.visitUs}
               </p>
             </div>
@@ -361,7 +361,7 @@ export function Contact() {
                 target="_blank"
                 rel="noreferrer"
                 data-analytics-event="map_clicked"
-                className="block border-t border-white/20 px-4 py-3 text-xs text-white/75 transition-colors hover:text-white"
+                className="block border-t border-white/20 px-4 py-3 text-xs text-white/85 transition-colors hover:text-white"
               >
                 {copy.openMap}
               </a>
