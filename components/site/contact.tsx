@@ -271,14 +271,6 @@ export function Contact() {
                   <p className="mt-3 max-w-md text-white/85">
                     {copy.messageSent}
                   </p>
-                  {state.mailto && (
-                    <a
-                      href={state.mailto}
-                      className="mt-6 inline-flex h-12 items-center rounded-full bg-cream px-6 text-sm font-medium text-ink transition-colors hover:bg-white"
-                    >
-                      Open email to send
-                    </a>
-                  )}
                 </motion.div>
               ) : (
                 <motion.form
@@ -313,22 +305,12 @@ export function Contact() {
                     <ServiceSelect
                       id={serviceId}
                       name="service"
-                      defaultValue=""
-                      className={cn(
-                        'w-full appearance-none border-0 border-b border-white/30 bg-transparent px-0 pb-3 pt-7 text-base text-white outline-none focus:border-white [&>option]:bg-cream [&>option]:text-ink',
-                      )}
-                    >
-                      <option value="">Select a service</option>
-                      {services.map((s) => (
-                        <option key={s.id} value={s.name}>
-                          {s.name}
-                        </option>
-                      ))}
-                      <option value="Other">Something else</option>
-                    </select>
-                    <span className="pointer-events-none absolute bottom-4 right-0 text-white/85" aria-hidden="true">
-                      {'↓'}
-                    </span>
+                      placeholder={copy.selectService}
+                      options={[
+                        ...services.map((s) => ({ value: s.name, label: s.name })),
+                        { value: 'Other', label: copy.somethingElse },
+                      ]}
+                    />
                   </div>
                   <Field label={copy.message} name="message" as="textarea" required className="md:col-span-2" error={state.errors?.message} />
                   {state.status === 'error' && state.message && (
@@ -336,9 +318,6 @@ export function Contact() {
                       {state.message}
                     </p>
                   )}
-                  <p className="text-sm text-white/85 md:col-span-2">
-                    We use the details you enter only to reply to your enquiry.
-                  </p>
                   <div className="md:col-span-2">
                     <Magnetic>
                       <button

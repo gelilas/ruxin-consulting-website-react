@@ -52,7 +52,7 @@ export function Team() {
               id="team-heading"
               lines={copy.teamHeadline}
               accentLast
-              accentClassName="text-ink/70"
+              accentClassName="text-ruxin"
               className="mt-7 text-balance text-[clamp(2.2rem,4.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
             />
           </div>
@@ -61,13 +61,15 @@ export function Team() {
           </Reveal>
         </div>
 
-        <ul className="no-scrollbar -mx-5 mt-16 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 lg:grid-cols-4">
-          {team.map((person, i) => (
-            <Reveal as="li" key={person.name} delay={i * 0.08} className={`w-[78%] shrink-0 snap-start md:w-auto ${i % 2 === 1 ? 'lg:mt-16' : ''}`}>
-              <article className="group relative">
-                <div className="relative aspect-[4/5] overflow-hidden bg-paper">
-                  <img
-                    src={person.image}
+        <div className="mt-14 grid grid-cols-1 gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <div className="relative mx-auto max-w-md lg:max-w-none">
+              <span className="absolute -bottom-4 -right-4 size-full border-2 border-ruxin" aria-hidden="true" />
+              <div className="relative aspect-[4/5] overflow-hidden bg-white shadow-[0_28px_60px_-36px_rgba(130,7,16,0.45)]">
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.img
+                    key={active}
+                    src={mediaUrl(person.image) || '/placeholder.svg'}
                     alt={`Portrait of ${person.name}, ${person.role}`}
                     className="absolute inset-0 size-full object-cover"
                     initial={{ opacity: 0, scale: reduce ? 1 : 1.07 }}

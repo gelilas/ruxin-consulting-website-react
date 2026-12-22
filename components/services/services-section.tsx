@@ -129,19 +129,56 @@ export function ServicesSection() {
     </div>
   )
 
-      <div className="relative mx-auto max-w-[1440px] px-5 pt-10 md:px-10">
-        <div className="flex items-end justify-between border-b border-ink/10 pb-6">
-          <p className="font-mono text-sm uppercase tracking-[0.22em] text-ink/70">Capabilities</p>
-          <div className="flex items-center gap-4">
-            <p className="font-mono text-sm tracking-[0.2em] text-ink/70" aria-live="polite">
-              <span className="text-ink">{service.number}</span> / {String(services.length).padStart(2, '0')}
-            </p>
-            {!reduce && (
-              <button
-                type="button"
-                onClick={() => setPlaying((p) => !p)}
-                className="flex size-8 items-center justify-center rounded-full border border-ink/15 text-ink/70 transition-colors hover:border-ink/40 hover:text-ink"
-                aria-label={playing ? 'Pause service rotation' : 'Play service rotation'}
+  const accordion = (
+    <div className="mx-auto w-full max-w-[1600px] px-5 md:px-10">
+      <div
+        role="tablist"
+        aria-label={copy.services}
+        aria-orientation="horizontal"
+        onKeyDown={onKeyDown}
+        className="flex w-full flex-col gap-2.5 md:h-[clamp(30rem,74svh,46rem)] md:flex-row md:gap-3"
+      >
+        {services.map((item, i) => {
+          const isActive = i === index
+          const Visual = visuals[(Object.hasOwn(visuals, item.id) ? item.id : 'consulting') as ServiceId]
+          return (
+            <button
+              key={item.id}
+              id={`service-panel-${item.id}`}
+              role="tab"
+              type="button"
+              aria-selected={isActive}
+              aria-expanded={isActive}
+              tabIndex={isActive ? 0 : -1}
+              onClick={() => (stacked.current && isActive ? setIndex(-1) : select(i))}
+              style={{
+                backgroundColor: railTints[i % railTints.length],
+                // flex-grow/basis are animatable, so the panels slide open
+                // without a layout library fighting the flex container.
+                // Desktop animates flex sizing; mobile animates an explicit height
+                // (min-height jumps can't be transitioned, which made it feel stuck).
+                ['--grow' as string]: isActive ? 1 : 0,
+                ['--basis' as string]: isActive ? '0%' : RAIL,
+                ['--shrink' as string]: isActive ? 1 : 0,
+                ['--h' as string]: isActive ? '28rem' : '4.25rem',
+                transition: reduce
+                  ? undefined
+                  : `flex-grow 700ms ${PANEL_EASE}, flex-basis 700ms ${PANEL_EASE}, height 550ms ${PANEL_EASE}`,
+              }}
+              className={cn(
+                'group relative overflow-hidden rounded-[1.75rem] text-left outline-none ring-ruxin/60 focus-visible:ring-2',
+                // Mobile stacks: the open card gets real height, rails stay short.
+                'h-[var(--h)] cursor-pointer will-change-[height] md:h-auto md:[flex-basis:var(--basis)] md:[flex-grow:var(--grow)] md:[flex-shrink:var(--shrink)]',
+                !isActive && 'hover:brightness-110',
+              )}
+            >
+              {/* Media sits behind everything. Collapsed rails keep a dim blur. */}
+              <span
+                className={cn(
+                  'absolute inset-0 transition-[opacity,filter] duration-700',
+                  isActive ? 'opacity-70' : 'opacity-30 blur-[3px]',
+                )}
+                aria-hidden="true"
               >
                 {item.image || item.video ? (
                   <Media image={item.image} video={item.video} paused={!isActive} className="size-full object-cover" />
@@ -182,14 +219,8 @@ export function ServicesSection() {
                     <span className="mt-4 block text-balance font-heading text-[clamp(1.75rem,2.9vw,3.25rem)] font-semibold leading-[1.04] tracking-tight text-white">
                       {item.title || item.name}
                     </span>
-                    <span className={cn('hidden h-px w-6 lg:block', isActive ? 'bg-white/40' : 'bg-ink/20')} aria-hidden="true" />
-                    <span
-                      className={cn(
-                        'text-sm font-medium transition-all duration-500 lg:text-[clamp(1.5rem,2.4vw,2.25rem)] lg:font-semibold lg:tracking-tight',
-                        isActive ? 'text-white lg:translate-x-1' : 'text-ink/70 group-hover:text-ink/80',
-                      )}
-                    >
-                      {s.name}
+                    <span className="mt-4 line-clamp-4 block text-pretty text-sm leading-relaxed text-white/85 md:text-base">
+                      {item.description}
                     </span>
                     {item.capabilities.length > 0 && (
                       <span className="mt-6 hidden flex-wrap gap-2 lg:flex">

@@ -380,19 +380,6 @@ export function WhyChoose() {
           </div>
         </div>
       </div>
-      <ul className="mt-16 grid gap-10 md:grid-cols-2">
-        {whyChoose.items.map((item) => (
-          <li key={item.title} className="grid gap-5 border-t border-ink/10 pt-6 sm:grid-cols-[148px_1fr]">
-            <img src={item.image} alt="" className="aspect-[4/3] w-full object-cover" />
-            <div>
-              <h3 className="font-mono text-sm uppercase tracking-[0.18em] text-ruxin">{item.title}</h3>
-              <p className="mt-3 text-pretty leading-relaxed text-ink/70">{item.body}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-      <img src={whyChoose.image} alt="Clients meeting with Ruxin" className="mt-16 aspect-[16/8] w-full object-cover" />
-    </div>
     </section>
   )
 }

@@ -45,23 +45,9 @@ function NavItem({
   }
 
   return (
-    <a href="#top" className={cn('group flex items-center gap-2.5', className)} aria-label="Ruxin Consulting — home">
-      <span className="relative flex size-7 items-center justify-center" aria-hidden="true">
-        <span
-          className={cn(
-            'absolute inset-0 rounded-full border transition-transform duration-500 group-hover:scale-110',
-            mark === 'white' ? 'border-white/80' : 'border-ruxin/70',
-          )}
-        />
-        <span className={cn('size-2 rounded-full', mark === 'white' ? 'bg-white' : 'bg-ruxin')} />
-      </span>
-      <span className="flex flex-col leading-none">
-        <span className={cn('text-[17px] font-bold tracking-[0.18em]', light ? 'text-white' : 'text-ink')}>RUXIN</span>
-        <span className={cn('mt-1 font-mono text-[8.5px] tracking-[0.42em]', light ? 'text-mute' : 'text-ink/70')}>
-          CONSULTING
-        </span>
-      </span>
-    </a>
+    <Link to={isAnchor ? `/${href}` : href} className={className} onClick={onClick} {...rest}>
+      {children}
+    </Link>
   )
 }
 
